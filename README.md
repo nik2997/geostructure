@@ -2,7 +2,7 @@
 
 Structural geology in 3D, right in the browser: pit wall mapping, boreholes and stereonets in one view.
 
-**Open the app:** https://nik2997.github.io/geostructure/
+**Open the app:** https://geostructure.app
 
 - Load pit relief and meshes, mapping points and borehole structural data
 - Select point clouds in 3D and see them on the stereonet instantly
