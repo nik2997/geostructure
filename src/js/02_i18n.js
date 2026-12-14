@@ -178,7 +178,7 @@ function i18nStableTree(root){
   if (!root) return;
   const w = (root.ownerDocument || root).createTreeWalker(root, 4);
   const list = [];
-  for (let n = w.nextNode(); n; n = w.nextNode()) if (I18N.CYR.test(n.data) && (n.data.length <= 40 || (n.parentElement && n.parentElement.closest(I18N_BLOCK_SEL)))) list.push(n);
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (I18N.CYR.test(n.data) && !(n.parentElement && n.parentElement.closest('[data-nt]')) && (n.data.length <= 40 || (n.parentElement && n.parentElement.closest(I18N_BLOCK_SEL)))) list.push(n);
   list.forEach(n => { const p = n.parentNode; if (p && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) i18nStable(n, n.data, I18N.enOf(n.data)); });
 }
 function i18nRestore(root){

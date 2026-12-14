@@ -18,7 +18,6 @@ html,body{height:100%;overflow:hidden}
   .toolbar .brand-name h1{font-size:14.5px}
   .toolbar .brand-name{gap:4px}
   .brand .app-version{display:none}
-  .lang-btn{margin-left:0}
   .toolbar .tb-mini{gap:2px}
   .toolbar .tb-mini .help-btn{width:25px;height:25px}
 }
@@ -79,8 +78,6 @@ html,body{height:100%;overflow:hidden}
 .fs-btn .fs-off{display:none}
 .fs-btn.on .fs-on{display:none}
 .fs-btn.on .fs-off{display:block}
-.lang-btn{align-self:center;height:17px;width:24px;padding:0;text-align:center;margin-left:2px;border:1px solid var(--border);border-radius:5px;background:var(--bg-fff,#fff);color:var(--muted);font-family:inherit;font-size:10px;font-weight:700;letter-spacing:0.03em;line-height:15px;cursor:pointer}
-.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
 .fb-box{width:min(560px,calc(100vw - 32px));height:auto;max-height:94vh}
 .fb-body{display:flex;flex-direction:column;gap:8px}
 .fb-lab{font-size:13px;font-weight:600}

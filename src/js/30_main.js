@@ -198,7 +198,6 @@ function bindWizBoxes(){
       const x0 = e.clientX, y0 = e.clientY;
       let moved = false;
       const el = e.currentTarget;
-      try { el.setPointerCapture(e.pointerId); } catch (err) {}
       document.body.classList.add(mode === 'move' ? 'wz-moving' : 'wz-sizing-' + mode);
       const mv = ev => {
         const dx = ev.clientX - x0, dy = ev.clientY - y0;
@@ -217,9 +216,6 @@ function bindWizBoxes(){
         wzApply(box, c);
       };
       const up = () => {
-        el.removeEventListener('pointermove', mv);
-        el.removeEventListener('pointerup', up);
-        el.removeEventListener('pointercancel', up);
         document.body.classList.remove('wz-moving', 'wz-sizing-b', 'wz-sizing-r', 'wz-sizing-br');
         if (!moved) return;
         wzSwallowClick = true;
@@ -228,9 +224,7 @@ function bindWizBoxes(){
         wzState[key] = { l: r2.left, t: r2.top, w: r2.width, h: r2.height };
         wzSave();
       };
-      el.addEventListener('pointermove', mv);
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', up);
+      pointerDrag(el, e, mv, up);
     };
     head.addEventListener('pointerdown', e => {
       if (e.target.closest('button, input, select, textarea, label, a, .wiz-step')) return;

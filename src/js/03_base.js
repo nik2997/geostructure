@@ -9,6 +9,28 @@ const nextTick = () => new Promise(r => setTimeout(r, 0));
 function escapeHtml(v){
   return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+const DRAG_END_EVENTS = ['pointerup', 'pointercancel', 'lostpointercapture'];
+function pointerDrag(el, e, move, end){
+  const id = e.pointerId;
+  let done = false;
+  const stop = ev => {
+    if (done || (ev && ev.pointerId !== id)) return;
+    done = true;
+    el.removeEventListener('pointermove', mv);
+    DRAG_END_EVENTS.forEach(t => el.removeEventListener(t, stop));
+    try { if (el.hasPointerCapture(id)) el.releasePointerCapture(id); } catch (err) {}
+    if (end) end(ev);
+  };
+  const mv = ev => {
+    if (ev.pointerId !== id) return;
+    if (!ev.buttons){ stop(ev); return; }
+    move(ev);
+  };
+  try { el.setPointerCapture(id); } catch (err) {}
+  el.addEventListener('pointermove', mv);
+  DRAG_END_EVENTS.forEach(t => el.addEventListener(t, stop));
+  return stop;
+}
 function makeEl(tag, cls, text){
   const el = document.createElement(tag);
   if (cls) el.className = cls;

@@ -1387,7 +1387,6 @@ function bindLayoutUI(){
     e.preventDefault();
     sr.classList.add('dragging');
     document.body.classList.add('col-resizing');
-    sr.setPointerCapture(e.pointerId);
     const left = document.getElementById('side').getBoundingClientRect().left;
     let want = null, raf = 0;
     const apply = () => { raf = 0; if (want != null) grid.style.setProperty('--side-open-w', want); };
@@ -1396,14 +1395,9 @@ function bindLayoutUI(){
       if (raf){ cancelAnimationFrame(raf); apply(); }
       sr.classList.remove('dragging');
       document.body.classList.remove('col-resizing');
-      sr.removeEventListener('pointermove', move);
-      sr.removeEventListener('pointerup', up);
-      sr.removeEventListener('pointercancel', up);
       try { localStorage.setItem('s3d-side-w', grid.style.getPropertyValue('--side-open-w')); } catch (err) {}
     };
-    sr.addEventListener('pointermove', move);
-    sr.addEventListener('pointerup', up);
-    sr.addEventListener('pointercancel', up);
+    pointerDrag(sr, e, move, up);
   });
   sr.addEventListener('dblclick', () => {
     grid.style.removeProperty('--side-open-w');
@@ -1412,10 +1406,9 @@ function bindLayoutUI(){
   const sp = document.getElementById('splitter');
   try { const w = localStorage.getItem('s3d-chart-w'); if (w) grid.style.setProperty('--chart-w', w); } catch (e) {}
   sp.addEventListener('pointerdown', e => {
-    if (e.target.closest('.split-detach') || diagDoc()) return;
+    if (e.button !== 0 || e.target.closest('.split-detach') || diagDoc()) return;
     e.preventDefault();
     sp.classList.add('dragging');
-    sp.setPointerCapture(e.pointerId);
     const rect = grid.getBoundingClientRect();
     let want = null, raf = 0;
     const apply = () => { raf = 0; if (want != null) grid.style.setProperty('--chart-w', want); };
@@ -1428,12 +1421,9 @@ function bindLayoutUI(){
     const up = () => {
       if (raf){ cancelAnimationFrame(raf); apply(); }
       sp.classList.remove('dragging');
-      sp.removeEventListener('pointermove', move);
-      sp.removeEventListener('pointerup', up);
       try { localStorage.setItem('s3d-chart-w', grid.style.getPropertyValue('--chart-w')); } catch (err) {}
     };
-    sp.addEventListener('pointermove', move);
-    sp.addEventListener('pointerup', up);
+    pointerDrag(sp, e, move, up);
   });
   document.getElementById('detachBtn').addEventListener('click', e => { e.stopPropagation(); if (diagDoc()) attachDiagrams(); else detachDiagrams(); });
 }

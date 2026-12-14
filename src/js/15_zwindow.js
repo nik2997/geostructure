@@ -295,6 +295,7 @@ function bindWindowCol(){
   d.cluster.addEventListener('pointerdown', down);
   d.cluster.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
+    if (!e.buttons){ end(e); return; }
     const z = zAt(e.clientY);
     if (drag.mode === 'move') moveWindowTo(z + drag.offset);
     else { setWindowEdge(drag.mode, z); showWindowTips(true); }

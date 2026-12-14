@@ -733,16 +733,12 @@ function bindTerzaghiUI(){
     e.preventDefault();
     const r = pop.getBoundingClientRect();
     const dx = e.clientX - r.left, dy = e.clientY - r.top;
-    title.setPointerCapture(e.pointerId);
-    const move = ev => {
+    pointerDrag(title, e, ev => {
       pop.style.left = Math.round(clamp(ev.clientX - dx, 4, winOf(pop).innerWidth - pop.offsetWidth - 4)) + 'px';
       pop.style.top = Math.round(clamp(ev.clientY - dy, 4, winOf(pop).innerHeight - 40)) + 'px';
       pop._float = true;
       pop.classList.add('floating');
-    };
-    const up = () => { title.removeEventListener('pointermove', move); title.removeEventListener('pointerup', up); };
-    title.addEventListener('pointermove', move);
-    title.addEventListener('pointerup', up);
+    });
   });
   syncTerzaghiUI();
 }

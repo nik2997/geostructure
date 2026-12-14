@@ -8,7 +8,7 @@ const HELP_HTML = `
 <li>Оценивайте кинематику: плоское скольжение, клин, опрокидывание — по заданному откосу или по рельефу у каждой точки.</li>
 <li>Сохраните проект — один HTML-файл со всеми данными, открывается в браузере без интернета.</li>
 </ol>
-<p>Нашли ошибку или есть идея — кнопка с конвертом справа вверху: текст и скриншоты уйдут автору. Язык интерфейса (RU / EN) — рядом с названием программы, полный экран — справа вверху.</p>
+<p>Нашли ошибку или есть идея — кнопка с конвертом справа вверху: текст и скриншоты уйдут автору. Язык интерфейса — в настройках (шестерёнка в шапке), полный экран — справа вверху.</p>
 <h3>Загрузка</h3>
 <ul>
 <li><b>Каркасы</b> — DXF (DWG сохраните как DXF): готовые поверхности или точки и линии съёмки — поверхность построится сама. Первый каркас — рельеф: по нему откосы для кинематики и ортофото; другой — кнопкой «рельеф» в его строке.</li>
@@ -76,15 +76,10 @@ const HELP_HTML = `
 </ul>
 </details>`;
 const DROP_MSG = 'Отпустите файлы: DXF — каркас, CSV/XLSX — точки, проекты DS и .dips8 — скважины, HTML — проект';
-function setAttrRaw(el, name, v){ el.__i18nSetAttr = true; el.setAttribute(name, v); el.__i18nSetAttr = false; }
+let langSeg = null;
 function syncLangUI(){
   document.documentElement.lang = LANG;
-  const b = document.getElementById('langBtn');
-  if (b){
-    b.textContent = LANG === 'en' ? 'EN' : 'RU';
-    setAttrRaw(b, 'title', LANG === 'en' ? 'Interface language: English. Click — Русский' : 'Язык интерфейса: русский. Щелчок — English');
-    setAttrRaw(b, 'aria-label', LANG === 'en' ? 'Language' : 'Язык');
-  }
+  if (langSeg) langSeg.querySelectorAll('button').forEach(b => { const on = b.dataset.v === LANG; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.body.style.setProperty('--drop-msg', JSON.stringify(tr(DROP_MSG)));
 }
 function refreshAfterLang(){
@@ -126,7 +121,8 @@ function toggleFullscreen(){
   } catch (e) {}
 }
 function initLangAndFullscreen(){
-  document.getElementById('langBtn').addEventListener('click', () => setLang(LANG === 'en' ? 'ru' : 'en'));
+  langSeg = document.getElementById('langSeg');
+  langSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.v)));
   document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', () => { syncFsBtn(); setTimeout(() => { try { syncHeaderColumns(); } catch (e) {} }, 60); });
   syncFsBtn();
@@ -288,7 +284,7 @@ const HELP_HTML_EN = `
 <li>Check kinematics: planar sliding, wedge, toppling — for a given slope or for the terrain at each point.</li>
 <li>Save the project — a single HTML file with all the data that opens in a browser without internet.</li>
 </ol>
-<p>Found a bug or have an idea? Use the envelope button at the top right: your text and screenshots go straight to the author. The interface language (RU / EN) is next to the app name, full screen — top right.</p>
+<p>Found a bug or have an idea? Use the envelope button at the top right: your text and screenshots go straight to the author. The interface language is in the settings (the gear in the header), full screen — top right.</p>
 <h3>Loading</h3>
 <ul>
 <li><b>Surfaces</b> — DXF (save DWG as DXF): ready-made surfaces, or survey points and lines — the surface is built automatically. The first surface is the terrain: slopes for kinematics and the orthophoto use it; pick another with the “terrain” button in its row.</li>

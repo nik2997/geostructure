@@ -24,7 +24,6 @@ const I18N_DICT = {
   "Цвет рельефа": "Terrain colour",
   "Без перспективы — параллельная проекция (удобна для плана и разрезов)": "No perspective — parallel projection (handy for plans and sections)",
   "Диаграмма": "Diagram",
-  "Общие настройки диаграммы: полусфера, проекция, сетка, подписи": "General diagram settings: hemisphere, projection, grid, labels",
   "Полусфера": "Hemisphere",
   "Проекция": "Projection",
   "Сетка Вульфа: углы сохраняются": "Wulff net: angles are preserved",
@@ -1449,5 +1448,8 @@ const I18N_DICT = {
   "Каркас": "Surface",
   "Из файла": "From file",
   "опрокидывание": "toppling",
-  "Обратная связь: сообщить о проблеме или предложить улучшение": "Feedback: report a problem or suggest an improvement"
+  "Обратная связь: сообщить о проблеме или предложить улучшение": "Feedback: report a problem or suggest an improvement",
+  "Настройки": "Settings",
+  "Настройки: полусфера, проекция, сетка, подписи, язык интерфейса": "Settings: hemisphere, projection, grid, labels, interface language",
+  "Язык интерфейса": "Interface language"
 };

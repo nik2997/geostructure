@@ -853,6 +853,7 @@ on(p.plot, 'pointermove', (e) => {
     }
     return;
   }
+  if (!e.buttons){ cancelSetsDrag(e); return; }
   const vRaw = pointerVecFromClient(e.clientX, e.clientY, false);
   const v = pointerVecFromClient(e.clientX, e.clientY);
   if (setsDrag.mode === 'draw'){
@@ -911,10 +912,12 @@ on(p.plot, 'pointerleave', () => {
   if (setsTool === 'plane' && !setsDrag && setsHover){ setsHover = null; hideSetsBadge(); render(); }
 });
 on(p.plot, 'pointerup', (e) => finishSetsDrag(e));
-on(p.plot, 'pointercancel', (e) => {
+on(p.plot, 'pointercancel', cancelSetsDrag);
+}
+
+function cancelSetsDrag(e){
   if (setsDrag && setsDrag.mode === 'draw'){ setsDraft = null; setsDrag = null; hideSetsBadge(); render(); return; }
   finishSetsDrag(e);
-});
 }
 
 function finishSetsDrag(e){

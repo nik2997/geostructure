@@ -2195,6 +2195,7 @@ function bindPopoverHost(h, run, onClose){
   on(h.popGrip, 'pointermove', (e) => {
     const r = popoverResize;
     if (!r || e.pointerId !== r.id) return;
+    if (!e.buttons){ endResize(e); return; }
     const sc = pointPopoverBody.querySelector('.pp-scroll');
     if (!sc) return;
     const room = chartCanvasWrap.clientHeight - 4 - pointPopover.offsetTop - (pointPopover.offsetHeight - sc.offsetHeight);
@@ -2223,6 +2224,7 @@ function bindPopoverHost(h, run, onClose){
   on(h.pop, 'pointermove', (e) => {
     const d = popoverDrag;
     if (!d || e.pointerId !== d.id) return;
+    if (!e.buttons){ endDrag(e); return; }
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.moved){ if (Math.hypot(dx, dy) < 3) return; d.moved = true; pointPopover.classList.add('dragging'); }
     const maxL = Math.max(4, chartCanvasWrap.clientWidth - pointPopover.offsetWidth - 4);
@@ -2277,6 +2279,7 @@ function bindPaneStereo(p){
   });
   on(p.plot, 'pointermove', (e) => {
     if (!isPanning) return;
+    if (!e.buttons){ endPanning(e); return; }
     panX = panOriginX + (e.clientX - panStartX);
     panY = panOriginY + (e.clientY - panStartY);
     applyViewTransform();
@@ -2653,19 +2656,13 @@ function bindPillGrip(p){
     const x0 = e.clientX, w0 = p.nav.getBoundingClientRect().width;
     grip.classList.add('dragging');
     document.body.classList.add('col-resizing');
-    grip.setPointerCapture(e.pointerId);
     const move = ev => document.documentElement.style.setProperty('--pill-w', Math.round(clamp(w0 + ev.clientX - x0, 190, 560)) + 'px');
     const up = () => {
       grip.classList.remove('dragging');
       document.body.classList.remove('col-resizing');
-      grip.removeEventListener('pointermove', move);
-      grip.removeEventListener('pointerup', up);
-      grip.removeEventListener('pointercancel', up);
       try { localStorage.setItem('s3d-pill-w', document.documentElement.style.getPropertyValue('--pill-w')); } catch (err) {}
     };
-    grip.addEventListener('pointermove', move);
-    grip.addEventListener('pointerup', up);
-    grip.addEventListener('pointercancel', up);
+    pointerDrag(grip, e, move, up);
   });
 }
 function renderPaneBadges(p){
@@ -2769,12 +2766,7 @@ function bindPopDrag(pop){
     e.preventDefault();
     const r = pop.getBoundingClientRect();
     const dx = e.clientX - r.left, dy = e.clientY - r.top;
-    title.setPointerCapture(e.pointerId);
-    const move = ev => makePopFloating(pop, ev.clientX - dx, ev.clientY - dy);
-    const up = () => { title.removeEventListener('pointermove', move); title.removeEventListener('pointerup', up); title.removeEventListener('pointercancel', up); };
-    title.addEventListener('pointermove', move);
-    title.addEventListener('pointerup', up);
-    title.addEventListener('pointercancel', up);
+    pointerDrag(title, e, ev => makePopFloating(pop, ev.clientX - dx, ev.clientY - dy));
   });
   title.addEventListener('dblclick', e => { if (!e.target.closest('button') && pop._float){ dockPop(pop); placePopUnderButton(pop); } });
 }

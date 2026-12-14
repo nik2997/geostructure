@@ -210,9 +210,17 @@ function v3BindEvents(){
     cv.classList.toggle('mode-add', (kind === 'lasso' || kind === 'box') && v3Drag.mode === 'add');
     cv.classList.toggle('mode-remove', (kind === 'lasso' || kind === 'box') && v3Drag.mode === 'remove');
   });
+  function cancelDrag(){
+    if (!v3Drag) return;
+    if (v3Drag.kind === 'lasso' || v3Drag.kind === 'box'){ lassoPreviewMask = null; lassoPreviewVersion++; invalidate('selection'); }
+    v3Drag = null;
+    cv.classList.remove('grabbing', 'mode-add', 'mode-remove', 'zooming');
+    v3DrawOverlay();
+  }
   cv.addEventListener('pointermove', e => {
     const p = v3Local(e);
     if (!v3Drag){ v3Hover(p); return; }
+    if (!e.buttons){ cancelDrag(); v3Hover(p); return; }
     const d = v3Drag;
     if (d.kind !== 'zoom' && (e.buttons & 3) === 3){
       if (d.kind === 'lasso' || d.kind === 'box'){ lassoPreviewMask = null; lassoPreviewVersion++; invalidate('selection'); }
@@ -286,12 +294,7 @@ function v3BindEvents(){
     else if (!d.moved && d.button === 2) showV3ContextMenu(e, p);
   };
   cv.addEventListener('pointerup', finish);
-  cv.addEventListener('pointercancel', (e) => {
-    if (v3Drag && (v3Drag.kind === 'lasso' || v3Drag.kind === 'box')){ lassoPreviewMask = null; invalidate('selection'); }
-    v3Drag = null;
-    cv.classList.remove('grabbing', 'mode-add', 'mode-remove', 'zooming');
-    v3DrawOverlay();
-  });
+  cv.addEventListener('pointercancel', cancelDrag);
   cv.addEventListener('pointerleave', () => {
     if (!v3Drag){ setHoverRow(null); hideV3Tip(); v3SetReadout(null); }
     if (v3.hoverCompass){ v3.hoverCompass = false; v3DrawOverlay(); }
