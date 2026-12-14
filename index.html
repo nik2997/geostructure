@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="stereonet3d-build" content="54">
+<meta name="stereonet3d-build" content="55">
 <title>Stereonet 3D</title>
 <style>
 /* Шрифт приложения вшит в файл — одинаковый на любом компьютере и без интернета.
@@ -687,7 +687,6 @@ input.wiz-inline-input{flex:0 0 auto;border:1px solid var(--accent);border-radiu
 .ds-ticks{position:relative;width:36px;flex:none;
   font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ds-ticks > div{position:absolute;left:0;transform:translateY(-50%);line-height:1}
-.density-scale.ds-sparse .ds-ticks > div:nth-child(even):not(:last-child){display:none}
 .density-scale .ds-body{margin:5px 0}
 /* Узкая диаграмма: шкала — только полоса и числа, подпись — во всплывающей подсказке. */
 .density-scale.compact{width:50px;pointer-events:auto}
@@ -1930,6 +1929,53 @@ body.theme-mid .theme-btn .th-half{display:inline}
   .sel-bar .sb-btn{font-size:11.5px;padding:0 7px;height:22px}
   .sel-bar{gap:4px}
 }
+/*
+  Тесная диаграмма — шаги pc1…pc3 на .pane (их выбирает раскладка круга,
+  layoutPaneCircles): pc1 — мельче плашки, легенда и подпись, у шкалы только
+  «макс.»; pc2 — несколько фильтров одной плашкой «Фильтры ▾», подпись
+  условий короче, без заголовка шкалы; pc3 — без подписи условий, шкала узкая.
+*/
+.density-scale .ds-units > div{white-space:nowrap}
+.density-scale.ds-tight .ds-u-desc{display:none}
+.density-scale.ds-min .ds-title,.density-scale.ds-min .ds-units{display:none}
+.pane-cond.cond-row{bottom:12px;margin:0;width:auto;max-width:none;font-size:11px;line-height:1.25;padding:2px 6px;-webkit-line-clamp:2;min-height:0}
+.pane-cond.cond-off{display:none!important}
+.pb-fbox{position:relative;display:inline-flex;flex-direction:column;max-width:min(300px,100%);min-width:0;box-sizing:border-box;border:1px solid var(--accent);border-radius:11px;background:var(--bg-eef6f5,#eef6f5);padding:1px}
+.pbf-rows{display:flex;flex-direction:column;min-width:0}
+.pb-fbox .pb-flt{border:none;border-radius:9px;background:none;max-width:none;height:22px;padding:0 2px 0 7px}
+.pb-fbox .pb-flt:hover{background:var(--bg-e2f0ee,#e2f0ee)}
+.pbf-sum{display:none;align-items:center;gap:5px;height:22px;box-sizing:border-box;padding:0 7px;font-size:11px;cursor:pointer;white-space:nowrap;min-width:0;border-radius:9px}
+.pbf-sum:hover{background:var(--bg-e2f0ee,#e2f0ee)}
+.pbf-sum .pbf-k{color:var(--muted);font-weight:600;flex:none}
+.pbf-sum .pbf-v{color:var(--accent);font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pbf-sum .pbf-caret{color:var(--muted);font-size:9px;flex:none}
+.pane.pc1 .pane-over{gap:4px}
+.pane.pc1 .ph-tools{font-size:11px;gap:4px}
+.pane.pc1 .ph-tools .chip,.pane.pc1 .ph-tools .chip-more,.pane.pc1 .ph-tools .po-width{height:22px}
+.pane.pc1 .ph-tools .po-width,.pane.pc1 .ph-tools .po-width input{font-size:11px}
+.pane.pc1 .pb-fbox .pb-flt{height:20px;font-size:11px}
+.pane.pc1 .sel-bar{padding:2px 3px 2px 7px;gap:4px}
+.pane.pc1 .sel-bar .sb-btn{height:20px;font-size:11px;padding:0 6px}
+.pane.pc1 .pane-legend{gap:4px;padding:4px 7px}
+.pane.pc1 .pl-title{font-size:11px}
+.pane.pc1 .pl-items{gap:2px 8px}
+.pane.pc1 .pl-item{font-size:10.5px;gap:4px}
+.pane.pc1 .pl-sw{width:9px;height:9px}
+.pane.pc1 .ds-u-desc{display:none}
+.pane.pc1 .ds-title{font-size:11px}
+.pane.pc1 .pane-cond{font-size:11px;padding:2px 7px;line-height:1.3;-webkit-line-clamp:2}
+.pane.pc2 .pb-fbox.multi .pbf-sum{display:flex}
+.pane.pc2 .pbf-sum .pbf-v{max-width:120px}
+.pane.pc2 .ph-tools{flex-direction:column;align-items:flex-start}
+.pbf-sum .pbf-n{display:none;color:var(--accent);font-weight:700}
+.pane.pc3 .pbf-sum .pbf-v{display:none}
+.pane.pc3 .pbf-sum .pbf-n{display:inline}
+.pane.pc3 .pl-items{flex-direction:column;flex-wrap:nowrap;gap:2px}
+.pane.pc3 .pane-legend{max-width:40%;max-height:calc(100% - 64px)}
+.pane.pc2 .pb-fbox.multi:not(.open) .pbf-rows{display:none}
+.pane.pc2 .pb-fbox.multi.open .pbf-rows{position:absolute;top:calc(100% + 4px);left:-1px;z-index:30;min-width:max(100%,230px);padding:2px;box-sizing:border-box;background:var(--bg-fff,#fff);border:1px solid var(--accent);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.16)}
+.pane.pc2 .pane-cond{font-size:10.5px}
+.pane.pc2 .ds-title{display:none}
 @container pane (max-width: 170px){
   .pane-over,.pane-legend,.density-scale{display:none!important}
   .ph-nav{min-width:0;flex:1 1 auto}
@@ -2093,7 +2139,7 @@ body.theme-mid .theme-btn .th-half{display:inline}
       </div>
       <div class="tb-blk tb-brand">
         <div class="brand">
-          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v54</span></div>
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v55</span></div>
           <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
         </div>
         <div class="tb-mini">
@@ -7414,6 +7460,12 @@ function makePane(root, index){
     close: q('close'), pgrip: q('pgrip'), tools: q('tools'), over: q('over'), selbar: q('selbar'), cond: q('cond'),
     info: q('info'), infoOn: false, infoTok: null, selBox: null, popKind: 'sel', popTok: null, pickedOn: false, pickedSum: false };
   p.ctx2d = p.plot.getContext('2d');
+  // Плашки над диаграммой поменяли размер (фильтр, выделение, легенда, подпись) — круг заново.
+  try {
+    const RO = (root.ownerDocument.defaultView || window).ResizeObserver || ResizeObserver;
+    p.ro = new RO(() => scheduleCircleRefit());
+    [p.tools, p.badges, p.selbar, p.legend, p.cond].forEach(e => { if (e) p.ro.observe(e); });
+  } catch (e) {}
   const ll = makeLassoLayer(p.wrap);
   p.lassoLayer = ll.layer; p.lassoPath = ll.path;
   return p;
@@ -10654,91 +10706,302 @@ function paneScaleSpace(p){
 const MIN_CIRCLE = 110;
 // Шкала плотности компактная, если с полной круг стал бы меньше COMPACT_AT (возврат — с запасом 30 px).
 const COMPACT_AT = 200;
-function syncScaleCompact(dsc, w, ob){
+function syncScaleCompact(dsc, w, ob, force){
   if (!dsc || !dsc.classList.contains('visible')) return;
   const k = 1 - 2 * PLOT_LABEL_MARGIN / PLOT_LOGICAL;
   const fullFree = (w - ob.l - ob.r - (86 + 16)) / k;
+  const base = dsc._baseCompact = dsc._baseCompact ? fullFree < COMPACT_AT + 30 : fullFree < COMPACT_AT;
   const on = dsc.classList.contains('compact');
-  const want = on ? fullFree < COMPACT_AT + 30 : fullFree < COMPACT_AT;
+  const want = !!force || base;
   if (want !== on){
     dsc.classList.toggle('compact', want);
     const units = dsc.querySelector('.ds-units');
-    dsc.title = want ? ('Плотность' + (units ? ', ' + units.textContent : '')) : '';
+    dsc.title = want ? ('Плотность' + (units ? ', ' + units.dataset.txt.replace(/\n/g, ' ') : '')) : '';
   }
 }
-function paneCircleFit(p, cap){
-  const wrap = p ? p.wrap : chartCanvasWrap, dsc = p ? p.dscale : densityScale;
+/*
+  Раскладка диаграммы. Круг ставится туда, где его не закрывают плашки:
+  слева вверху (Терцаги, слепая зона, фильтры, выделение), легенда,
+  шкала плотности (полоса слева под плашками), подпись условий и кнопки
+  внизу. Углы квадрата холста свободны — плашки в углах круг не задевают;
+  проверяется сам круг с рисками и буквы N / E / S / W.
+  Если места мало, плашки по шагам становятся компактнее (классы pc1…pc3
+  на .pane): мельче шрифт → фильтры одной плашкой, короче подпись →
+  без подписи условий, шкала узкая. Берётся первый шаг, при котором круг
+  почти такой же, как без плашек.
+  Две диаграммы: круги одного размера; рядом — на одной высоте, одна над
+  другой — на одной вертикали.
+*/
+const CIRC_DISK = 0.447;                  // круг с рисками, доля стороны холста
+const CIRC_EDGE = { t: 0.487, b: 0.498, s: 0.487 };   // крайние буквы от центра
+const PANE_LEVELS = 4;
+function paneOverlayRects(p){
+  const wrap = p.wrap, wr = wrap.getBoundingClientRect();
+  const ox = wr.left + wrap.clientLeft, oy = wr.top + wrap.clientTop;
   const w = wrap.clientWidth, h = wrap.clientHeight;
+  const rects = [], fixed = [];
+  const add = (el, arr, pad = 3) => {
+    if (!el || el.hidden || !el.offsetWidth || !el.offsetHeight) return;
+    const r = el.getBoundingClientRect();
+    const q = { x0: r.left - ox - pad, y0: r.top - oy - pad, x1: r.right - ox + pad, y1: r.bottom - oy + pad };
+    if (q.x1 <= 0 || q.y1 <= 0 || q.x0 >= w || q.y0 >= h) return;
+    arr.push(q);
+  };
+  const root = p.root;
+  ['.zoom-controls', '.zoom-badge.visible', '.overlay-controls'].forEach(sel => add(root.querySelector(sel), fixed));
+  root.querySelectorAll('.pane-over > *').forEach(e => add(e, rects));
+  add(root.querySelector('.pane-legend.visible'), rects);
+  if (p.cond && !p.cond.classList.contains('cond-off')) add(p.cond, rects);
   const ob = paneObstacles(p);
-  syncScaleCompact(dsc, w, ob);
-  const twin = !!(p && panes.length && splitTwoPanes());
-  const other = twin ? visiblePanes().find(q => q !== p) : null;
-  let scaleW = dsc && dsc.classList.contains('visible') ? dsc.offsetWidth + 16 : 0;
-  if (twin && splitMode === 'h' && other) scaleW = Math.max(scaleW, paneScaleSpace(other));
-  const leftObs = ob.l + scaleW, rightObs = ob.r;
-  const mk = sz => PLOT_LABEL_MARGIN * sz / PLOT_LOGICAL;
-  if (twin && splitMode === 'v'){
-    let bandTop = 0, bandH = h;
-    if (other){
-      const wr = wrap.getBoundingClientRect(), orr = other.wrap.getBoundingClientRect();
-      const t0 = wr.top + wrap.clientTop, t1 = orr.top + other.wrap.clientTop;
-      const top = Math.max(t0, t1), bot = Math.min(t0 + h, t1 + other.wrap.clientHeight);
-      if (bot - top >= 146){ bandTop = top - t0; bandH = bot - top; }
-    }
-    let size = Math.max(MIN_CIRCLE, Math.floor(Math.min(bandH - 6, w - 6, (w - leftObs - rightObs) / (1 - 2 * PLOT_LABEL_MARGIN / PLOT_LOGICAL))));
-    if (cap) size = Math.max(MIN_CIRCLE, Math.min(size, cap));
-    return { w, h, ob, size, left: (leftObs + w - rightObs - size) / 2, top: bandTop + (bandH - size) / 2 };
+  if (ob.l) fixed.push({ x0: -20, y0: -20, x1: ob.l, y1: h + 20 });
+  if (ob.r) fixed.push({ x0: w - ob.r, y0: -20, x1: w + 20, y1: h + 20 });
+  // Шкала плотности — полоса слева между плашками сверху и кнопками снизу.
+  const d = p.dscale;
+  let strip = null;
+  if (d && d.classList.contains('visible') && d.offsetWidth){
+    const r = d.getBoundingClientRect();
+    const x0 = r.left - ox - 4, x1 = r.right - ox + 8;
+    let t = 0, b = h;
+    rects.concat(fixed).forEach(q => {
+      if (q.x1 <= x0 || q.x0 >= x1) return;
+      if ((q.y0 + q.y1) / 2 < h / 2) t = Math.max(t, q.y1); else b = Math.min(b, q.y0);
+    });
+    if (b - t < 100) b = Math.min(h, t + 100);
+    strip = { x0, y0: t, x1, y1: b };
+    rects.push(strip);
   }
-  let size = Math.max(MIN_CIRCLE, Math.floor(Math.min(w, h) - 6));
-  if (cap) size = Math.max(MIN_CIRCLE, Math.min(size, cap));
-  let left = (w - size) / 2;
-  const fits = (l, sz) => l + mk(sz) >= leftObs - 0.5 && l + sz - mk(sz) <= w - rightObs + 0.5;
-  if (!fits(left, size)){
-    const minLeft = leftObs - mk(size), maxLeft = w - rightObs - size + mk(size);
-    if (minLeft <= maxLeft) left = clamp(left, minLeft, maxLeft);
-    else {
-      size = Math.max(MIN_CIRCLE, Math.floor(Math.min(h - 6, (w - leftObs - rightObs) / (1 - 2 * PLOT_LABEL_MARGIN / PLOT_LOGICAL))));
-      if (cap) size = Math.max(MIN_CIRCLE, Math.min(size, cap));
-      left = leftObs - mk(size);
+  return { w, h, ox, oy, ob, rects: rects.concat(fixed), fixed, base: strip ? fixed.concat([{ x0: strip.x0, y0: -20, x1: strip.x1, y1: h + 20 }]) : fixed };
+}
+// Наибольший холст с центром (cx, cy): круг и буквы не заходят на плашки и за край.
+function circleSizeAt(cx, cy, w, h, rects){
+  let s = Math.min((cx - 1) / CIRC_EDGE.s, (w - cx - 1) / CIRC_EDGE.s, (cy - 1) / CIRC_EDGE.t, (h - cy - 1) / CIRC_EDGE.b);
+  for (let i = 0; i < rects.length && s > 0; i++){
+    const r = rects[i];
+    const dx = Math.max(r.x0 - cx, 0, cx - r.x1), dy = Math.max(r.y0 - cy, 0, cy - r.y1);
+    s = Math.min(s, (Math.hypot(dx, dy) - 2) / CIRC_DISK);
+    if (r.x0 - 7 < cx && r.x1 + 7 > cx){
+      if (r.y1 <= cy) s = Math.min(s, (cy - r.y1) / CIRC_EDGE.t);
+      else if (r.y0 >= cy) s = Math.min(s, (r.y0 - cy) / CIRC_EDGE.b);
+    }
+    if (r.y0 - 7 < cy && r.y1 + 7 > cy){
+      if (r.x1 <= cx) s = Math.min(s, (cx - r.x1) / CIRC_EDGE.s);
+      else if (r.x0 >= cx) s = Math.min(s, (r.x0 - cx) / CIRC_EDGE.s);
     }
   }
-  return { w, h, ob, size, left };
+  return Math.max(0, s);
+}
+/*
+  items — половины: { w, h, rects, pref: {x, y}, top } (top — верх области
+  на экране, для «на одной высоте»). axis: null — одна, 'x' — общая
+  вертикаль (одна над другой), 'y' — общая высота на экране (рядом).
+  Возвращает размер и центры: среди мест с наибольшим кругом — ближайшее
+  к обычному (по центру свободной части).
+*/
+function solveCircles(items, axis){
+  const minWH = Math.min(...items.map(it => Math.min(it.w, it.h)));
+  const g = Math.max(3, Math.round(minWH / 90));
+  const TOL = 2;
+  // Сетка проходит через обычное место круга — без сдвига, если оно свободно.
+  const grid = (a, b, pref) => { const out = []; let v = pref - Math.floor((pref - a) / g) * g; if (v <= a) v += g; for (; v < b; v += g) out.push(v); return out; };
+  const bestAlong = (it, fixedV, isX) => {
+    // Лучшее по второй оси при закреплённой первой: { s, list: [[v, s]] }.
+    const n = isX ? it.h : it.w, out = [];
+    let best = 0;
+    for (const v of grid(0, n, isX ? it.pref.y : it.pref.x)){
+      const sz = isX ? circleSizeAt(fixedV, v, it.w, it.h, it.rects) : circleSizeAt(v, fixedV, it.w, it.h, it.rects);
+      out.push([v, sz]);
+      if (sz > best) best = sz;
+    }
+    return { s: best, list: out };
+  };
+  const pickNear = (list, need, pref) => {
+    let bv = null, bd = Infinity;
+    list.forEach(([v, sz]) => { if (sz >= need - 0.01 && Math.abs(v - pref) < bd){ bd = Math.abs(v - pref); bv = v; } });
+    return bv;
+  };
+  if (!axis){
+    const it = items[0];
+    const xs = [];
+    let S = 0;
+    for (const x of grid(0, it.w, it.pref.x)){ const r = bestAlong(it, x, true); xs.push([x, r]); if (r.s > S) S = r.s; }
+    const need = Math.max(0, S - TOL);
+    let best = null, bd = Infinity;
+    xs.forEach(([x, r]) => r.list.forEach(([y, sz]) => {
+      if (sz < need) return;
+      const d = Math.hypot(x - it.pref.x, y - it.pref.y);
+      if (d < bd){ bd = d; best = { x, y, s: sz }; }
+    }));
+    if (!best) return { S: 0, c: [{ x: it.w / 2, y: it.h / 2 }] };
+    return { S: best.s, c: [{ x: best.x, y: best.y }] };
+  }
+  // Две: общая координата v (x — местная; y — экранная).
+  const isX = axis === 'x';
+  const lo = isX ? 0 : Math.max(...items.map(it => it.top));
+  const hi = isX ? Math.min(...items.map(it => it.w)) : Math.min(...items.map(it => it.top + it.h));
+  const rows = [];
+  let S = 0;
+  const prefV = items.reduce((a, it) => a + (isX ? it.pref.x : it.top + it.pref.y), 0) / items.length;
+  for (const V of grid(lo, hi, prefV)){
+    const per = items.map(it => bestAlong(it, isX ? V : V - it.top, !isX ? false : true));
+    const sj = Math.min(...per.map(r => r.s));
+    rows.push([V, sj, per]);
+    if (sj > S) S = sj;
+  }
+  const need = Math.max(0, S - TOL);
+  let row = null, bd = Infinity;
+  rows.forEach(r => { if (r[1] >= need && Math.abs(r[0] - prefV) < bd){ bd = Math.abs(r[0] - prefV); row = r; } });
+  if (!row) return { S: 0, c: items.map(it => ({ x: it.w / 2, y: it.h / 2 })) };
+  const Sj = row[1];
+  const c = items.map((it, k) => {
+    const v = isX ? row[0] : row[0] - it.top;
+    const u = pickNear(row[2][k].list, Sj, isX ? it.pref.y : it.pref.x);
+    return isX ? { x: v, y: u != null ? u : it.h / 2 } : { x: u != null ? u : it.w / 2, y: v };
+  });
+  return { S: Sj, c };
+}
+// Шаг компактности плашек половины.
+function setPaneLevel(p, L){
+  const root = p.root;
+  for (let i = 1; i < PANE_LEVELS; i++) root.classList.toggle('pc' + i, L >= i);
+  root.dataset.pc = L;
+  const d = p.dscale;
+  if (d && d.classList.contains('visible')){
+    const w = p.wrap.clientWidth, ob = paneObstacles(p);
+    syncScaleCompact(d, w, ob, L >= 3);
+  }
+  placeCondCaption(p, L);
+  layoutPaneOverlays(p, true);
+}
+/*
+  Подпись условий: на шаге 0 — над кнопками; на 1–2 — между кнопками
+  внизу, если там помещается в две строки (на 2 — короче); на 3 — нет.
+*/
+function placeCondCaption(p, L){
+  const el = p.cond;
+  if (!el || el.hidden) return;
+  el.classList.toggle('cond-off', L >= 3);
+  const txt = L >= 2 && el.dataset.short ? el.dataset.short : (el.dataset.full || el.textContent);
+  if (el.textContent !== txt) el.textContent = txt;
+  el.classList.remove('cond-row');
+  el.style.left = el.style.right = '';
+  if (L < 1 || L >= 3) return;
+  const rr = p.root.getBoundingClientRect();
+  const z = p.root.querySelector('.zoom-controls'), zb = p.root.querySelector('.zoom-badge.visible'), oc = p.root.querySelector('.overlay-controls');
+  const vis = e => e && e.offsetWidth && e.offsetHeight;
+  let left = 10, right = 10;
+  [z, zb].forEach(e => { if (vis(e)) left = Math.max(left, e.getBoundingClientRect().right - rr.left + 8); });
+  if (vis(oc)) right = Math.max(right, rr.right - oc.getBoundingClientRect().left + 8);
+  if (rr.width - left - right < 110) return;
+  el.classList.add('cond-row');
+  el.style.left = left + 'px'; el.style.right = right + 'px';
+  if (el.scrollHeight > el.clientHeight + 1 || el.offsetHeight > 34){
+    el.classList.remove('cond-row');
+    el.style.left = el.style.right = '';
+  }
+}
+/*
+  Круги половин, которые показываются вместе с p (одна или две).
+  Перебирает шаги компактности, оставляет подходящий, возвращает для
+  каждой половины { size, left, top } в её области.
+*/
+function layoutPaneCircles(p){
+  const ps = p && panes.length && splitTwoPanes() ? visiblePanes() : [p];
+  const axis = ps.length > 1 ? (splitMode === 'h' ? 'x' : 'y') : null;
+  const prefOf = (q, w, h, ob) => {
+    let scaleW = paneScaleSpace(q);
+    if (axis === 'x') scaleW = Math.max(...ps.map(paneScaleSpace));
+    const l = ob.l + scaleW, r = ob.r;
+    return { x: clamp((l + w - r) / 2, w * 0.3, w * 0.7), y: h / 2 };
+  };
+  const measure = () => ps.map(q => {
+    const m = paneOverlayRects(q);
+    const wr = q.wrap.getBoundingClientRect();
+    return { q, w: m.w, h: m.h, rects: m.rects, fixed: m.fixed, base: m.base, ob: m.ob, top: wr.top + q.wrap.clientTop, pref: prefOf(q, m.w, m.h, m.ob) };
+  });
+  const solve = (items, key) => solveCircles(items.map(it => ({ w: it.w, h: it.h, top: it.top, pref: it.pref, rects: it[key] })), axis);
+  const res = [];
+  let free = null;
+  for (let L = 0; L < PANE_LEVELS; L++){
+    ps.forEach(q => setPaneLevel(q, L));
+    const items = measure();
+    // Без плашек (только кнопки внизу и шкала слева) — с чем сравнивать.
+    if (!free) free = solve(items, 'base').S;
+    const r = solve(items, 'rects');
+    res.push({ L, r, items });
+    if (r.S >= free * 0.92 || r.S >= free - 10) break;
+  }
+  // Наибольший круг; почти равные — с меньшим шагом.
+  let pick = res[0];
+  // Шаг 3 прячет подпись условий — только при заметном выигрыше.
+  const GAIN = [0, 0.04, 0.05, 0.1];
+  res.forEach(x => { if (x.r.S > pick.r.S * (1 + GAIN[x.L])) pick = x; });
+  if (pick !== res[res.length - 1]) ps.forEach(q => setPaneLevel(q, pick.L));
+  const out = new Map();
+  ps.forEach((q, k) => {
+    const it = pick.items[k];
+    let size = Math.floor(pick.r.S);
+    let cx = pick.r.c[k].x, cy = pick.r.c[k].y;
+    if (size < MIN_CIRCLE){ size = Math.min(MIN_CIRCLE, Math.floor(Math.min(it.w, it.h))); cx = it.pref.x; cy = it.h / 2; }
+    out.set(q, { w: it.w, h: it.h, ob: it.ob, size, left: cx - size / 2, top: cy - size / 2, level: pick.L });
+  });
+  return out;
+}
+// Совместимость: размер и место круга половины.
+function paneCircleFit(p){
+  const m = layoutPaneCircles(p);
+  return m.get(p) || { w: 0, h: 0, ob: { l: 0, r: 0 }, size: MIN_CIRCLE, left: 0, top: 0 };
+}
+let fitBusy = false, circleRefitRaf = 0;
+function scheduleCircleRefit(){
+  if (circleRefitRaf || fitBusy) return;
+  circleRefitRaf = requestAnimationFrame(() => {
+    circleRefitRaf = 0;
+    if (isExporting || !panes.length) return;
+    const p0 = visiblePanes()[0];
+    if (p0 && p0.wrap.clientWidth) withPane(p0, () => fitCanvasToContainer());
+  });
 }
 function fitCanvasToContainer(){
-  let f = paneCircleFit(livePane);
-  const ob = f.ob;
-  if (livePane){
-    livePane.root.style.setProperty('--ob-l', ob.l + 'px');
-    livePane.root.style.setProperty('--ob-r', ob.r + 'px');
-  }
-  // Две диаграммы — круги одного размера (шкала только у первой).
-  if (livePane && panes.length && splitTwoPanes()){
-    const other = visiblePanes().find(q => q !== livePane);
-    const os = other ? paneCircleFit(other).size : 0;
-    if (os && os < f.size) f = paneCircleFit(livePane, os);
-  }
-  const { h, size, left } = f;
-  syncTwinScaleSpace();
-  /*
-    Холст — ровно по пикселям экрана: размер в пикселях устройства целый, угол
-    на границе пикселя. Иначе браузер пересэмплирует картинку и линии круга
-    и сетки выглядят ступенчатыми или размытыми (особенно при масштабе 125 %).
-  */
-  const dpr = winOf(canvas).devicePixelRatio || 1;
-  const N = Math.max(1, Math.round(size * dpr));
+  if (fitBusy) return;
+  fitBusy = true;
+  try {
+    const p = livePane;
+    if (!p){ placeCanvasIn(chartCanvasWrap, canvas, singleCircleFit()); return; }
+    const m = layoutPaneCircles(p);
+    syncTwinScaleSpace();
+    m.forEach((f, q) => withPane(q, () => {
+      q.root.style.setProperty('--ob-l', f.ob.l + 'px');
+      q.root.style.setProperty('--ob-r', f.ob.r + 'px');
+      placeCanvasIn(q.wrap, q.plot, f);
+      applyPlotResolution(false);
+      layoutPaneOverlays(q);
+    }));
+  } finally { fitBusy = false; }
+}
+// Без половин (до первой раскладки) — круг по центру.
+function singleCircleFit(){
+  const w = chartCanvasWrap.clientWidth, h = chartCanvasWrap.clientHeight;
+  const size = Math.max(MIN_CIRCLE, Math.floor(Math.min(w, h) - 6));
+  return { w, h, size, left: (w - size) / 2, top: (h - size) / 2 };
+}
+/*
+  Холст — ровно по пикселям экрана: размер в пикселях устройства целый, угол
+  на границе пикселя. Иначе браузер пересэмплирует картинку и линии круга
+  и сетки выглядят ступенчатыми или размытыми (особенно при масштабе 125 %).
+*/
+function placeCanvasIn(wrap, cv, f){
+  const dpr = winOf(cv).devicePixelRatio || 1;
+  const N = Math.max(1, Math.round(f.size * dpr));
   const cssSize = N / dpr;
-  const wr = chartCanvasWrap.getBoundingClientRect();
-  const ox = wr.left + chartCanvasWrap.clientLeft, oy = wr.top + chartCanvasWrap.clientTop;
+  const wr = wrap.getBoundingClientRect();
+  const ox = wr.left + wrap.clientLeft, oy = wr.top + wrap.clientTop;
   const snap = (base, v) => Math.round((base + v) * dpr) / dpr - base;
-  canvas._devPx = N;
-  canvas.style.marginLeft = '';
-  canvas.style.left = snap(ox, Math.round(left)).toFixed(6) + 'px';
-  canvas.style.top = snap(oy, Math.round(f.top != null ? f.top + (size - cssSize) / 2 : (h - cssSize) / 2)).toFixed(6) + 'px';
-  canvas.style.width = cssSize.toFixed(6) + 'px';
-  canvas.style.height = cssSize.toFixed(6) + 'px';
-  applyPlotResolution(false);
-  placeDensityScale();
-  if (livePane && typeof layoutPaneOverlays === 'function') layoutPaneOverlays(livePane);
+  cv._devPx = N;
+  cv.style.marginLeft = '';
+  cv.style.left = snap(ox, Math.round(f.left)).toFixed(6) + 'px';
+  cv.style.top = snap(oy, Math.round(f.top + (f.size - cssSize) / 2)).toFixed(6) + 'px';
+  cv.style.width = cssSize.toFixed(6) + 'px';
+  cv.style.height = cssSize.toFixed(6) + 'px';
 }
 
 /* ----- Цветовая шкала контура (Dynamic Stereonet) ----- */
@@ -11872,7 +12135,12 @@ function updateDensityScale(){
   const units = densityScale.querySelector('.ds-units');
   if (units){
     const txt = model.units.join('\n');
-    if (units.dataset.txt !== txt){ units.dataset.txt = txt; units.textContent = ''; model.units.forEach((l, i) => { if (i) units.appendChild(document.createElement('br')); units.appendChild(document.createTextNode(l)); }); }
+    if (units.dataset.txt !== txt){
+      units.dataset.txt = txt; units.textContent = '';
+      // «макс. …» — отдельной строкой: в тесной диаграмме остаётся только она.
+      model.units.forEach(l => units.appendChild(makeEl('div', /^макс\./.test(l) ? 'ds-u-max' : 'ds-u-desc', l)));
+      densityScale.title = 'Плотность: ' + model.units.join(' ');
+    }
   }
   placeDensityScale();
 }
@@ -11886,7 +12154,7 @@ function placeDensityScale(){
   const el = densityScale;
   if (!el) return;
   el.style.top = el.style.transform = el.style.height = '';
-  el.classList.remove('ds-sparse');
+  el.classList.remove('ds-tight', 'ds-min');
   if (!el.classList.contains('visible') || !canvas.offsetHeight) return;
   const host = el.offsetParent;
   if (!host) return;
@@ -11901,20 +12169,41 @@ function placeDensityScale(){
     const r = e.getBoundingClientRect();
     if (hOverlap(r)) topLim = Math.max(topLim, r.bottom - hr.top + 8);
   });
-  root.querySelectorAll('.zoom-controls, .pane-cond, .overlay-controls').forEach(e => {
-    if (e.hidden || !e.offsetWidth) return;
+  root.querySelectorAll('.zoom-controls, .pane-cond, .overlay-controls, .pane-legend.visible').forEach(e => {
+    if (e.hidden || !e.offsetWidth || !e.offsetHeight) return;
     const r = e.getBoundingClientRect();
-    if (hOverlap(r)) botLim = Math.min(botLim, r.top - hr.top - 8);
+    if (!hOverlap(r)) return;
+    if (r.top - hr.top > topLim) botLim = Math.min(botLim, r.top - hr.top - 8);
   });
   const want = clamp(diam + 46, 150, 430);
-  const H = Math.max(96, Math.min(want, botLim - topLim));
+  const H = Math.max(80, Math.min(want, botLim - topLim));
   const top = clamp(cy - H / 2, topLim, Math.max(topLim, botLim - H));
   el.style.transform = 'none';
   el.style.top = Math.round(top) + 'px';
   el.style.height = Math.round(H) + 'px';
-  // Тесно — подписи через одну.
-  const n = densityScaleTicks ? densityScaleTicks.children.length : 0;
-  if (n > 1 && (H - 50) / (n - 1) < 15) el.classList.add('ds-sparse');
+  // Мало высоты: сначала без пояснения единиц (остаётся «макс.»), потом только полоса с числами.
+  if (H < 190) el.classList.add('ds-tight');
+  if (H < 120) el.classList.add('ds-min');
+  thinScaleTicks();
+}
+// Подписи шкалы не наезжают: при тесноте — через одну, две…; верхняя — если есть место.
+function thinScaleTicks(){
+  const t = densityScaleTicks;
+  if (!t) return;
+  const kids = [...t.children];
+  kids.forEach(k => { k.style.display = ''; });
+  const n = kids.length, bh = t.getBoundingClientRect().height;
+  if (n < 3 || !bh) return;
+  const gap = bh / (n - 1), minGap = 14;
+  const k = Math.max(1, Math.ceil(minGap / gap));
+  if (k === 1) return;
+  let last = 0;
+  kids.forEach((el, i) => {
+    const on = i % k === 0;
+    el.style.display = on ? '' : 'none';
+    if (on) last = i;
+  });
+  if (last !== n - 1 && (n - 1 - last) * gap >= minGap){ kids[n - 1].style.display = ''; }
 }
 // Две диаграммы рядом: колонка со шкалой (первая) шире на её ширину — свободные части колонок равны.
 // Узко (каждой меньше TWIN_MIN_W) — сдвиг меньше или колонки равны: строке названия нужно место.
@@ -13311,7 +13600,13 @@ function renderCondCaption(p){
   if (terzaghiOn) parts.push('поправка Терцаги');
   if (!isContourOff()) parts.push(contourCalcText(true));
   const txt = parts.join(' · ');
-  if (el.textContent !== txt) el.textContent = txt;
+  // Короткая — для тесной диаграммы (подсказка — полная).
+  const short = txt.replace(/(Нижняя|Верхняя) полусфера, (равноугольная|равноплощадная) проекция/, (m, a, b) => (a === 'Нижняя' ? 'нижн.' : 'верхн.') + ', ' + (b === 'равноугольная' ? 'равноуг.' : 'равноплощ.'))
+    .replace('поправка Терцаги', 'Терцаги').replace(', окно ', ' ');
+  el.dataset.full = txt; el.dataset.short = short; el.title = txt;
+  const lv = +(p.root.dataset.pc || 0);
+  const want = lv >= 2 ? short : txt;
+  if (el.textContent !== want) el.textContent = want;
 }
 // Расчёт контура одной строкой (short — для подписи под диаграммой).
 function contourCalcText(short){
@@ -13367,8 +13662,32 @@ function renderPaneBadges(p){
   if (host._sig === sig) return;
   host._sig = sig;
   host.innerHTML = '';
-  // Активные фильтры элемента (те же, что на вкладке «Фильтры» справа).
-  (allData.length ? activeItemFilters() : []).forEach(flt => {
+  /*
+    Активные фильтры элемента (те же, что на вкладке «Фильтры» справа) —
+    одной плашкой, по строке на фильтр. В тесной диаграмме (pc2) несколько
+    фильтров сворачиваются в «Фильтры: … ▾», щелчок раскрывает список.
+  */
+  const list = allData.length ? activeItemFilters() : [];
+  const box = makeEl('div', 'pb-fbox' + (list.length > 1 ? ' multi' : ''));
+  const rows = makeEl('div', 'pbf-rows');
+  const sum = makeEl('div', 'pbf-sum');
+  const tips = [];
+  sum.appendChild(makeEl('span', 'pbf-k', 'Фильтры'));
+  const sumV = makeEl('span', 'pbf-v', '');
+  sum.appendChild(sumV);
+  sum.appendChild(makeEl('span', 'pbf-n', String(list.length)));
+  sum.appendChild(makeEl('span', 'pbf-caret', '\u25BE'));
+  sum.addEventListener('click', e => {
+    e.stopPropagation();
+    box.classList.toggle('open');
+    if (box.classList.contains('open')){
+      const off = ev => { if (!box.contains(ev.target)){ box.classList.remove('open'); box.ownerDocument.removeEventListener('pointerdown', off, true); } };
+      box.ownerDocument.addEventListener('pointerdown', off, true);
+    }
+  });
+  box.appendChild(sum);
+  box.appendChild(rows);
+  list.forEach(flt => {
     const f = getField(flt.key);
     if (!f) return;
     const v = filterChipValue(f);
@@ -13401,8 +13720,14 @@ function renderPaneBadges(p){
       clearTimeout(clickT);
       activateAllFilterValues(flt.key);
     });
-    host.appendChild(chip);
+    rows.appendChild(chip);
+    tips.push(f.name + ': ' + v.text);
   });
+  if (rows.childElementCount){
+    sumV.textContent = list.map(flt => { const f = getField(flt.key); return f ? f.name : ''; }).filter(Boolean).join(', ');
+    sum.title = tips.join('\n') + '\nЩелчок — показать фильтры';
+    host.appendChild(box);
+  }
   host.hidden = !host.childElementCount;
 }
 
@@ -23710,7 +24035,7 @@ function renderPaneLegend(p, force){
   над кнопками, и ничего не закрывает.
 */
 const PANE_TOOLS_MIN_W = 160;
-function layoutPaneOverlays(p){
+function layoutPaneOverlays(p, noScale){
   const L = p && p.legend;
   if (!L) return;
   const vis = L.classList.contains('visible');
@@ -23729,7 +24054,7 @@ function layoutPaneOverlays(p){
   // Полоса выделения — по месту, которое осталось после легенды; шкала — ниже плашек.
   const sb = p.root.querySelector('.sel-bar');
   if (sb && !sb.hidden) fitSelBar(sb);
-  if (p.dscale && p.dscale.classList.contains('visible')) withPane(p, placeDensityScale);
+  if (!noScale && p.dscale && p.dscale.classList.contains('visible')) withPane(p, placeDensityScale);
 }
 /*
   Легенде наверху тесно — внизу: справа над кнопками или слева над масштабом,
