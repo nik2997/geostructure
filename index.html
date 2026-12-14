@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="stereonet3d-build" content="55">
+<meta name="stereonet3d-build" content="57">
 <title>Stereonet 3D</title>
 <style>
 /* Шрифт приложения вшит в файл — одинаковый на любом компьютере и без интернета.
@@ -740,14 +740,22 @@ html,body{height:100%;overflow:hidden}
 .tb-blk{display:flex;align-items:center;gap:7px;min-width:0}
 .tb-import{grid-column:1;gap:4px;padding-left:4px}
 .tb-3d{grid-column:2;padding-left:6px}
-.tb-right{grid-column:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding-left:6px}
+.tb-right{grid-column:4;display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding-left:6px}
 .tb-diag,.tb-diag.chart-tools{flex:1 1 auto;flex-wrap:nowrap;row-gap:4px}
 
 .tb-cap{font-size:13px;font-weight:600;color:var(--tx-777b74,#777b74);white-space:nowrap;margin-right:1px}
 /* Узкий экран: шапка остаётся в одну строку — без подписей блоков, затем без стрелок у кнопок. */
 @media (max-width: 1540px){
   .tb-cap{display:none}
-  .tb-right{gap:8px}
+  .tb-right{gap:7px}
+}
+@media (max-width: 1440px){
+  .brand-name h1{font-size:15px}
+  .brand-name{gap:4px}
+  .brand .app-version{display:none}
+  .lang-btn{padding:0 4px;margin-left:0}
+  .tb-mini{gap:2px}
+  .tb-mini .help-btn{width:26px;height:26px}
 }
 @media (max-width: 1320px){
   .pop-btn .pb-car{display:none}
@@ -773,7 +781,7 @@ html,body{height:100%;overflow:hidden}
 .tb-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tb-brand{flex:none;gap:10px;justify-content:flex-end}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
-.brand-name{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.brand-name{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
 .brand-name h1{margin:0;font-size:16px;line-height:1.1}
 .brand .app-version{font-size:11.5px;color:var(--tx-8a8d86,#8a8d86);font-variant-numeric:tabular-nums}
 .brand .made-by{padding:0}
@@ -800,8 +808,50 @@ html,body{height:100%;overflow:hidden}
 .toolbar .spacer{flex:1}
 .help-btn{width:30px;height:30px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);background:var(--bg-fff,#fff);color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer}
 .help-btn:hover{border-color:var(--accent);color:var(--accent)}
-.tb-mini{display:flex;flex-direction:row;align-items:center;gap:5px;flex:none}
-.tb-mini .help-btn{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.fs-btn{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.side-fb{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-fff,#fff);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;min-width:0;overflow:hidden;white-space:nowrap}
+.side-fb svg{flex:none}
+.side-fb span{overflow:hidden;text-overflow:ellipsis}
+.side-fb:hover{border-color:var(--accent);color:var(--accent)}
+.main-grid.side-collapsed .side-fb{display:none}
+.side-theme{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-left:auto;border:1px solid var(--border);border-radius:7px;background:var(--bg-fff,#fff);color:var(--muted);cursor:pointer;flex:none}
+.side-theme:hover{border-color:var(--accent);color:var(--accent)}
+.side-theme svg{width:14px;height:14px}
+.main-grid.side-collapsed .side-foot{flex-direction:column-reverse;align-items:center;gap:6px}
+.main-grid.side-collapsed .side-theme{margin:0}
+.fs-btn .fs-off{display:none}
+.fs-btn.on .fs-on{display:none}
+.fs-btn.on .fs-off{display:block}
+.lang-btn{align-self:center;height:17px;padding:0 5px;margin-left:2px;border:1px solid var(--border);border-radius:5px;background:var(--bg-fff,#fff);color:var(--muted);font-family:inherit;font-size:10px;font-weight:700;letter-spacing:0.03em;line-height:15px;cursor:pointer}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fb-box{width:min(560px,calc(100vw - 32px));height:auto;max-height:94vh}
+.fb-body{display:flex;flex-direction:column;gap:8px}
+.fb-lab{font-size:13px;font-weight:600}
+.fb-lab span{font-weight:400;color:var(--muted)}
+.fb-body textarea,.fb-body input[type=email]{font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-fff,#fff);color:var(--text);box-sizing:border-box;width:100%}
+.fb-body textarea{resize:vertical;min-height:110px;line-height:1.45}
+.fb-body textarea:focus,.fb-body input[type=email]:focus{outline:none;border-color:var(--accent)}
+.fb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fb-add{height:30px;padding:0 12px;border:1px dashed var(--accent);border-radius:8px;background:none;color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.fb-add:hover{background:var(--bg-eef6f5,#eef6f5)}
+.fb-chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text);cursor:pointer}
+.fb-files{display:flex;flex-wrap:wrap;gap:8px}
+.fb-files:empty{display:none}
+.fb-file{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:92px;font-size:11px;color:var(--muted)}
+.fb-file img,.fb-file .fb-ico{width:92px;height:64px;object-fit:cover;border:1px solid var(--border);border-radius:6px;background:var(--bg-fff,#fff)}
+.fb-file .fb-ico{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+.fb-file .fb-name{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-file .fb-x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--border);background:var(--bg-fff,#fff);color:var(--muted);cursor:pointer;line-height:1;font-size:13px;padding:0}
+.fb-file .fb-x:hover{color:var(--text);border-color:var(--text)}
+.fb-note{font-size:11.5px;color:var(--muted)}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fb-status{font-size:13px;min-height:18px}
+.fb-status.err{color:var(--tx-c0392b,#c0392b)}
+.fb-status.ok{color:var(--accent);font-weight:600}
+.fb-body.drag{outline:2px dashed var(--accent);outline-offset:-6px}
+.tb-mini{display:flex;flex-direction:row;align-items:center;gap:3px;flex:none}
+.tb-mini .help-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:27px;height:27px}
+.tb-mini .help-btn svg{width:14px;height:14px}
 .theme-btn svg{width:15px;height:15px}
 .theme-btn .th-moon{display:none}
 body.theme-dark .theme-btn .th-sun{display:none}
@@ -844,9 +894,10 @@ body.col-resizing{cursor:col-resize;user-select:none}
 .made-by a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .made-by a:hover{color:var(--accent)}
 .main-grid.side-collapsed .made-by{display:none}
-.side-foot .side-collapse{margin:0}
+.side-foot .side-collapse{margin:0 0 0 4px}
+.main-grid.side-collapsed .side-foot .side-collapse{margin:0}
 /* Стрелка сворачивания стоит на месте: и у открытой, и у свёрнутой панели — в 4 px от левого края. */
-.side-foot{padding-left:4px}
+.side-foot{padding-left:4px;justify-content:flex-start}
 .main-grid.side-collapsed .side-foot{justify-content:flex-start}
 /* Версия — под названием. */
 .titlebox .subtitle.app-version{font-size:11.5px;color:var(--tx-8a8d86,#8a8d86);font-variant-numeric:tabular-nums;letter-spacing:0.02em}
@@ -1375,6 +1426,8 @@ body.item-dragging .pane.drop-target{outline:3px dashed var(--accent)}
 .tb-blk.compact .pts-chip .pts-lbl{display:none}
 .tb-blk.compact .pts-chip .pts-open{padding-right:3px}
 .tb-blk.compact .pts-chip input.pts-mini{width:66px}
+.tb-blk.compact .tb-cap{display:none}
+.tb-blk.compact .ct-chip input.pts-mini{width:60px}
 .pb-dots i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(40,40,36,0.55);margin-left:-4px;box-shadow:0 0 0 1px var(--bg-fff,#fff)}
 .pb-dots i:first-child{margin-left:0}
 .pb-bar{width:26px;height:10px;border-radius:3px;box-sizing:border-box;border:1px solid var(--bd-k016,rgba(0,0,0,0.16));background-origin:border-box;background-repeat:no-repeat}
@@ -1744,7 +1797,12 @@ body:has(.wiz-overlay.visible) .toast-host{bottom:auto;top:14px;left:50%;transfo
 #noticeBody{gap:10px;font-size:13.5px;line-height:1.45}
 .help-body h3{margin:6px 0 2px;font-size:14px}
 .help-body p,.help-body li{font-size:13px;line-height:1.5;margin:0}
-.help-body ul{margin:0;padding-left:18px}
+.help-body ul,.help-body ol{margin:0;padding-left:18px}
+.help-body ol li{margin:1px 0}
+.help-more{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}
+.help-more > summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--muted);padding:2px 0;user-select:none}
+.help-more > summary:hover{color:var(--text)}
+.help-more[open] > summary{margin-bottom:2px}
 .help-body kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg-fff,#fff)}
 .imp-radio-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .dsb-wrap{margin-top:10px;border:1px solid var(--border);border-radius:9px;overflow:auto;background:var(--bg-fff,#fff)}
@@ -1762,7 +1820,7 @@ body:has(.wiz-overlay.visible) .toast-host{bottom:auto;top:14px;left:50%;transfo
 .dsb-status.ok{color:var(--tx-2e7d32,#2e7d32)}
 .dsb-status.dup{color:var(--tx-b26a00,#b26a00)}
 .dsb-status.bad{color:var(--tx-a33a2f,#a33a2f)}
-body.drop-active::after{content:'Отпустите файлы: DXF — каркас, CSV/XLSX — точки, проекты DS и .dips8 — скважины, HTML — проект';position:fixed;inset:10px;z-index:3000;border:3px dashed var(--accent);border-radius:16px;background:rgba(15,107,112,0.08);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--accent);pointer-events:none}
+body.drop-active::after{content:var(--drop-msg,'Отпустите файлы: DXF — каркас, CSV/XLSX — точки, проекты DS и .dips8 — скважины, HTML — проект');position:fixed;inset:10px;z-index:3000;border:3px dashed var(--accent);border-radius:16px;background:rgba(15,107,112,0.08);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--accent);pointer-events:none}
 .flt-search{width:100%;box-sizing:border-box}
 .analysis .sp-table th:nth-child(5),.analysis .sp-table th:nth-child(6){width:36px}
 .analysis .sp-table th:nth-child(7){width:38px}
@@ -2139,11 +2197,11 @@ body.theme-mid .theme-btn .th-half{display:inline}
       </div>
       <div class="tb-blk tb-brand">
         <div class="brand">
-          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v55</span></div>
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v57</span><button type="button" class="lang-btn" id="langBtn">RU</button></div>
           <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
         </div>
         <div class="tb-mini">
-  <button type="button" class="help-btn theme-btn" id="themeBtn" title="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="th-moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><g class="th-half"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></g><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+          <button type="button" class="help-btn fs-btn" id="fsBtn" title="На весь экран"><svg class="fs-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
           <button type="button" class="help-btn" id="helpBtn" title="Справка">?</button>
         </div>
       </div>
@@ -2176,6 +2234,8 @@ body.theme-mid .theme-btn .th-half{display:inline}
         <div class="nav-multi" id="navMulti" hidden></div>
         <div class="side-foot">
           <button type="button" class="side-collapse" id="sideCollapse" title="Свернуть панель">‹</button>
+          <button type="button" class="side-fb" id="feedbackBtn" title="Сообщить о проблеме или предложить улучшение"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5a2 2 0 0 1-2 2H8.5L4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg><span>Обратная связь</span></button>
+          <button type="button" class="side-theme theme-btn" id="themeBtn" title="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="th-moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><g class="th-half"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></g><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
         </div>
         <div class="side-resizer" id="sideResizer" title="Потяните, чтобы изменить ширину панели; двойной щелчок — как было"></div>
       </aside>
@@ -2429,6 +2489,32 @@ body.theme-mid .theme-btn .th-half{display:inline}
   </div>
 </div>
 
+<!-- Обратная связь. -->
+<div id="feedbackOverlay" class="wiz-overlay">
+  <div class="wiz-box fb-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="fbClose" title="Закрыть">✕</button>
+      <h2>Обратная связь</h2>
+    </div>
+    <div class="wiz-body fb-body" id="fbBody">
+      <label class="fb-lab" for="fbText">Что случилось или что улучшить?</label>
+      <textarea id="fbText" rows="7" placeholder="Опишите, что делали и что пошло не так. Скриншот можно вставить сюда же — Ctrl+V."></textarea>
+      <div class="fb-files" id="fbFiles"></div>
+      <div class="fb-row">
+        <button type="button" class="fb-add" id="fbAdd">+ Скриншот или файл</button>
+        <label class="fb-chk"><input type="checkbox" id="fbSnap" checked> Приложить снимок диаграммы</label>
+        <input type="file" id="fbFile" accept="image/*,.txt,.csv,.dxf,.dips8" multiple hidden>
+      </div>
+      <label class="fb-lab" for="fbContact">Почта для ответа <span>(необязательно)</span></label>
+      <input type="email" id="fbContact" placeholder="name@example.com" autocomplete="email">
+      <input type="text" id="fbHp" tabindex="-1" autocomplete="off" class="fb-hp" aria-hidden="true">
+      <div class="fb-note">К сообщению добавятся версия программы и браузер.</div>
+      <div class="fb-status" id="fbStatus"></div>
+    </div>
+    <div class="wiz-foot"><div class="spacer"></div><button type="button" class="secondary" id="fbCancel">Отмена</button><button type="button" id="fbSend">Отправить</button></div>
+  </div>
+</div>
+
 <!-- Справка. -->
 <div id="helpOverlay" class="wiz-overlay">
   <div class="wiz-box">
@@ -2554,10 +2640,195 @@ const APP_TEMPLATE = (() => {
   return '<!DOCTYPE html>\n' + root.outerHTML;
 })();
 
-// Перевод не нужен (интерфейс только русский), но перенесённый код
-// Dynamic Stereonet вызывает t() — оставляем тождественную функцию.
+/* ===== Язык интерфейса: русский / English =====
+  Исходный текст программы — русский. В английском режиме всё, что
+  попадает на экран, переводится по словарю I18N_DICT на выходе: текст
+  и подсказки элементов (textContent, innerHTML, title, placeholder…),
+  надписи на холстах (fillText) и сообщения. Составные строки
+  («Фильтр «Type»: 3 из 5…») переводятся по кускам — словарь собран из
+  всех строк программы. Язык по умолчанию — как у браузера (русский —
+  если первым стоит ru), выбор запоминается.
+*/
+const I18N_DICT = {"Отпустите файлы: DXF — каркас, CSV/XLSX — точки, проекты DS и .dips8 — скважины, HTML — проект":"Drop files: DXF — surface, CSV/XLSX — points, DS projects and .dips8 — boreholes, HTML — project","Данные и проект":"Data and project","Загрузить каркас, точки картирования или скважины":"Load a surface, mapping points or boreholes","Открыть сохранённый проект":"Open a saved project","Сохранить всё (данные, рельеф, группы, системы) одним файлом":"Save everything (data, terrain, groups, sets) in one file","Точки в 3D: точки, объёмные шарики или диски; прозрачность показывает только ближайший слой":"Points in 3D: points, solid balls or discs; transparency shows only the nearest layer","Размер точек в 3D":"Point size in 3D","Все настройки точек в 3D":"All 3D point settings","Закрыть (Esc)":"Close (Esc)","Закрыть":"Close","Вид точек в 3D":"3D point style","Плоские круглые точки без объёма":"Flat round points without volume","Объёмные шарики: так лучше видно много данных":"Solid balls: easier to read dense data","Диски в плоскости трещины: видно падение":"Discs in the fracture plane: dip is visible","Размер точек":"Point size","Постоянный на экране: при приближении не меняется":"Constant on screen: does not change when zooming","В метрах: при приближении точки крупнее":"In metres: points get larger as you zoom in","Точки видны сквозь рельеф":"Points visible through terrain","Точки открытого элемента (и второй диаграммы) — яркие, остальные — бледнее":"Points of the open item (and the second diagram) are bright, the rest are faded","Цвет точек":"Point colour","Рельеф: какой каркас, цвет, прозрачность, ортофотоплан; подписи скважин, перспектива":"Terrain: which surface, colour, transparency, orthophoto; borehole labels, perspective","Каркас, который считается рельефом: по нему — подсветка опасных участков, откос у точек и цвет по отметке":"Surface used as terrain: hazard highlighting, slope at points and elevation colouring are based on it","Цвет рельефа":"Terrain colour","Без перспективы — параллельная проекция (удобна для плана и разрезов)":"No perspective — parallel projection (handy for plans and sections)","Диаграмма":"Diagram","Общие настройки диаграммы: полусфера, проекция, сетка, подписи":"General diagram settings: hemisphere, projection, grid, labels","Полусфера":"Hemisphere","Проекция":"Projection","Сетка Вульфа: углы сохраняются":"Wulff net: angles are preserved","Сетка Шмидта: площади сохраняются":"Schmidt net: areas are preserved","Сетка":"Grid","Круги равного падения и лучи через 10°":"Circles of equal dip and rays every 10°","Меридианы и параллели через 10°":"Meridians and parallels every 10°","Азимуты по краю круга через 10°":"Azimuths around the circle every 10°","Полусфера, проекция и число точек — под диаграммой":"Hemisphere, projection and point count below the diagram","Полюса на диаграмме: размер, прозрачность, цвет":"Poles on the diagram: size, transparency, colour","Размер полюсов на диаграмме":"Pole size on the diagram","Все настройки точек на диаграмме":"All diagram point settings","Размер полюсов на диаграмме; 0 — без полюсов":"Pole size on the diagram; 0 — no poles","Настройки контура плотности":"Density contour settings","Насыщенность контура":"Contour intensity","Автоматически подобрать шкалу контура":"Fit the contour scale automatically","Показывать контур плотности":"Show density contour","Вернуть настройки контура как по умолчанию":"Reset contour settings to defaults","Вид контура":"Contour style","Плавный переход цвета":"Smooth colour gradient","Заливка ступенями по интервалам":"Stepped fill by intervals","Только линии на границах интервалов":"Lines at interval boundaries only","Ступени и линии на их границах":"Steps with lines at their boundaries","Расчёт плотности":"Density calculation","Ядро Фишера; ширина сглаживания задаётся ползунком насыщенности (как окно подсчёта ≈ 1–4 %). Шкала — во сколько раз плотнее равномерного распределения. Для сравнения и отчёта — «Фишер» или «Шмидт» с явным окном":"Fisher kernel; smoothing width is set by the intensity slider (like a counting window ≈ 1–4 %). Scale — how many times denser than a uniform distribution. For comparison and reports use «Fisher» or «Schmidt» with an explicit window","Распределение Фишера по окну подсчёта":"Fisher distribution with a counting window","Распределение Шмидта: доля замеров в окне подсчёта":"Schmidt distribution: share of measurements in the counting window","Окно подсчёта — доля площади полусферы":"Counting window — share of the hemisphere area","Диапазон контура: от":"Contour range: from","От: реже — без цвета":"From: sparser — no colour","Диапазон контура: до":"Contour range: to","До: плотнее — верхний (красный) цвет":"To: denser — top (red) colour","Диапазон снова по данным (Авто)":"Range from data again (Auto)","Палитра контура":"Contour palette","Шкала плотности слева от круга":"Density scale to the left of the circle","Подписи шкалы":"Scale labels","Абсолютная сумма вкладов замеров в каждой ячейке; общая шкала для сравниваемых диаграмм":"Absolute sum of measurement contributions in each cell; common scale for compared diagrams","Нормированная доля замеров на площадь или в окне подсчёта":"Normalised share of measurements per area or in the counting window","Доля от самого плотного места каждой диаграммы":"Share of the densest spot of each diagram","Сколько диаграмм показывать":"How many diagrams to show","Одна диаграмма":"One diagram","Две диаграммы рядом":"Two diagrams side by side","Две диаграммы одна над другой":"Two diagrams one above the other","Тёмная тема":"Dark theme","Сообщить о проблеме или предложить улучшение":"Report a problem or suggest an improvement","Справка":"Help","Как учитывать выборку для точек картирования":"How to treat the selection for mapping points","Свернуть панель":"Collapse panel","Потяните, чтобы изменить ширину панели; двойной щелчок — как было":"Drag to change the panel width; double-click — reset","Сведения о выделенных точках":"Selected points info","Показать все параметры":"Show all parameters","Потяните вниз или вверх, чтобы изменить высоту":"Drag up or down to change the height","Потяните, чтобы изменить ширину":"Drag to change the width","Вынести диаграммы в отдельное окно (например, на второй монитор)":"Move diagrams to a separate window (e.g. a second monitor)","Вынести диаграммы в отдельное окно":"Move diagrams to a separate window","Предыдущий в списке":"Previous in list","Следующий в списке":"Next in list","Потяните — шире или уже; двойной щелчок — как было":"Drag — wider or narrower; double-click — reset","Закрыть и вернуться к «Выборке» (Esc)":"Close and return to «Selection» (Esc)","Показать здесь синими точки, выделенные на соседней диаграмме":"Show here in blue the points selected on the other diagram","Учитывать точки, выделенные на соседней диаграмме, в контуре плотности этой (включает и показ ●)":"Include points selected on the other diagram in this diagram's density contour (also turns on ●)","Связать обводку двух диаграмм: область, обведённая мышью на одной, выделяется и на другой":"Link lasso on both diagrams: an area outlined on one is selected on the other too","Окно выше на шаг (↑)":"Window up one step (↑)","Проиграть окно сверху вниз":"Play the window from top to bottom","Окно ниже на шаг (↓)":"Window down one step (↓)","Сохранить снимок диаграммы (PNG; при двух диаграммах — обе одной картинкой)":"Save diagram image (PNG; with two diagrams — both in one image)","Записать проход окна по Z: GIF или видео (с текущими шириной, шагом и скоростью окна)":"Record the Z window pass: GIF or video (with the current window width, step and speed)","Копировать картинкой: диаграмма, шкала, легенда, условия (при двух диаграммах — обе). Вставить — Ctrl+V":"Copy as image: diagram, scale, legend, conditions (with two diagrams — both). Paste — Ctrl+V","Экспорт точек диаграммы и всех данных в Excel":"Export diagram points and all data to Excel","Экспорт в .dips8: все замеры элемента и фильтр, повторяющий диаграмму (включён). Каждая скважина — своя траверса (керн α/β или телевьюер) с устьем и инклинометрией; системы — столбец Set и окна":"Export to .dips8: all measurements of the item and a filter matching the diagram (enabled). Each borehole is its own traverse (core α/β or televiewer) with collar and survey; sets — Set column and windows","Уменьшить":"Zoom out","Увеличить":"Zoom in","Скользящее окно по отметке Z":"Sliding window by elevation Z","Скользящее окно по отметке Z (у скважины — и по глубине, From–To): на диаграмме — только замеры внутри окна":"Sliding window by elevation Z (for a borehole also by depth, From–To): the diagram shows only measurements inside the window","Колонка и скорость":"Column and speed","Выключить окно":"Turn window off","Окно по отметке или по глубине":"Window by elevation or by depth","Окно по отметке Z":"Window by elevation Z","Окно по глубине по стволу (From–To) — когда открыта скважина":"Window by depth along hole (From–To) — when a borehole is open","Окно: перетащите, края — тяните; колесо мыши и стрелки — шаг":"Window: drag it, drag the edges; mouse wheel and arrows — step","Верх окна: тяните, двойной щелчок — ввести":"Window top: drag, double-click — type a value","Низ окна: тяните, двойной щелчок — ввести":"Window bottom: drag, double-click — type a value","Верх окна, Z":"Window top, Z","Низ окна, Z":"Window bottom, Z","Ширина окна: введите число — окно сразу станет такой ширины (верх остаётся на месте)":"Window width: type a number — the window takes this width at once (the top stays put)","Шаг окна при проигрывании, стрелках и колесе мыши":"Window step for playback, arrows and mouse wheel","Системы трещин на диаграмме: окна систем, их средние и подписи":"Joint sets on the diagram: set windows, their means and labels","Таблицы — в буфер обмена, вставляются в Excel":"Tables — to the clipboard, paste into Excel","Диаграммы, шкала и таблицы одной картинкой":"Diagrams, scale and tables in one image","Опишите, что делали и что пошло не так. Скриншот можно вставить сюда же — Ctrl+V.":"Describe what you did and what went wrong. You can paste a screenshot right here — Ctrl+V.","Импорт":"Import","Открыть":"Open","Сохранить":"Save","Точки":"Points","Точки в 3D":"Points in 3D","Шарики":"Balls","Диски":"Discs","Размер":"Size","Относительный":"Relative","Абсолютный":"Absolute","пиксели":"pixels","Прозрачность":"Transparency","Поверх рельефа":"Over terrain","Приглушать остальные":"Fade the rest","Цвет":"Colour","общий с диаграммой":"shared with diagram","Рельеф":"Terrain","Рельеф и вид":"Terrain and view","один цвет":"single colour","по отметке":"by elevation","ортофото":"orthophoto","Ортофотоплан":"Orthophoto","Подписи скважин":"Borehole labels","Перспектива":"Perspective","Нижняя":"Lower","Верхняя":"Upper","Равноугольная":"Equal-angle","Равноплощадная":"Equal-area","Полярная":"Polar","Экваториальная":"Equatorial","Подписи азимутов":"Azimuth labels","Подпись условий":"Conditions caption","Точки на диаграмме":"Points on diagram","общий с 3D":"shared with 3D","Контур":"Contour","Насыщенность":"Intensity","Авто":"Auto","Контур плотности":"Density contour","Сбросить":"Reset","Плавный":"Smooth","Ступени":"Steps","Линии":"Lines","Ступени+линии":"Steps+lines","Расчёт":"Calculation","Сглаженный":"Smoothed","Фишер":"Fisher","Шмидт":"Schmidt","Окно подсчёта":"Counting window","% площади":"% of area","Диапазон":"Range","Вернуть по данным":"Reset to data","Интервалов":"Intervals","Цвета":"Colours","Шкала":"Scale","Показывать шкалу":"Show scale","Подписи":"Labels","Число":"Count","% замеров":"% of measurements","% от макс.":"% of max.","Поправка Терцаги":"Terzaghi correction","Мин. угол":"Min. angle","Картирование":"Mapping","без поправки":"no correction","окно на откосе":"window on slope","линия вдоль откоса":"line along slope","Данные":"Data","Выборка и группы":"Selection and groups","Загрузите данные":"Load data","Рельеф (DXF или точки и линии), точки картирования (CSV, XLSX) и скважины — кнопками в шапке или перетащите файлы сюда.":"Terrain (DXF or points and lines), mapping points (CSV, XLSX) and boreholes — use the header buttons or drop files here.","Браузер не поддерживает WebGL 2 — 3D-вид недоступен. Откройте файл в свежем Chrome, Edge, Яндекс Браузере или Firefox.":"The browser does not support WebGL 2 — the 3D view is unavailable. Open the file in a recent Chrome, Edge, Yandex Browser or Firefox.","Выборка":"Selection","Снять выборку":"Clear selection","Плотность":"Density","Окно по Z":"Z window","Окно":"Window","ширина":"width","м":"m","шаг":"step","Фильтры":"Filters","Системы":"Sets","Кинематика":"Kinematics","Системы трещин":"Joint sets","Скважина":"Borehole","Отмена":"Cancel","Назад":"Back","Далее":"Next","Точки картирования — ввод":"Mapping points — input","Добавить":"Add","Точки картирования":"Mapping points","Загрузить":"Load","Поверхность по точкам и линиям":"Surface from points and lines","Не строить":"Don't build","Построить":"Build","Сравнение":"Comparison","Копировать таблицы":"Copy tables","Сохранить PNG":"Save PNG","Скважины из проектов Dynamic Stereonet и .dips8":"Boreholes from Dynamic Stereonet projects and .dips8","Добавить файлы…":"Add files…","Обратная связь":"Feedback","Что случилось или что улучшить?":"What happened or what could be better?","+ Скриншот или файл":"+ Screenshot or file","Приложить снимок диаграммы":"Attach diagram image","Почта для ответа":"Email for a reply","(необязательно)":"(optional)","К сообщению добавятся версия программы и браузер.":"The app version and browser will be added to the message.","Отправить":"Send","Как пользоваться":"How to use","Понятно":"Got it","Подождите…":"Please wait…","замер":"measurement","замера":"measurements","замеров":"measurements","точка":"point","точки":"points","точек":"points","Файл не похож на книгу Excel (нет структуры архива).":"The file does not look like an Excel workbook (no archive structure).","Браузер не умеет распаковывать книги Excel. Сохраните файл как CSV.":"The browser cannot unpack Excel workbooks. Save the file as CSV.","В файле не найдена книга Excel.":"No Excel workbook found in the file.","Лист":"Sheet","В книге не найдено ни одного листа.":"No sheets found in the workbook.","Файл не похож на книгу Excel 97–2003.":"The file does not look like an Excel 97–2003 workbook.","В файле не найден лист Excel.":"No Excel sheet found in the file.","Файл повреждён: не удалось разобрать записи.":"The file is damaged: records could not be parsed.","Лист 1":"Sheet 1","Столбец":"Column","Файл пуст.":"The file is empty.","+ строка":"+ row","+ столбец":"+ column","Очистить":"Clear","не число":"not a number","меньше":"less than","больше":"greater than","Строк с данными:":"Rows with data:","· ошибок в ячейках:":"· cell errors:","Нажмите, чтобы переименовать":"Click to rename","Удалить столбец":"Delete column","Удалить строку":"Delete row",": пусто":": empty","полусфера,":"hemisphere,","равноплощадная":"equal-area","равноугольная":"equal-angle","проекция":"projection","Двоичный DXF не поддерживается. Сохраните файл как текстовый (ASCII) DXF.":"Binary DXF is not supported. Save the file as text (ASCII) DXF.","Для поверхности нужно хотя бы три точки.":"At least three points are needed for a surface.","Наибольшее ребро треугольника, м":"Longest triangle edge, m","Более длинные треугольники (края, пустоты) отбрасываются; 0 — без обрезки.":"Longer triangles (edges, gaps) are discarded; 0 — no trimming.","НАЗВАНИЕ:":"NAME:","Рельеф — по нему анализ (откос у точек: кинематика, Терцаги), раскраска по отметке и ортофото":"Terrain — used for analysis (slope at points: kinematics, Terzaghi), elevation colouring and orthophoto","В триангуляцию пойдёт ≈":"Triangulation will use ≈","точек.":"points.","Отметьте хотя бы один слой.":"Check at least one layer.","Построение поверхности…":"Building the surface…","Проверка по бровкам…":"Checking against crests…","Скрыты слои:":"Hidden layers:","Поверхность:":"Surface:","треугольников за":"triangles in","мс":"ms","· отброшено длинных:":"· long ones discarded:","Поверхность срезает уступы":"The surface cuts the benches","% треугольников (":"% of triangles (",") пересекают бровки или подошвы в плане. Там откос у точек выходит положе настоящего, и плоское скольжение, клин и опрокидывание могут не найтись.":") cross crests or toes in plan. There the slope at points comes out flatter than it really is, and planar sliding, wedge and toppling may be missed.","Постройте поверхность заново с шагом уплотнения":"Rebuild the surface with a densification step of","Перестроить…":"Rebuild…","Оставить как есть":"Keep as is","· поперёк бровок:":"· across crests:","% треугольников":"% of triangles","нет":"none","Не удалось построить поверхность:":"Could not build the surface:","Бровки и подошвы — рёбрами треугольников (":"Crests and toes as triangle edges (","отрезков)":"segments)",", поперёк бровок:":", across crests:","Линии пересекаются друг с другом в":"Lines intersect each other in","месте":"place","местах":"places",", в":", in","из них отметки линий расходятся больше чем на":"of them the line elevations differ by more than","м (до":"m (up to","м). Поверхность проходит через среднюю отметку — уступ там искажён. Проверьте эти места в съёмке:":"m). The surface passes through the mean elevation — the bench is distorted there. Check these places in the survey:","ΔZ, м":"ΔZ, m","…и ещё":"…and","— весь список копируется кнопкой слева внизу.":"more — the whole list is copied with the button at the bottom left.","Точки, совпадающие в плане (ближе":"Points coinciding in plan (closer than","см), но с разными отметками:":"cm) but with different elevations:","место":"place","места":"places","мест":"places","с разницей больше":"differing by more than","м, наибольшая —":"m, the largest —","м (X":"m (X","). Например, точка съёмки на линии с другой отметкой или бровка точно над подошвой. Взята средняя отметка.":"). For example, a survey point on a line with a different elevation, or a crest exactly above a toe. The mean elevation was used.","Отрезков линий, не ставших рёбрами:":"Line segments that did not become edges:","— линии там почти касаются друг друга.":"— the lines almost touch each other there.","Поверхность построена — проверьте линии":"Surface built — check the lines","Копировать пересечения":"Copy intersections","Z линии 1":"Z of line 1","Z линии 2":"Z of line 2","Линия 1":"Line 1","Линия 2":"Line 2","Пересечения линий скопированы:":"Line intersections copied:","Не удалось скопировать":"Could not copy","повреждён каталог TIFF":"TIFF directory is damaged","слишком большой тег TIFF":"TIFF tag is too large","это не TIFF":"this is not a TIFF","в TIFF нет изображения":"the TIFF has no image","браузер не умеет распаковывать Deflate":"the browser cannot unpack Deflate","сжатие TIFF":"TIFF compression","не поддерживается":"is not supported","бит на канал не поддерживается":"bits per channel are not supported","TIFF с дробными значениями (float) — не снимок":"TIFF with floating-point values is not an image","несжатый YCbCr не поддерживается — сохраните TIFF в RGB":"uncompressed YCbCr is not supported — save the TIFF as RGB","CMYK не поддерживается — сохраните TIFF в RGB":"CMYK is not supported — save the TIFF as RGB","в TIFF нет данных изображения":"the TIFF has no image data","Выберите файл ортофотоплана .tif / .tiff":"Choose an orthophoto file .tif / .tiff","Назначьте рельеф в «Данных» — снимок натягивается на него":"Assign the terrain in «Data» — the image is draped over it","Сначала загрузите каркас рельефа — снимок натягивается на него":"Load the terrain surface first — the image is draped over it","3D-вид недоступен — снимок не на что натянуть":"The 3D view is unavailable — nothing to drape the image over","Ортофотоплан «":"Orthophoto «","не удалось прочитать размер снимка":"could not read the image size","в TIFF нет привязки — выберите вместе с ним файл привязки .tfw":"the TIFF has no georeference — choose the .tfw world file together with it","снимок в градусах (широта/долгота) — нужен в той же проекции, что и рельеф":"the image is in degrees (latitude/longitude) — it must be in the same projection as the terrain","X снимка сдвинут на":"Image X shifted by","000 000 м (номер зоны)":"000 000 m (zone number)","снимок не попадает на рельеф — проверьте систему координат":"the image does not fall on the terrain — check the coordinate system","Ортофотоплан: подготовка к сохранению…":"Orthophoto: preparing to save…","пикс.,":"px,","м/пикс.":"m/px","Ортофотоплан не загружен:":"Orthophoto not loaded:","Ортофотоплан из проекта не прочитан":"Orthophoto from the project could not be read","каркас":"surface","линии":"lines","Показать / скрыть слой":"Show / hide layer","Цвет слоя":"Layer colour","— для всех выбранных строк":"— for all selected rows","· слой":"· layer","Прозрачность каркаса:":"Surface transparency:","— для всех выбранных каркасов":"— for all selected surfaces","рельеф":"terrain","Рельеф: по нему анализ (откос у точек — кинематика, Терцаги), раскраска по отметке и ортофото. Щелчок — снять":"Terrain: used for analysis (slope at points — kinematics, Terzaghi), elevation colouring and orthophoto. Click — unset","Сделать рельефом (вместо текущего). Остальные каркасы — только для вида":"Make terrain (instead of the current one). Other surfaces are for display only","↻ Перестроить поверхность…":"↻ Rebuild surface…","△ Построить поверхность по точкам и линиям…":"△ Build surface from points and lines…","Ctrl+щелчок, Shift+щелчок — выбрать несколько строк; глаз у выбранной строки — показать или скрыть все выбранные":"Ctrl+click, Shift+click — select several rows; the eye on a selected row shows or hides all selected","Скрыть все каркасы":"Hide all surfaces","Показать все каркасы":"Show all surfaces","Каркасы":"Surfaces","Нет":"None","Убрать файл":"Remove file","Показать / скрыть все слои":"Show / hide all layers","Рельеф — один из слоёв этого файла":"Terrain is one of the layers of this file","слой":"layer","слоя":"layers","слоёв":"layers","Показать слои":"Show layers","Свернуть слои":"Collapse layers","Замеры":"Measurements","Щелчок по строке — открыть на диаграмме; ↑ ↓ — соседняя; Ctrl+щелчок, Shift+щелчок — несколько вместе в «Выборке»":"Click a row — open on the diagram; ↑ ↓ — next/previous; Ctrl+click, Shift+click — several together in «Selection»","всё картирование":"all mapping","все скважины":"all boreholes","Скрыть":"Hide","Показать":"Show","Развернуть список":"Expand list","Свернуть список":"Collapse list","каркаса":"surfaces","каркасов":"surfaces","Только «":"Only «","Только":"Only","набор":"set","набора":"sets","наборов":"sets","Скрыть все, кроме отмеченных":"Hide all except checked","в 3D":"in 3D","Alt+глаз":"Alt+eye","Скрыть набор (в 3D и на всех диаграммах)":"Hide set (in 3D and on all diagrams)","Показать набор":"Show set",". Alt+щелчок — скрыть все остальные":". Alt+click — hide all others","Открыть скважину в мастере ввода":"Open the borehole in the input wizard","Открыть точки в мастере ввода":"Open the points in the input wizard","Снять все фильтры «":"Clear all filters of «","Свернуть все":"Collapse all","Свернуть все раскрытые фильтры":"Collapse all expanded filters","Загрузите замеры — кнопками «Импорт» в шапке.":"Load measurements with the «Import» buttons in the header.","В «Выборке» пока нет точек. Обведите их в 3D (Лассо, Рамка) или отметьте скважины и группы в списке слева Ctrl+щелчком — тогда здесь появятся фильтры.":"«Selection» has no points yet. Outline them in 3D (Lasso, Box) or check boreholes and groups in the list on the left with Ctrl+click — filters will appear here.","Набор скрыт — включите его глаз в «Данных».":"The set is hidden — turn on its eye in «Data».","Все замеры вне среза по отметке Z (кнопка «Отметка Z» в 3D).":"All measurements are outside the Z elevation cut («Elevation Z» button in 3D).","Нет замеров.":"No measurements.","Применить к… ▾":"Apply to… ▾","Выключить окраску":"Turn off colouring","Окраска точек по полю «":"Colour points by field «","На диаграмме все":"All on the diagram:","Остальные":"The remaining","отсекают фильтры":"are cut by filters","Те же фильтры — другим скважинам, наборам, группам":"Same filters for other boreholes, sets, groups","Нет активных фильтров":"No active filters","Фильтр действует на:":"The filter applies to:","Выбрать все":"Select all","Поиск значения…":"Search value…","числа как категории":"numbers as categories","от":"from","до":"to","весь диапазон":"full range","показывать без значения (":"show without value (","Окраска":"Colouring","цвета по данным":"colours from data","как категории":"as categories","Отмеченным в списке":"Checked in the list","Ctrl+щелчок по строкам":"Ctrl+click on rows","отмеченным":"checked","Всем скважинам":"All boreholes","всем скважинам":"all boreholes","Всему":"Everything","скважины, картирование, группы, «Выборка»":"boreholes, mapping, groups, «Selection»","всему":"everything","Фильтры «":"Filters of «","» применены":"» applied","(у":"(","нет таких полей)":"have no such fields)","Ни у кого из них нет полей с этими фильтрами":"None of them have fields with these filters","Срез по отметке: точки вне диапазона скрыты везде — в 3D и на всех диаграммах":"Elevation cut: points outside the range are hidden everywhere — in 3D and on all diagrams","Снять срез":"Remove cut","В 3D показаны только точки группы":"Only group points are shown in 3D","Остальные наборы скрыты":"Other sets are hidden",". Щелчок — показать все":". Click — show all","Показывать замеры с отметкой":"Show measurements with elevation","обрезать по этим отметкам и каркасы":"clip surfaces at these elevations too","В срезе":"In the cut:","Щелчок — выделить точки «":"Click — select the points of «","» (Ctrl — добавить, Shift — убрать). Двойной щелчок —":"» (Ctrl — add, Shift — remove). Double-click —","скрыть":"hide","показать":"show","значение":"the value","Цвет «":"Colour of «","Двойной щелчок — включить все значения (если включены все — выключить)":"Double-click — turn on all values (if all are on — turn them off)","» выключено — двойной щелчок включит":"» is off — double-click turns it on","У точек «":"Points of «","» нет видимых «":"» have no visible «","Развернуть":"Expand","Свернуть":"Collapse","легенду. Точки окрашены по полю «":"the legend. Points are coloured by field «","» открытого элемента (Ctrl — добавить, Shift — убрать). Двойной щелчок —":"» of the open item (Ctrl — add, Shift — remove). Double-click —","«Выборка» пуста — фильтр некуда ставить: откройте скважину или выберите точки":"«Selection» is empty — nowhere to put a filter: open a borehole or select points","» нет значения «":"» has no value «","Развернуть панель":"Expand panel","Браузер не открыл окно — разрешите всплывающие окна для этого файла":"The browser did not open the window — allow pop-ups for this file","Stereonet 3D — диаграммы":"Stereonet 3D — diagrams","Этот браузер не даёт вынести диаграммы в отдельное окно для файла с диска":"This browser does not allow moving diagrams to a separate window for a file opened from disk","Вернуть диаграммы в главное окно (или просто закройте это окно)":"Return diagrams to the main window (or just close this window)","Вернуть в главное окно":"Return to main window","Вернуть диаграммы в главное окно":"Return diagrams to the main window","Кинематика:":"Kinematics:","плоское скольжение":"planar sliding","клиновое":"wedge","изгибное опрокидывание":"flexural toppling","откос":"slope","откос по поверхности":"slope from surface","пары ближе":"pairs closer than",", угол между плоскостями ≥":", angle between planes ≥","критичных пар":"critical pairs",", выборка пар":", pair sample","критично":"critical","картирование —":"mapping —","Поправка Терцаги (":"Terzaghi correction (","), мин. угол":"), min. angle","Контур:":"Contour:","… ещё":"… and","Диаграмма пуста — нечего сохранять":"The diagram is empty — nothing to save","Вид":"View","Отметка":"Elevation","Падение":"Dip","Азимут":"Azimuth","столбец «":"column «","пустые значения «":"empty values of «","даты «":"dates of «","окно From–To":"From–To window","! в именах":"characters ( ) & | = < > ! in names","пустые значения":"empty values","несовпадение":"mismatch","Диаграмма:":"Diagram:","В элементе нет замеров — нечего сохранять":"The item has no measurements — nothing to save","Фильтр записан столбцом «Диаграмма» (1 — точка на диаграмме):":"The filter is written as the «Diagram» column (1 — point on the diagram):","— условиями не записать":"— cannot be written as conditions","против часовой стрелки и до ближнего к устью апекса":"counter-clockwise and to the apex nearer the collar","против часовой стрелки":"counter-clockwise","до ближнего к устью апекса":"to the apex nearer the collar","Экспорт .dips8: β пересчитан":".dips8 export: β recalculated","В файле .dips8 угол β отсчитывается по часовой стрелке до дальнего от устья апекса эллипса. У скважин":"In a .dips8 file, β is measured clockwise to the ellipse apex farther from the collar. For boreholes","β отсчитан иначе.":"β was measured differently.","Поэтому β в файле пересчитан. Ориентации трещин от этого не меняются, но столбец Orient2 не совпадёт с журналом керна. Линия ориентирования (Orient1 траверсы) — без изменений.":"So β was recalculated in the file. Fracture orientations do not change, but the Orient2 column will not match the core log. The orientation line (traverse Orient1) is unchanged.","Диаграмма пуста — нечего копировать":"The diagram is empty — nothing to copy","Браузер не даёт копировать картинки — сохраните PNG":"The browser does not allow copying images — save a PNG","Обе диаграммы скопированы картинкой — вставьте в документ (Ctrl+V)":"Both diagrams copied as an image — paste into a document (Ctrl+V)","Диаграмма скопирована картинкой — вставьте в документ (Ctrl+V)":"Diagram copied as an image — paste into a document (Ctrl+V)","Не удалось скопировать картинку — сохраните PNG":"Could not copy the image — save a PNG","открывается везде":"opens anywhere","Видео (":"Video (","Видео":"Video","чётче и легче GIF":"sharper and lighter than GIF","этот браузер не умеет записывать видео":"this browser cannot record video","Записать проход окна":"Record the window pass","Останавливаю…":"Stopping…","Окно шире всей шкалы — проходить нечего: сузьте окно":"The window is wider than the whole scale — nothing to pass through: narrow the window","Включите окно по Z":"Turn on the Z window","Этот браузер не умеет записывать видео — сохраните GIF":"This browser cannot record video — save a GIF","Запись GIF":"Recording GIF","Запись видео":"Recording video","Кадр":"Frame","Сохраняю…":"Saving…","Готовлю кадры:":"Preparing frames:","Записываю:":"Recording:","(вкладку не сворачивайте)":"(do not minimise the tab)","Ошибка записи":"Recording error","Не удалось записать:":"Could not record:","Откос Dip, °":"Slope Dip, °","Откос Dip Dir, °":"Slope Dip Dir, °","% выборки":"% of sample","K (Фишер)":"K (Fisher)","Нет данных для экспорта":"No data to export","Экспорт в Excel…":"Exporting to Excel…","Все данные":"All data","нет двоичных данных рельефа":"no binary terrain data","нет данных слоя":"no layer data","блок данных рельефа повреждён":"terrain data block is damaged","Stereonet 3D · открытие проекта":"Stereonet 3D · opening project","Проект":"Project","Чтение файла":"Reading file","МБ":"MB","нет блока данных рельефа":"no terrain data block","нет данных проекта":"no project data","Сохранение проекта…":"Saving project…","Проект не удалось собрать:":"Could not assemble the project:",". Попробуйте сохранить без каркасов или только видимые слои.":". Try saving without surfaces or only the visible layers.","Проект Stereonet 3D":"Stereonet 3D project","Все каркасы —":"All surfaces —","Только видимые слои —":"Visible layers only —","Без каркасов (только замеры и настройки)":"Without surfaces (measurements and settings only)","Сохранение проекта":"Saving the project","Проект — копия приложения с данными: открывается двойным щелчком. Каркасы занимают много места — что сохранить?":"A project is a copy of the app with the data: it opens with a double-click. Surfaces take a lot of space — what to save?","Это не файл проекта Stereonet 3D.":"This is not a Stereonet 3D project file.","Проект сохранён более новой версией приложения.":"The project was saved by a newer version of the app.","Проект повреждён: нет таблицы замеров.":"The project is damaged: no measurement table.","вкл.":"on","вид анализа":"analysis type","угол откоса":"slope angle","направление откоса":"slope direction","доля граней":"face share","площадь граней":"face area","боковой предел":"lateral limit","радиус пар":"pair radius","мин. угол пары":"min. pair angle","порог пар":"pair threshold","порог доли":"share threshold","радиус откоса":"slope radius","грань от":"face from","весь блок":"whole block","нет описания слоя":"no layer description","неизвестный вид слоя":"unknown layer type","данные обрезаны":"data truncated","данные не читаются":"data unreadable","Слой":"Layer","нет вершин линий":"no line vertices","число вершин не сходится — данные обрезаны":"vertex count does not match — data truncated","в координатах вершин не числа":"vertex coordinates are not numbers","лишние индексы":"extra indices","треугольники обрезаны":"triangles truncated","треугольники ссылаются на несуществующие вершины":"triangles refer to non-existent vertices","без описания":"no description","Набор":"Set","Скважины":"Boreholes",": нет устья, траектории или глубины —":": no collar, trajectory or depth —","пропущена":"skipped","пропущены":"skipped","вместе с замерами.":"together with measurements.","Наборы замеров без номера:":"Measurement sets without a number:","— пропущены вместе с замерами.":"— skipped together with measurements.","Список полей замеров (порода, участок и др.) повреждён — значения полей не загружены, ориентация и координаты — загружены.":"The list of measurement fields (rock, area, etc.) is damaged — field values were not loaded, orientation and coordinates were.","Замеры с неверной ориентацией, номером или глубиной:":"Measurements with invalid orientation, number or depth:","— пропущены.":"— skipped.","Замеры картирования без координат X, Y, Z:":"Mapping measurements without X, Y, Z coordinates:","Замеры без набора:":"Measurements without a set:","Привязка рельефа к координатам повреждена — каркасы и поверхности (":"The terrain georeference is damaged — surfaces (","сл.) не загружены.":"layers) were not loaded.","Слой рельефа":"Terrain layer","— не загружен.":"— not loaded.","И ещё слоёв рельефа с повреждёнными данными:":"More terrain layers with damaged data:","Рельеф анализа":"Analysis terrain","не загружен":"not loaded",". Без него нет откоса у точек: кинематика с откосом «по поверхности», поправка Терцаги по откосу и подсветка опасных участков не считаются, пока рельеф не назначен заново.":". Without it there is no slope at points: kinematics with the «from surface» slope, Terzaghi correction by slope and hazard highlighting are not computed until the terrain is assigned again.","нет привязки снимка":"no image georeference","Ортофотоплан не прочитан (":"Orthophoto could not be read (",") — не загружен.":") — not loaded.","В проекте не осталось ни одного читаемого замера или слоя рельефа.":"No readable measurements or terrain layers left in the project.","«Выборка»":"«Selection»","группа «":"group «","Кинематика,":"Kinematics,",": неверные значения (":": invalid values (",") заменены значениями по умолчанию.":") replaced with defaults.","Часть настроек 3D-вида (вид точек, камера) повреждена — они оставлены как сейчас.":"Some 3D view settings (point style, camera) are damaged — they were left as they are.","Слой «":"Layer «","» не прочитан":"» could not be read","Группы скважин (":"Borehole groups (",") стали самими скважинами: их системы, кинематика и фильтры — у скважин в «Данных»":") became the boreholes themselves: their sets, kinematics and filters are on the boreholes in «Data»","Чтение файла ·":"Reading file ·","Не удалось прочитать файл «":"Could not read file «","» — не файл проекта (в нём нет данных)":"» — not a project file (it has no data)","Открывается один проект Stereonet 3D: «":"Only one Stereonet 3D project can be opened: «","Распаковка каркасов":"Unpacking surfaces","Проверка данных":"Checking data","Проверка проекта…":"Checking project…","проект повреждён (":"project is damaged (","Проект не открыт":"Project not opened","Текущие данные не изменены.":"Current data unchanged.","Часть проекта не прочитана — она будет пропущена:":"Part of the project could not be read — it will be skipped:","Текущие данные будут заменены данными проекта.":"Current data will be replaced with the project data.","В них есть несохранённые изменения.":"It has unsaved changes.","Открыть проект «":"Open project «","Сохранить и открыть":"Save and open","Открыть без них":"Open without them","Открыть без сохранения":"Open without saving","Проект «":"Project «","» не открыт: текущий не сохранён":"» not opened: the current one is not saved","Построение сцены":"Building the scene","Готово":"Done","Открытие проекта…":"Opening project…","не удалось запомнить текущие данные (":"could not keep the current data (","Прежние данные восстановлены.":"Previous data restored.","Прежние данные восстановить не удалось.":"Previous data could not be restored.","» открыт":"» opened","без повреждённых частей":"without the damaged parts","DWG не читается без программ Autodesk — сохраните чертёж как DXF (в Deswik CAD: Файл → Экспорт → DXF)":"DWG cannot be read without Autodesk software — save the drawing as DXF (in Deswik CAD: File → Export → DXF)","Формат «":"Format «","» не поддерживается":"» is not supported","для точек картирования нужны столбцы X/Easting, Y/Northing, Z/Elevation, Dip и Dip Direction":"mapping points need X/Easting, Y/Northing, Z/Elevation, Dip and Dip Direction columns","не найдено строк с корректными координатами и ориентацией":"no rows with valid coordinates and orientation found","Добавлен набор «":"Set added: «","» из .dips8 —":"» from .dips8 —","» не импортирован как точки картирования:":"» was not imported as mapping points:","Каркас…":"Surface…","Из файла…":"From file…","Из .dips8…":"From .dips8…","с координатами X/Y/Z и ориентацией":"with X/Y/Z coordinates and orientation","Ввести вручную…":"Enter manually…","Из проектов…":"From projects…","Мастер ввода…":"Input wizard…","Перетащите, чтобы сдвинуть окно. Двойной щелчок — на место":"Drag to move the window. Double-click — back in place","Потяните, чтобы изменить высоту":"Drag to change the height","Потяните, чтобы изменить размер":"Drag to resize","Открыта «Выборка» — вернуться пока некуда":"«Selection» is open — nowhere to go back to yet","светлая":"light","промежуточная (тёмная, диаграммы светлые)":"intermediate (dark, diagrams light)","тёмная":"dark","Тема:":"Theme:",". Щёлкните —":". Click —","Сначала закройте открытое окно":"Close the open window first","Не больше 6 вложений.":"No more than 6 attachments.","Вложения слишком большие (до ~3,5 МБ вместе).":"Attachments are too large (up to ~3.5 MB in total).","файл":"file","Напишите хотя бы пару слов.":"Please write at least a couple of words.","Похоже, в почте ошибка.":"The email address looks wrong.","Отправляю…":"Sending…","Спасибо! Сообщение отправлено.":"Thank you! Message sent.","Не удалось отправить — нет связи с сервером. Текст сохранён, попробуйте ещё раз позже.":"Could not send — no connection to the server. Your text is kept, please try again later.","Чтение замеров":"Reading measurements","Проект открыт не полностью":"Project opened partially","Часть проекта не прочитана и пропущена:":"Part of the project could not be read and was skipped:","Не удалось прочитать вшитый проект:":"Could not read the embedded project:","Не удалось открыть данные проекта:":"Could not open the project data:","Источник":"Source","Файл / скважина":"File / borehole","Отметка Z":"Elevation Z","Глубина по стволу":"Depth along hole","Система трещин":"Joint set","Группа":"Group","Вне систем":"Unassigned","Действует только на скважины":"Applies to boreholes only","скв.":"bh.","Действует только на картирование":"Applies to mapping only","карт.":"map.","Отметка Z:":"Elevation Z:","(нет)":"(none)","(пусто)":"(empty)","из":"of","Открыта «Выборка»: «":"«Selection» is open: «","· Пробел — назад":"· Space — back","Второй диаграмме пока нечего показать — загрузите замеры":"Nothing to show on the second diagram yet — load measurements","Что показать на диаграмме":"What to show on the diagram","Найти скважину, группу, набор…":"Find a borehole, group, set…","Поиск":"Search","справа":"right","слева":"left","снизу":"bottom","сверху":"top","Группы":"Groups","Есть фильтры":"Has filters","Фильтры:":"Filters:","Переименовать":"Rename","В «Выборке»":"In «Selection»","элемент":"item","элемента":"items","элементов":"items","Отмечено:":"Checked:","вместе — в «Выборке»":"together — in «Selection»","Снять отметки (Esc)":"Uncheck (Esc)","Сравнить":"Compare","Диаграммы отмеченных рядом: общая шкала плотности, основные концентрации и сводная таблица":"Diagrams of the checked items side by side: common density scale, main concentrations and a summary table","Группа из них…":"Group from them…","Новая группа из точек всех отмеченных":"New group from the points of all checked items","Удалить группу":"Delete group","Удалить группы (":"Delete groups (","Удалить отмеченные группы (Delete). Скважины и наборы не удаляются":"Delete checked groups (Delete). Boreholes and sets are not deleted","щелчок":"click","Открыть на второй диаграмме":"Open on the second diagram","Открыть на другой диаграмме":"Open on the other diagram","Создать группу из выделенных…":"Create group from selected…","ничего не выделено":"nothing selected","Снять выделение":"Clear selection","Выделить его точки":"Select its points","с фильтрами":"with filters","Переименовать…":"Rename…","Изменить в мастере ввода…":"Edit in the input wizard…","Убрать скважину":"Remove borehole","Убрать набор":"Remove set","Экспорт":"Export","все замеры + фильтр диаграммы":"all measurements + diagram filter","Снимок PNG":"PNG image","Копировать картинкой":"Copy as image","Для диаграммы:":"For the diagram:","Открыть скважину «":"Open borehole «","отдельно":"separately","Добавить её точки в Выборку":"Add its points to Selection","Убрать её точки из Выборки":"Remove its points from Selection","Shift+щелчок":"Shift+click","Вернуть остальные":"Show the rest","Скрыть все остальные":"Hide all others","Копировать таблицу выделенных":"Copy table of selected","Выделить все видимые":"Select all visible","Выделить все точки «":"Select all points of «","Обратить выделение":"Invert selection","Обратить выделение в «":"Invert selection in «","Вернуть остальные точки":"Show the other points","Скрыть все, кроме группы «":"Hide all except group «","Показать все":"Show all","скрытые наборы":"hidden sets","Центр вращения сюда":"Rotate around here","колесо":"wheel","Показать «":"Show «","» целиком":"» in full","На диаграмме:":"On the diagram:","ничего не выбрано":"nothing selected","выделенных":"selected","выделенные":"selected","Создать группу из":"Create group from","в «":"to «","Убрать":"Remove","из «":"from «","подсвеченных":"highlighted","подсвеченные":"highlighted","Оставить в выборке только их":"Keep only them in the selection","Убрать их из выборки":"Remove them from the selection","Копировать таблицу":"Copy table of","Создать группу из точек диаграммы…":"Create group from diagram points…","диаграмма пуста":"diagram is empty","обе диаграммы":"both diagrams","Ctrl+V — вставить":"Ctrl+V — paste","Снимок диаграммы (PNG)":"Diagram image (PNG)","Экспорт в Excel":"Export to Excel","Экспорт в .dips8":"Export to .dips8","эта диаграмма":"this diagram","Виридис":"Viridis","Синий — красный":"Blue — red","Тёплая":"Warm","Вне групп":"Ungrouped","Анализ выключен":"Analysis off","Критично":"Critical","Не критично":"Not critical","Нет соседей":"No neighbours","Нет откоса":"No slope","Вне выборки":"Outside selection","Не удалось запустить 3D-вид:":"Failed to start the 3D view:","3D-вид сброшен видеокартой. Обновите страницу.":"The 3D view was reset by the graphics card. Reload the page.","Вращать":"Rotate","Вращение и осмотр (клавиша 1)":"Rotate and inspect (key 1)","Лассо":"Lasso","Выбор обводкой (клавиша 2)":"Lasso select (key 2)","Рамка":"Box","Выбор рамкой (клавиша 3)":"Box select (key 3)","Линейка":"Ruler","Измерить расстояние на 3D-модели: два щелчка; Esc — очистить (клавиша 4)":"Measure a distance on the 3D model: two clicks; Esc — clear (key 4)","Все":"All","Выбрать все видимые замеры (Ctrl+A)":"Select all visible measurements (Ctrl+A)","Снять":"Clear","Снять выделение (Esc)":"Clear selection (Esc)","Инверт.":"Invert","Обратить выделение среди видимых (I)":"Invert selection among visible (I)","Отменить изменение выделения (Ctrl+Z)":"Undo selection change (Ctrl+Z)","Вернуть (Ctrl+Y)":"Redo (Ctrl+Y)","План":"Plan","Вид сверху (D)":"Top view (D)","С":"N","Взгляд на север (N)":"Look north (N)","Ю":"S","Взгляд на юг (S)":"Look south (S)","З":"W","Взгляд на запад (W)":"Look west (W)","В":"E","Взгляд на восток (E)":"Look east (E)","Наклонный вид":"Oblique view","Показать точки диаграммы целиком (F)":"Fit diagram points in view (F)","Показать всё":"Show all","Выделить все видимые замеры (Ctrl+A)":"Select all visible measurements (Ctrl+A)","Выделить все точки":"Select all points of","Обратить выделение среди точек":"Invert selection among points of","На диаграмме «Выборка» — выделенные точки. Обводка выделяет (Ctrl — добавить, Shift — убрать)":"On the «Selection» diagram — the selected points. Lasso selects (Ctrl — add, Shift — remove)","На диаграмме":"On the diagram",". Обводка выделяет точки (Ctrl — добавить, Shift — убрать): свои — синим контуром, чужие — тонкими синими кружками; элемент остаётся открытым":". Lasso selects points (Ctrl — add, Shift — remove): own points — blue outline, others — thin blue circles; the item stays open","Не удалось определить точку на поверхности или рядом с замером":"Could not find a point on the surface or near a measurement","Устье":"Collar","Замер:":"Measurement:","Под курсором нет ни каркаса, ни точек":"No surface or points under the cursor","У «":"«","» нет видимых замеров (фильтры, срез по Z или набор скрыт)":"» has no visible measurements (filters, Z cut or the set is hidden)","Точек «":"Points of «","» нет в «Выборке»":"» are not in «Selection»","«Выборка» пуста":"«Selection» is empty","Остались только точки «":"Only points of «","» — открыта его диаграмма":"» remain — its diagram is open","Открыта диаграмма «":"Diagram «","Из «Выборки» убраны точки «":"Removed from «Selection»: points of «","В «Выборку» добавлены точки «":"Added to «Selection»: points of «","· в ней":"· it now has","Не найден набор данных скважины «":"Data set of borehole not found: «","Система":"Set","Опасные участки:":"Hazardous areas:","% критичных":"% critical","м | ΔX":"m | ΔX","Выбрано:":"Selected:","— выбери вторую точку":"— pick the second point","Точка 1 — выбери вторую точку":"Point 1 — pick the second point","км":"km","(у центра)":"(at centre)","Обычная":"Standard","Белый — красный":"White — red","Серая":"Grey","Ступени и линии":"Steps and lines","эффективное число замеров":"effective number of measurements","% замеров на 1 % площади":"% of measurements per 1 % of area","% замеров в окне":"% of measurements in window","обеих диаграмм":"both diagrams","по всем окнам":"across all windows","эффективное число":"effective number","макс.":"max.","Плотность:":"Density:",". Щелчок — показать другую скважину, набор или группу":". Click — show another borehole, set or group","нет данных":"no data","обводка:":"lasso:","нет точек":"no points","пусто":"empty","картирование":"mapping","· скважины":"· boreholes","контур с поправкой Терцаги":"contour with Terzaghi correction","набор скрыт (глаз в «Данных»)":"set is hidden (eye in «Data»)","вне среза Z":"outside Z cut","ещё":"another","скрыто фильтрами":"hidden by filters","в окне":"in window","Пары клина":"Wedge pairs","крит.":"crit.","Откос у точки":"Slope at point","нет:":"none:","Вес Терцаги":"Terzaghi weight","Скв.":"Bh.","Скрыть параметры":"Hide parameters","Показаны первые":"Showing the first","— «Копировать» берёт все":"— «Copy» takes all","Средняя ориентация (по всем":"Mean orientation (over all","Только они":"Only these","Оставить выделенными только эти точки":"Keep only these points selected","Убрать из выборки":"Remove from selection","Снять выделение с этих точек":"Deselect these points","Приблизить":"Zoom to","Показать в 3D":"Show in 3D","Приблизить 3D-вид к":"Zoom the 3D view to","этим точкам":"these points","этой точке":"this point","Копировать":"Copy","Скопировать":"Copy","таблицу этих точек":"the table of these points","параметры точки":"point parameters","со всеми столбцами — вставляется в Excel":"with all columns — pastes into Excel","Параметры точки скопированы":"Point parameters copied","Скопировано:":"Copied:","— вставьте в Excel":"— paste into Excel","Не удалось скопировать в буфер обмена":"Could not copy to the clipboard","Подсвеченные точки":"Highlighted points","Выделенные точки":"Selected points","— показать сведения":"— show details","На диаграмме нет":"Not on the diagram:","Выделенные точки:":"Selected points:","Обводка связана: уже обведённая область выделена и на второй диаграмме":"Lasso linked: the area already outlined is selected on the second diagram too","Обводка связана: область, обведённая на одной диаграмме, выделяется и на другой":"Lasso linked: an area outlined on one diagram is selected on the other too","Обводка диаграмм не связана":"Lasso on the diagrams is not linked","На «Выборке» выделенные точки — её собственные: показывать с соседней нечего":"On «Selection» the selected points are its own: nothing to show from the other diagram","Точки, выделенные на соседней диаграмме, показаны здесь синими. Щелчок — скрыть":"Points selected on the other diagram are shown here in blue. Click — hide","Точки, выделенные на соседней диаграмме, учитываются в контуре плотности этой. Щелчок — не учитывать":"Points selected on the other diagram are included in this diagram's density contour. Click — exclude","Взвешивание Терцаги — только у «":"Terzaghi weighting — for «","»: поправка контура за ориентацию ствола (у картирования — откоса)":"» only: contour correction for the hole orientation (for mapping — the slope)","Терцаги":"Terzaghi","Настройки поправки Терцаги (общие для всех)":"Terzaghi correction settings (shared)","Область ориентаций, которые ствол скважины «":"Range of orientations that borehole «","» почти не пересекает":"» hardly intersects","Слепая зона":"Blind zone","Ширина зоны, °":"Zone width, °","Ширина зоны, ° — включите «Слепую зону»":"Zone width, ° — turn on «Blind zone»","выделено":"selected","Выделено":"Selected","— синим и в 3D, и на активной диаграмме":"— in blue both in 3D and on the active diagram","+ В группу":"+ To group","Добавить в «":"Add to «","» выделенные точки не из неё:":"» the selected points not in it:","− Из группы":"− From group","Убрать из «":"Remove from «","» выделенные точки:":"» the selected points:","Новая группа":"New group","Новая группа из всех выделенных точек (":"New group from all selected points (","Новая":"New","Сведения о выделенных точках этой диаграммы: таблица, «Копировать»":"Selected points of this diagram: table, «Copy»","поправка Терцаги":"Terzaghi correction","нижн.":"lower","верхн.":"upper","равноуг.":"equal-angle","равноплощ.":"equal-area",", окно":", window","сглаженный ≈":"smoothed ≈","сглаженный (ядро Фишера, как окно ≈":"smoothed (Fisher kernel, like a window ≈","распределение":"distribution:","Фишера":"Fisher","Шмидта":"Schmidt",", окно подсчёта":", counting window",", диапазон":", range","Фильтр «":"Filter «",". Щелчок — изменить на вкладке «Фильтры», двойной щелчок — включить все значения (если включены все — выключить)":". Click — edit on the «Filters» tab, double-click — turn on all values (if all are on — turn them off)","Снять фильтр":"Remove filter","Щелчок — показать фильтры":"Click — show filters","По группам":"By group","По скважинам и наборам":"By borehole and set","По системам трещин":"By joint set","По полю":"By field","Один цвет":"Single colour","групп нет":"no groups","систем нет":"no sets","критичные — красным":"critical — in red","где анализ включён":"where analysis is on","Поле для окраски":"Field for colouring","Цвет всех точек":"Colour of all points","Размер точек в 3D:":"Point size in 3D:","Размер полюсов на диаграмме:":"Pole size on the diagram:","(без полюсов)":"(no poles)","диаметр, м":"diameter, m","на экране":"on screen","— не назначен —":"— not assigned —","нет каркасов":"no surfaces","заменить":"replace","убрать":"remove","Загрузить TIFF…":"Load TIFF…","Снимок натягивается на рельеф по координатам: GeoTIFF или TIFF вместе с файлом привязки .tfw":"The image is draped over the terrain by coordinates: GeoTIFF or TIFF with a .tfw world file","× равномерной":"× uniform","% в окне":"% in window","Вручную: реже «от» — без цвета, плотнее «до» —":"Manual: sparser than «from» — no colour, denser than «to» —","верхний цвет":"top colour","красный":"red",". Ползунок в шапке двигает «до».":". The slider in the header moves «to».","По данным: от 0 до «круглого» верха над самым плотным местом. Введите числа — диапазон станет ручным.":"From data: from 0 to a «round» top above the densest spot. Type numbers — the range becomes manual.","По данным: самое плотное место — красным (Авто). Введите числа — диапазон станет ручным.":"From data: the densest spot is red (Auto). Type numbers — the range becomes manual.","По ползунку насыщенности. Введите числа — диапазон станет ручным.":"From the intensity slider. Type numbers — the range becomes manual.","«До» должно быть больше «от»":"«To» must be greater than «from»","Верх диапазона контура":"Top of contour range","Верх диапазона контура («до»): правее — ниже верх, больше красного":"Top of contour range («to»): further right — lower top, more red","Насыщенность контура: правее — ярче и подробнее":"Contour intensity: further right — brighter and more detailed","У «Сглаженного» ширина сглаживания задаётся ползунком насыщенности: столько же, сколько у Фишера с таким окном":"For «Smoothed», the smoothing width is set by the intensity slider: the same as Fisher with this window","% площади — от ползунка":"% of area — from the slider","Колонка":"Column","Без колонки":"No column","Нет подходящих полей":"No suitable fields","Скорость":"Speed","Скорость — и для «▶», и для записи GIF / видео.":"Speed — both for «▶» and for GIF / video recording.","Окно по глубине по стволу: From — верх окна, To — низ":"Window by depth along hole: From — window top, To — bottom","При двух диаграммах окно — только по Z: у разных скважин одна глубина — разные отметки. From–To — при одной диаграмме со скважиной":"With two diagrams the window is by Z only: the same depth means different elevations in different boreholes. From–To — with one diagram showing a borehole","From–To — когда открыта скважина (у групп и картирования — только Z)":"From–To — when a borehole is open (groups and mapping — Z only)","From — верх окна, м по стволу":"From — window top, m along hole","To — низ окна, м по стволу":"To — window bottom, m along hole","Остановить":"Stop","Авто: верхняя граница ступенчатого диапазона рассчитывается по максимуму данных и общей шкале сравнения. Выключите для ручной настройки ползунком":"Auto: the top of the stepped range is computed from the data maximum and the common comparison scale. Turn off to adjust with the slider","Авто: насыщенность подбирается так, чтобы самое плотное положение окна по Z было ровно красным. Выключите для ручной настройки":"Auto: intensity is chosen so that the densest Z window position is exactly red. Turn off for manual adjustment","Авто: насыщенность подбирается так, чтобы самое плотное место было ровно красным. Выключите для ручной настройки":"Auto: intensity is chosen so that the densest spot is exactly red. Turn off for manual adjustment","диапазон по максимуму":"range from maximum","ручной диапазон":"manual range","самое плотное окно — красным":"densest window — red","самое плотное — красным":"densest — red","ползунок — вручную":"slider — manual","Нажмите в центр скопления полюсов и потяните — задаётся радиус.":"Press at the centre of a pole cluster and drag — this sets the radius.","Протяните от одного угла окна к противоположному.":"Drag from one corner of the window to the opposite one.","Обведите скопление, не отпуская кнопку мыши.":"Outline the cluster without releasing the mouse button.","Наведите курсор: видно, где пройдёт плоскость. Нажмите, чтобы поставить.":"Hover to see where the plane will go. Click to place it.","Плоскость":"Plane","Системы трещин можно назначать в группах и скважинах, но не в «Выборке».":"Joint sets can be assigned in groups and boreholes, but not in «Selection».","Системы трещин скрыты на диаграмме — включите их галочкой выше.":"Joint sets are hidden on the diagram — turn them on with the checkbox above.","Назначение систем трещин недоступно в «Выборке». Откройте группу или скважину, чтобы создавать и редактировать системы.":"Joint sets cannot be assigned in «Selection». Open a group or a borehole to create and edit sets.","Круг":"Circle","Трапеция":"Trapezoid","Найти автоматически":"Find automatically","Подсказки по пикам плотности текущей выборки — только для ориентира":"Hints from density peaks of the current sample — for guidance only","Радиус окон-подсказок: меньше — уже окна и больше отдельных скоплений":"Radius of hint windows: smaller — narrower windows and more separate clusters","радиус":"radius","Цвет точек по системам (3D и диаграмма)":"Colour points by set (3D and diagram)","Явных скоплений не найдено.":"No clear clusters found.","Подсказки":"Hints","Принять все":"Accept all","Показать на диаграмме":"Show on diagram","Сделать системой":"Make a set","Убрать подсказку":"Remove hint","Число замеров системы в текущей выборке":"Number of set measurements in the current sample","Доля системы от всех замеров выборки":"Set share of all sample measurements","Коэффициент концентрации Фишера: чем больше, тем плотнее скопление вокруг среднего полюса":"Fisher concentration coefficient: the larger, the tighter the cluster around the mean pole","Показывать область системы на диаграмме":"Show the set area on the diagram","Показывать среднюю плоскость системы":"Show the set mean plane","Скрыть область":"Hide area","Показать область":"Show area","Скрыть среднюю плоскость":"Hide mean plane","Показать среднюю плоскость":"Show mean plane","Удалить систему":"Delete set","Итого":"Total","Плоскости":"Planes","Добавить плоскость и ввести Dip / Dip Direction":"Add a plane and enter Dip / Dip Direction","Название":"Name","Удалить плоскость":"Delete plane","рельефа рядом нет":"no terrain nearby","рельеф далеко по высоте":"terrain is far in elevation","рядом только пологие грани":"only gentle faces nearby","крутых граней мало":"too few steep faces","Плоское":"Planar","Клин":"Wedge","Опрокидывание":"Toppling","без откоса:":"without slope:","нет откоса":"no slope","пар":"pairs","), точек":"), points","Откос":"Slope","(ср. у точек)":"(mean at points)","крит. пересечений":"crit. intersections","Кинематический анализ":"Kinematic analysis","Задать вручную":"Set manually","По поверхности у каждой точки":"From the surface at each point","Взять с поверхности по выборке":"Take from the surface for the sample","Средний откос у точек выборки (если они на одном борту)":"Mean slope at sample points (if they are on one wall)","Рельеф не назначен — загрузите каркас и назначьте его рельефом в «Данных»":"Terrain not assigned — load a surface and assign it as terrain in «Data»","У точек выборки нет граней поверхности анализа в заданном радиусе":"Sample points have no analysis-surface faces within the radius","Откосы у точек выборки смотрят в разные стороны (80 % в пределах":"Slopes at sample points face different directions (80 % within","° от среднего) — выделите один борт или уступ":"° of the mean) — select one wall or bench","Рельеф (поверхность анализа):":"Terrain (analysis surface):","Рельеф не назначен — назначьте каркас рельефом в «Данных»":"Terrain not assigned — assign a surface as terrain in «Data»","Радиус, м":"Radius, m","Грань от, °":"Face from, °","Граней ≥, %":"Faces ≥, %","Откос у точки берётся, только если крутые грани занимают не меньше этой доли рельефа в радиусе":"The slope at a point is taken only if steep faces cover at least this share of the terrain within the radius","и ≥, м²":"and ≥, m²","…и их площадь не меньше этой: один крутой треугольник на уступчике в пару метров откосом не считается":"…and their area is at least this: a single steep triangle on a small step of a couple of metres does not count as a slope","Грань уступа":"Bench face","Генеральный угол":"Overall angle","Только крутые треугольники (грани уступов)":"Steep triangles only (bench faces)","Все треугольники в радиусе, с бермами":"All triangles within the radius, with berms","Параметры":"Parameters","Угол трения φ":"Friction angle φ","Боковой предел":"Lateral","Пары: соседи ближе, м":"Pairs: neighbours closer than, m","Клин образуют соседние трещины: пересечение считается для замеров, стоящих ближе этого расстояния друг к другу (в 3D)":"A wedge is formed by neighbouring fractures: the intersection is computed for measurements closer than this distance to each other (in 3D)","Мин. угол между плоскостями пары, °":"Min. angle between pair planes, °","Пары почти параллельных трещин клина не образуют, а линия их пересечения очень чувствительна к ошибке замера — такие пары не рассматриваются":"Pairs of nearly parallel fractures do not form a wedge, and their intersection line is very sensitive to measurement error — such pairs are not considered","Точка критична: критичных пар ≥":"Point is critical: critical pairs ≥","Сколько критичных пар с соседями нужно, чтобы точка считалась критичной":"How many critical pairs with neighbours make a point critical","…и их доля среди пар точки ≥, %":"…and their share among the point's pairs ≥, %","0 — без порога по доле":"0 — no share threshold","Результат по выборке":"Sample result","Нет откоса: задайте его вручную или выберите поверхность анализа.":"No slope: set it manually or choose an analysis surface.","Критичных пар:":"Critical pairs:","пересечений с соседями ≤":"intersections with neighbours ≤","почти параллельных (<":"nearly parallel (<","°) не рассматривается:":"°) not considered:","пар в радиусе":"pairs within radius","— посчитана равномерная выборка":"— a uniform sample was computed:","критично ·":"critical ·","точка критична при":"point is critical with","хотя бы одной критичной паре":"at least one critical pair","критичной паре":"critical pair","критичных парах":"critical pairs","и доле ≥":"and share ≥","без соседей в радиусе:":"no neighbours within radius:","на диаграмме × —":"on the diagram × —","(выбор постоянный)":"(fixed selection)","Пара систем":"Set pair","Пересечение":"Intersection","клин":"wedge","Средние плоскости систем почти параллельны (угол меньше":"The mean planes of the sets are nearly parallel (angle less than","°) — клина не образуют":"°) — they do not form a wedge","с откосом":"with slope","Зоны на диаграмме — по среднему откосу у точек":"Zones on the diagram — for the mean slope at points","° (80 % откосов в пределах":"° (80 % of slopes within","° от него).":"° of it).","Откосы у точек смотрят в разные стороны: 80 % в пределах":"Slopes at points face different directions: 80 % within","° от среднего (":"° of the mean (","°). Зоны на диаграмме":"°). Zones on the diagram","и пары систем":"and set pairs","по одному откосу не показываются; критичность каждой точки — по её откосу. Чтобы увидеть зоны, выделите один борт или уступ.":"are not shown for a single slope; each point's criticality uses its own slope. To see the zones, select one wall or bench.","Окрасить точки: критичные — красным":"Colour points: critical — in red","» поправка выключена — включите «Терцаги» над диаграммой. У скважин вес считается по оси ствола на глубине замера, у картирования — по откосу. Мин. угол и картирование — общие для всех.":"» the correction is off — turn on «Terzaghi» above the diagram. For boreholes the weight uses the hole axis at the measurement depth, for mapping — the slope. Min. angle and mapping are shared.","вес":"weight",", ср.":", mean","ориентация ствола не задана — принят вертикальным":"hole orientation not set — assumed vertical","по инклинометрии":"from survey","по оси ствола":"along hole axis","Скважин нет — веса только у картирования (если выбран режим ниже).":"No boreholes — weights only for mapping (if a mode is chosen below).","Картирование:":"Mapping:","без поправки (вес 1)":"no correction (weight 1)",", откос — из вкладки «Кинематика»":", slope — from the «Kinematics» tab","Поправка меняет только плотность (контур), а не точки и не n.":"The correction changes only the density (contour), not the points or n.","Для картирования ориентация откоса берётся из вкладки «Кинематика» (заданная или по поверхности)":"For mapping, the slope orientation is taken from the «Kinematics» tab (manual or from the surface)","нет рельефа":"no terrain","Подсветка опасных участков…":"Highlighting hazardous areas…","ошибка расчёта":"calculation error","Подсветка рельефа":"Terrain highlighting","Опасные участки откоса:":"Hazardous slope areas:","Трещины в этом радиусе от участка рельефа считаются для его ориентации":"Fractures within this radius of a terrain patch are counted for its orientation","Красный от, %":"Red from, %","Доля критичных трещин, при которой участок полностью красный":"Share of critical fractures at which a patch is fully red","не красится":"not coloured","Нельзя посчитать:":"Cannot compute:","Окрашено участков откоса:":"Slope patches coloured:","(по":"(by","пересечение":"intersection","пересечения":"intersections","пересечений":"intersections","); максимум":"); maximum","Доля считается по равномерной выборке":"The share is computed from a uniform sample of","% источников.":"% of sources.","и ещё":"and","Нет выделенных точек":"No selected points","из группы «":"from group «","Новая подгруппа":"New subgroup","Создать":"Create","Группа «":"Group «","Эти точки уже в группе «":"These points are already in group «","В группу «":"To group «","» добавлено":"» added:","Из группы «":"From group «","» убрано":"» removed:","Удалено групп:":"Groups deleted:","Удалить группы":"Delete groups","группа":"group","группы":"groups","групп":"groups",") будут удалены вместе с их системами трещин и настройками кинематики. Сами замеры останутся.":") will be deleted together with their joint sets and kinematics settings. The measurements themselves stay.","Удалить":"Delete",") будет удалена вместе с её системами трещин и настройками кинематики. Сами замеры останутся.":") will be deleted together with its joint sets and kinematics settings. The measurements themselves stay.","(копия)":"(copy)","Добавить выделенные":"Add selected","Убрать выделенные":"Remove selected","Выделить точки группы":"Select group points","Копия группы":"Copy group","Удалить отмеченные группы…":"Delete checked groups…","Удалить группу…":"Delete group…","Выделенные точки — в 3D (лассо, рамка, щелчки) и на диаграммах. Щелчок — открыть на диаграмме":"Selected points — in 3D (lasso, box, clicks) and on the diagrams. Click — open on the diagram","Ничего не выделено":"Nothing selected","+ Группа из выборки":"+ Group from selection","Новая группа из выделенных точек:":"New group from selected points:","Сначала выделите точки в 3D (Лассо, Рамка) или отметьте элементы Ctrl+щелчком":"First select points in 3D (Lasso, Box) or check items with Ctrl+click","Ctrl+щелчок (Shift+щелчок — подряд) — несколько групп и скважин вместе в «Выборке»":"Ctrl+click (Shift+click — a range) — several groups and boreholes together in «Selection»","Цвет группы":"Group colour","— открыть на диаграмме. Двойной щелчок или F2 — переименовать":"— open on the diagram. Double-click or F2 — rename","Действия с группой":"Group actions","Удалить группу (Delete)":"Delete group (Delete)","К":"C","Отметьте 2 и более скважин, наборов или групп: Ctrl+щелчок по строкам списка":"Check 2 or more boreholes, sets or groups: Ctrl+click on list rows","(картирование":"(mapping",", скважины":", boreholes","Плотность, % от максимума своей диаграммы":"Density, % of the maximum of its own diagram","Плотность,":"Density,","— общая шкала":"— common scale","Плотность, % от самого плотного места всех диаграмм":"Density, % of the densest spot of all diagrams","Убрать из сравнения":"Remove from comparison","+ Добавить":"+ Add","Добавить к сравнению":"Add to comparison","Общая шкала плотности":"Common density scale","Общая шкала: при режиме «Число» — абсолютная сумма локальных вкладов замеров; при «% замеров» — нормированная плотность. Без галочки каждая диаграмма — от своего максимума":"Common scale: in «Count» mode — the absolute sum of local measurement contributions; in «% of measurements» — normalised density. Unchecked — each diagram is scaled to its own maximum","Конус вокруг пика: по нему считаются средняя ориентация концентрации и доля замеров":"Cone around the peak: used to compute the mean orientation of the concentration and the share of measurements","Конус":"Cone","Добавьте скважины, наборы или группы, которые нужно сравнить.":"Add the boreholes, sets or groups you want to compare.","нет замеров":"no measurements","самое плотное место —":"densest spot —","Концентрация":"Concentration","Разброс":"Spread","В концентрациях":"In concentrations","Основные концентрации полюсов: Dip/DipDir · доля замеров в конусе":"Main pole concentrations: Dip/DipDir · share of measurements in a cone of","Номера на диаграммах — строки таблицы. Концентрации разных диаграмм ближе":"Numbers on the diagrams are table rows. Concentrations of different diagrams closer than","° считаются одной; «Разброс» — наибольший угол между ними, «—» в ячейке — такой концентрации там нет.":"° are treated as one; «Spread» — the largest angle between them, «—» in a cell — no such concentration there.","нет системы":"no set","Системы трещин: средняя Dip/DipDir · замеров (доля)":"Joint sets: mean Dip/DipDir · measurements (share)","выключена":"off","Концентраций не найдено: везде меньше 5 замеров.":"No concentrations found: fewer than 5 measurements everywhere.","Берутся все точки каждого элемента с его фильтрами, без окна по Z.":"All points of each item are taken with its filters, without the Z window.","Таблицы скопированы — вставьте в Excel":"Tables copied — paste into Excel","Сравнение.png":"Comparison.png","Без ориентации":"No orientation","Среднее значение":"Mean value","Ввести таблицей":"Enter as a table","Импорт данных":"Data import","Формат данных":"Data format","Правила α / β":"α / β rules","НАЗВАНИЕ СКВАЖИНЫ:":"BOREHOLE NAME:","Заполнить из проекта Dynamic Stereonet…":"Fill from a Dynamic Stereonet project…","Взять скважину из сохранённого проекта Dynamic Stereonet (HTML): инклинометрию, замеры и параметры ввода":"Take a borehole from a saved Dynamic Stereonet project (HTML): survey, measurements and input settings","ИНКЛИНОМЕТРИЯ":"SURVEY","В КАКОМ ВИДЕ ЗАДАНЫ УГЛЫ СТВОЛА:":"HOW THE HOLE ANGLES ARE GIVEN:","Зенитный угол / азимут":"Zenith angle / azimuth","Зенитный угол отсчитывается от вертикали: 0° — вертикально вниз, 90° — горизонтально.":"The zenith angle is measured from the vertical: 0° — vertically down, 90° — horizontal.","Dip скважины отсчитывается от горизонта: −90° — вертикально вниз, 0° — горизонтально.":"Hole dip is measured from the horizontal: −90° — vertically down, 0° — horizontal.","Dip скважины отсчитывается от горизонта: 90° — вертикально вниз, 0° — горизонтально.":"Hole dip is measured from the horizontal: 90° — vertically down, 0° — horizontal.","СРЕДНЕЕ НАПРАВЛЕНИЕ СТВОЛА":"MEAN HOLE DIRECTION","Вертикальная скважина — зенитный угол 0°, азимут в этом случае не нужен.":"Vertical hole — zenith angle 0°, the azimuth is not needed in this case.","Вертикальная скважина — Dip = −90°, азимут в этом случае не нужен.":"Vertical hole — Dip = −90°, the azimuth is not needed in this case.","Вертикальная скважина — Dip = 90°, азимут в этом случае не нужен.":"Vertical hole — Dip = 90°, the azimuth is not needed in this case.","ЗАМЕРЫ ИНКЛИНОМЕТРИИ":"SURVEY READINGS","Глубина, м":"Depth, m","Зенитный угол, °":"Zenith angle, °","Dip скважины (от горизонта), °":"Hole dip (from horizontal), °","Азимут, °":"Azimuth, °","Dip Direction скважины, °":"Hole dip direction, °","ЗНАК УГЛА:":"ANGLE SIGN:","+ вниз, − вверх":"+ down, − up","− вниз, + вверх":"− down, + up","КООРДИНАТЫ УСТЬЯ:":"COLLAR COORDINATES:","— можно вставить сразу X, Y, Z, скопированные из Excel":"— you can paste X, Y, Z copied from Excel at once","обязательно":"required","Выбрать файл":"Choose file","Файл не выбран":"No file chosen","ФАЙЛ ИНКЛИНОМЕТРИИ":"SURVEY FILE","Файл с замерами (XLSX, XLS, CSV)":"File with readings (XLSX, XLS, CSV)","Не удалось прочитать файл.":"Could not read the file.","Лист книги":"Workbook sheet","Строка с названиями столбцов":"Header row","Столбец «Глубина»":"«Depth» column","Столбец «Зенитный угол»":"«Zenith angle» column","Столбец «Dip скважины»":"«Hole dip» column","Столбец «Азимут»":"«Azimuth» column","Столбец «Dip Direction скважины»":"«Hole dip direction» column","(нет глубины или углов)":"(no depth or angles)","· не будут загружены:":"· will not be loaded:","Введите замеры инклинометрии.":"Enter the survey readings.","Ошибка в строке":"Error in row","Нужен хотя бы один замер.":"At least one reading is needed.","Выберите файл инклинометрии.":"Choose a survey file.","Не удалось прочитать ни одного замера — проверьте выбор столбцов.":"Could not read any reading — check the column choice.","Истинные значения (телевьюер или обработанные данные)":"True values (televiewer or processed data)","Замеры по ориентированному керну":"Oriented core measurements","Для пересчёта α/β нужна ориентация ствола. Вернитесь на шаг «Скважина» и задайте её.":"α/β conversion needs the hole orientation. Go back to the «Borehole» step and set it.","Шаг «":"Step «","» — в разработке.":"» — under development.","Сохранить скважину":"Save borehole","Добавить скважину":"Add borehole","Выберите, как задать ориентацию скважины.":"Choose how to set the hole orientation.","зенитный угол скважины":"hole zenith angle","Dip скважины":"hole dip","азимут скважины":"hole azimuth","Dip Direction скважины":"hole dip direction","Укажите":"Specify","Значение «":"Value «","» должно быть в диапазоне":"» must be in the range","Укажите координаты устья X, Y, Z — без них скважину не поставить в 3D.":"Specify collar coordinates X, Y, Z — without them the borehole cannot be placed in 3D.","Укажите угол опорной линии.":"Specify the reference line angle.","Угол опорной линии должен быть в диапазоне 0…360°.":"The reference line angle must be in the range 0…360°.","Выберите формат данных.":"Choose a data format.","Для α/β нужна ориентация ствола — задайте её на шаге «Скважина».":"α/β needs the hole orientation — set it on the «Borehole» step.","ось керна (вниз по стволу)":"core axis (down the hole)","дальний апекс":"far apex","ближний апекс":"near apex","след трещины на керне":"fracture trace on the core","апекс (дальний)":"apex (far)","апекс (ближний)":"apex (near)","верх керна":"top of core","линия ориентирования":"orientation line","взгляд вниз по стволу":"looking down the hole","СВЕРЬТЕСЬ С ПОРЯДКОМ ОПРЕДЕЛЕНИЯ УГЛОВ И ПАСПОРТОМ КЕРНООРИЕНТАТОРА":"CHECK THE ANGLE CONVENTION AND THE CORE ORIENTATION TOOL MANUAL","α — острый угол между осью керна и следом трещины":"α — acute angle between the core axis and the fracture trace","β — угол от линии ориентирования до апекса, взгляд по ходу бурения":"β — angle from the orientation line to the apex, looking down the hole","ГДЕ ПРОЧЕРЧЕНА ЛИНИЯ ОРИЕНТИРОВАНИЯ":"WHERE THE ORIENTATION LINE IS DRAWN","По верху керна (0°)":"Along the top of core (0°)","По низу керна (180°)":"Along the bottom of core (180°)","Другой угол":"Other angle","Угол от верха керна, ° (по часовой, глядя вниз по стволу).":"Angle from the top of core, ° (clockwise, looking down the hole).","В КАКУЮ СТОРОНУ ОТСЧИТЫВАЕТСЯ β":"WHICH WAY β IS MEASURED","По часовой стрелке":"Clockwise","Против часовой":"Counter-clockwise","Как правило — по часовой стрелке.":"Usually clockwise.","ДО КАКОГО АПЕКСА ЭЛЛИПСА":"TO WHICH ELLIPSE APEX","До дальнего от устья":"To the one farther from the collar","До ближнего к устью":"To the one nearer the collar","Как правило — до дальнего от устья.":"Usually to the one farther from the collar.","Вручную или вставкой из Excel":"Manually or paste from Excel","Файл XLSX, XLS или CSV с замерами":"XLSX, XLS or CSV file with measurements","ЗАМЕРЫ ПО КЕРНУ (α / β)":"CORE MEASUREMENTS (α / β)","ТРЕЩИНЫ":"FRACTURES","Rock и свои столбцы (кнопка «+ столбец»: CONF, TYPE и т.п.) станут атрибутами замеров — по ним можно фильтровать и красить точки.":"Rock and your own columns («+ column» button: CONF, TYPE, etc.) become measurement attributes — you can filter and colour points by them.","ФАЙЛ С ДАННЫМИ":"DATA FILE","Столбец «Alpha (α)»":"«Alpha (α)» column","Столбец «Dip»":"«Dip» column","Столбец «Beta (β)»":"«Beta (β)» column","Столбец «Dip Direction»":"«Dip Direction» column","Столбец «Rock» (необязательно)":"«Rock» column (optional)","— нет —":"— none —","ДОПОЛНИТЕЛЬНЫЕ АТРИБУТЫ (ФИЛЬТРЫ И ОКРАСКА)":"EXTRA ATTRIBUTES (FILTERS AND COLOURING)","Других столбцов в файле нет.":"No other columns in the file.","(нет глубины или углов, либо угол вне 0…90°)":"(no depth or angles, or an angle outside 0…90°)","Не задана ориентация ствола — вернитесь на шаг «Скважина».":"Hole orientation not set — go back to the «Borehole» step.","Введите данные по трещинам.":"Enter the fracture data.","Строка":"Row","Таблица пуста — введите хотя бы одну трещину.":"The table is empty — enter at least one fracture.","Выберите файл с данными.":"Choose a data file.","Столбцы глубины и углов должны быть разными.":"Depth and angle columns must be different.","Не удалось прочитать ни одной строки — проверьте выбор столбцов.":"Could not read any row — check the column choice.","Выберите способ ввода данных.":"Choose a data input method.","После проверки не осталось ни одной валидной строки.":"No valid rows left after the check.","Укажите координаты устья.":"Specify the collar coordinates.","Скважина «":"Borehole «","» — правка":"» — editing","Новая скважина":"New borehole","Мастер заполнен из проекта «":"Wizard filled from project «","— укажите координаты устья":"— specify the collar coordinates","(ориентация ствола не задана — принят вертикальным)":"(hole orientation not set — assumed vertical)","Не удалось прочитать «":"Could not read «","»: это не проект Dynamic Stereonet":"»: this is not a Dynamic Stereonet project","» — не проект Dynamic Stereonet":"» is not a Dynamic Stereonet project","» — не проект Dynamic Stereonet, пропущен":"» is not a Dynamic Stereonet project, skipped","Чтение проектов Dynamic Stereonet…":"Reading Dynamic Stereonet projects…","Чтение файлов .dips8…":"Reading .dips8 files…","инклинометрия":"survey","средняя ось":"mean axis","не задана — вертикально":"not set — vertical","Проверьте координаты устьев: без них скважину не поставить в 3D. Можно вставить из Excel: в поле X — строку X Y Z, или целую таблицу (столбцы X, Y, Z по строкам вниз). Если в первом столбце таблицы — названия скважин, координаты встанут по названиям.":"Check the collar coordinates: without them a borehole cannot be placed in 3D. You can paste from Excel: an X Y Z row into the X field, or a whole table (X, Y, Z columns, rows downward). If the first table column holds borehole names, coordinates are matched by name.","Файл":"File","Замеров":"Measurements","Ствол":"Hole","X (восток)":"X (east)","Y (север)":"Y (north)","Координаты устьев вставлены по названиям:":"Collar coordinates pasted by name:","Названия в таблице не совпали со скважинами":"Names in the table did not match the boreholes","нет устья":"no collar","уже есть — добавится ещё одна":"already exists — another one will be added","готово":"ready","скважину":"borehole","скважины":"boreholes","скважин":"boreholes","Без устья:":"Without collar:","— будут пропущены":"— will be skipped","Загружено":"Loaded","скважина":"borehole","У":"For","в проекте нет ориентации ствола — приняты вертикальными":"the project has no hole orientation — assumed vertical","Загрузка скважин…":"Loading boreholes…","это не файл данных .dips8":"this is not a .dips8 data file","в файле нет таблицы данных":"the file has no data table","браузер не умеет распаковывать архивы — откройте файл в Chrome, Edge или Firefox":"the browser cannot unpack archives — open the file in Chrome, Edge or Firefox","в архиве нет файла данных .dips8":"the archive has no .dips8 data file","нет столбцов ориентации":"no orientation columns","нет глубин (столбца Distance) — у замеров скважины должна быть глубина":"no depths (Distance column) — borehole measurements must have a depth","магнитное склонение (Declination) не учитывается":"magnetic declination is not applied","столбец Quantity не переносится — каждая строка одна трещина":"the Quantity column is not carried over — each row is one fracture","нет трещин, привязанных к траверсам":"no fractures linked to traverses","формат ориентаций":"orientation format","пока не поддерживается":"is not supported yet","траверса «":"traverse «","» (тип":"» (type",") пока не поддерживается":") is not supported yet","у траверсы «":"traverse «","» нет инклинометрии — пропущена":"» has no survey — skipped","»: формат .dips9 закрытый — пересохраните проект как .dips8 («Сохранить как») и откройте его":"»: the .dips9 format is closed — re-save the project as .dips8 («Save as») and open it","пропущено трещин без глубины или ориентации:":"fractures skipped without depth or orientation:","»: нет трещин с глубиной и ориентацией":"»: no fractures with depth and orientation","» не прочитан как .dips8:":"» was not read as .dips8:","Чтение «":"Reading «","ФАЙЛ:":"FILE:","(далее ещё":"(and","СТОЛБЦЫ":"COLUMNS","Z (отметка)":"Z (elevation)","Dip (угол падения)":"Dip (dip angle)","Простирание (будет +90° → Dip Direction)":"Strike (+90° → Dip Direction)","Dip Direction (азимут падения)":"Dip Direction (dip azimuth)","НАЗВАНИЕ НАБОРА:":"SET NAME:","АТРИБУТЫ (ФИЛЬТРЫ И ОКРАСКА)":"ATTRIBUTES (FILTERS AND COLOURING)","все":"all","ни одного":"none","· будут загружены:":"· will be loaded:","· пропущено:":"· skipped:","(нет координат или углов, либо Dip вне 0…90°)":"(no coordinates or angles, or Dip outside 0…90°)","Столбцы X и Y переставлены: так точки попадают на рельеф (геодезическая запись — X север, Y восток).":"X and Y columns swapped: this way the points fall on the terrain (survey notation — X north, Y east).","Точки не попадают на рельеф, а с переставленными X и Y — попадают. Похоже, X и Y перепутаны: выберите столбцы наоборот.":"The points do not fall on the terrain, but with X and Y swapped they do. X and Y seem to be mixed up: choose the columns the other way round.","Большая часть точек лежит далеко от загруженного рельефа — проверьте столбцы координат.":"Most points lie far from the loaded terrain — check the coordinate columns.","Ни одной строки с координатами и углами — проверьте выбор столбцов.":"No rows with coordinates and angles — check the column choice.",", пропущено":", skipped","ТОЧКИ":"POINTS","Координаты — в той же системе, что рельеф. Строки можно вставить из Excel (Ctrl+V), отменить — Ctrl+Z. Rock и свои столбцы («+ столбец») станут атрибутами: по ним фильтруют и красят точки. На 3D и на диаграмме точки картирования — кружки.":"Coordinates are in the same system as the terrain. Rows can be pasted from Excel (Ctrl+V), undo — Ctrl+Z. Rock and your own columns («+ column») become attributes: points can be filtered and coloured by them. In 3D and on the diagram mapping points are circles.","Точки картирования — правка «":"Mapping points — editing «","Введите хотя бы одну точку: X, Y, Z, Dip и Dip Direction":"Enter at least one point: X, Y, Z, Dip and Dip Direction","Не заполнены или неверны строки:":"Rows empty or invalid:","— набор обновлён":"— set updated","DWG не читается без программ Autodesk — сохраните чертёж как DXF (в Deswik CAD: экспорт в DXF)":"DWG cannot be read without Autodesk software — save the drawing as DXF (in Deswik CAD: export to DXF)","в файле не найдено строк с тремя числами X Y Z":"no rows with three numbers X Y Z found in the file","в файле нет геометрии":"the file has no geometry","в файле нет поддерживаемой геометрии (каркасы, линии, точки)":"the file has no supported geometry (surfaces, lines, points)","треуг.":"tri.","линий":"lines","В этом файле нет точек и линий для построения поверхности":"This file has no points or lines to build a surface","Поверхность":"Surface","Поверхность строится триангуляцией точек и вершин линий в плане; отрезки линий — обязательные рёбра, треугольники их не пересекают. Бровки и подошвы лучше включить: по ним треугольники идут вдоль уступов. Горизонтали по умолчанию не берутся — они получены из той же съёмки.":"The surface is built by triangulating points and line vertices in plan; line segments are mandatory edges that triangles do not cross. It is best to include crests and toes: triangles then follow the benches. Contours are not used by default — they come from the same survey.","СЛОИ «":"LAYERS «","— линии":"— lines","— точки":"— points","верш.":"vert.","ПАРАМЕТРЫ":"PARAMETERS","Шаг уплотнения линий, м":"Line densification step, m","Бровки и подошвы становятся рёбрами треугольников; шаг ставит на них промежуточные вершины. Соседние линии почти везде не ближе":"Crests and toes become triangle edges; the step adds intermediate vertices on them. Neighbouring lines are almost never closer than","м — шаг не крупнее половины этого, иначе треугольники грани уступа вытянутые и откос у точек грубее.":"m — the step should not exceed half of this, otherwise bench face triangles are elongated and the slope at points is coarser.","0 — только вершины линий. Крупный шаг даёт треугольники поперёк бровок. Шаг точек съёмки ≈":"0 — line vertices only. A large step gives triangles across the crests. Survey point spacing ≈","м.":"m.","Браузер не разрешил полноэкранный режим":"The browser did not allow full screen","Выйти из полноэкранного режима (Esc)":"Exit full screen (Esc)","На весь экран":"Full screen","промежуточная":"intermediate","Щёлкните":"Click","плоское":"planar","Язык":"Language","Каркас":"Surface","Из файла":"From file","опрокидывание":"toppling"};
+let LANG = (() => {
+  try { const s = localStorage.getItem('s3d.lang'); if (s === 'ru' || s === 'en') return s; } catch (e) {}
+  const l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+  return /^(ru|be|uk|kk)\b/.test(l) ? 'ru' : 'en';
+})();
+const I18N = (() => {
+  const CYR = /[А-Яа-яЁё]/;
+  const dict = new Map(Object.entries(I18N_DICT));
+  const cache = new Map();
+  let fragRe = null;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function buildFrag(){
+    const keys = [...dict.keys()].filter(k => k.length >= 2 && CYR.test(k)).sort((a, b) => b.length - a.length);
+    // Граница слова — только там, где ключ начинается или кончается буквой.
+    const L = /^[А-Яа-яЁё]/, Rr = /[А-Яа-яЁё]$/;
+    fragRe = new RegExp(keys.map(k => (L.test(k) ? '(?<![А-Яа-яЁё])' : '') + esc(k) + (Rr.test(k) ? '(?![А-Яа-яЁё])' : '')).join('|'), 'g');
+  }
+  // Особые случаи: единицы после чисел, номера концентраций.
+  const RULES = [
+    [/(\d)(\s?)м(?![А-Яа-яЁё²])/g, '$1$2m'],
+    [/(\d)(\s?)м²/g, '$1$2m²'],
+    [/(^|[^А-Яа-яЁё])К(\d+)/g, '$1C$2'],
+    [/(\d)(\s?)мс(?![А-Яа-яЁё])/g, '$1$2ms'],
+    [/(\d)(\s?)см(?![А-Яа-яЁё])/g, '$1$2cm'],
+  ];
+  // Кавычки-ёлочки в английском тексте — “ ”.
+  const quotesEn = s => s.replace(/«/g, '\u201C').replace(/»/g, '\u201D');
+  function core(s){
+    const lead = s.match(/^\s*/)[0], trail = s.slice(lead.length).match(/\s*$/)[0];
+    const mid = s.slice(lead.length, s.length - trail.length);
+    let hit = dict.get(mid);
+    if (hit == null){ const n = mid.replace(/\s+/g, ' '); if (n !== mid) hit = dict.get(n); }
+    if (hit != null) return lead + quotesEn(hit) + trail;
+    if (!fragRe) buildFrag();
+    let out = mid.replace(fragRe, m => { const v = dict.get(m); return v != null ? v : m; });
+    if (CYR.test(out)) RULES.forEach(([re, rep]) => { out = out.replace(re, rep); });
+    if (CYR.test(out)) I18N.missed.add(mid.length > 200 ? mid.slice(0, 200) + '…' : mid);
+    return lead + quotesEn(out) + trail;
+  }
+  function tr(s){
+    if (LANG !== 'en' || typeof s !== 'string' || !CYR.test(s)) return s;
+    let r = cache.get(s);
+    if (r !== undefined) return r;
+    r = core(s);
+    if (cache.size > 30000) cache.clear();
+    cache.set(s, r);
+    return r;
+  }
+  return { tr, CYR, missed: new Set(), dict };
+})();
+const tr = I18N.tr;
+function numLoc(){ return LANG === 'en' ? 'en-US' : 'ru-RU'; }
+function decSep(){ return LANG === 'en' ? '.' : ','; }
+// Подлинник (русский) у переведённых узлов и атрибутов — для обратного переключения.
+const I18N_ORIG = new WeakMap();   // Text → { ru, en }
+const I18N_ATTR = new WeakMap();   // Element → Map(attr → { ru, en })
+const I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'alt', 'label', 'data-tip'];
+function i18nText(node){
+  const v = node.data;
+  if (!I18N.CYR.test(v)) return;
+  const p = node.parentNode;
+  if (p && (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA')) return;
+  if (p && p.closest && p.closest('[data-nt]')) return;
+  const en = tr(v);
+  if (en !== v){ I18N_ORIG.set(node, { ru: v, en }); node.__i18nSet = true; node.data = en; node.__i18nSet = false; }
+}
+function i18nAttr(el, name){
+  const v = el.getAttribute(name);
+  if (!v || !I18N.CYR.test(v)) return;
+  const en = tr(v);
+  if (en === v) return;
+  let m = I18N_ATTR.get(el); if (!m){ m = new Map(); I18N_ATTR.set(el, m); }
+  m.set(name, { ru: v, en });
+  el.__i18nSetAttr = true; el.setAttribute(name, en); el.__i18nSetAttr = false;
+}
+function i18nTree(root){
+  if (LANG !== 'en' || !root) return;
+  const doc = root.ownerDocument || root;
+  if (root.nodeType === 3){ i18nText(root); return; }
+  const w = doc.createTreeWalker(root, 5 /* element | text */);
+  let n = root.nodeType === 1 ? root : w.nextNode();
+  for (; n; n = w.nextNode()){
+    if (n.nodeType === 3) i18nText(n);
+    else if (n.nodeType === 1){ for (const a of I18N_ATTRS) if (n.hasAttribute(a)) i18nAttr(n, a); if ((n.nodeName === 'INPUT' && /^(button|submit)$/i.test(n.type))) i18nAttr(n, 'value'); }
+  }
+}
+// Назад к русскому: вернуть подлинники, где текст не менялся после перевода.
+function i18nRestore(root){
+  const doc = root.ownerDocument || root;
+  const w = doc.createTreeWalker(root, 5);
+  for (let n = w.currentNode; n; n = w.nextNode()){
+    if (n.nodeType === 3){ const o = I18N_ORIG.get(n); if (o && n.data === o.en) n.data = o.ru; }
+    else if (n.nodeType === 1){ const m = I18N_ATTR.get(n); if (m) m.forEach((o, a) => { if (n.getAttribute(a) === o.en) n.setAttribute(a, o.ru); }); }
+  }
+}
+// Перехват вывода в окне win (главное и вынесенное окно диаграмм).
+function installI18n(win){
+  if (!win || win.__i18nOn) return;
+  win.__i18nOn = true;
+  const N = win.Node.prototype, E = win.Element.prototype, H = win.HTMLElement.prototype;
+  const desc = (o, p) => Object.getOwnPropertyDescriptor(o, p);
+  const tc = desc(N, 'textContent');
+  Object.defineProperty(N, 'textContent', { configurable: true, enumerable: true, get(){ return tc.get.call(this); },
+    set(v){
+      if (LANG !== 'en' || typeof v !== 'string' || !I18N.CYR.test(v) || this.nodeName === 'SCRIPT' || this.nodeName === 'STYLE'){ tc.set.call(this, v); return; }
+      const en = tr(v);
+      tc.set.call(this, en);
+      if (en !== v){ const t = this.nodeType === 3 ? this : this.firstChild; if (t && t.nodeType === 3) I18N_ORIG.set(t, { ru: v, en }); }
+    } });
+  const nv = desc(N, 'nodeValue');
+  Object.defineProperty(N, 'nodeValue', { configurable: true, enumerable: true, get(){ return nv.get.call(this); },
+    set(v){ if (LANG === 'en' && this.nodeType === 3 && typeof v === 'string' && I18N.CYR.test(v)){ const en = tr(v); nv.set.call(this, en); if (en !== v) I18N_ORIG.set(this, { ru: v, en }); } else nv.set.call(this, v); } });
+  const cd = win.CharacterData.prototype, dd = desc(cd, 'data');
+  Object.defineProperty(cd, 'data', { configurable: true, enumerable: true, get(){ return dd.get.call(this); },
+    set(v){ if (LANG === 'en' && !this.__i18nSet && this.nodeType === 3 && typeof v === 'string' && I18N.CYR.test(v)){ const en = tr(v); dd.set.call(this, en); if (en !== v) I18N_ORIG.set(this, { ru: v, en }); } else dd.set.call(this, v); } });
+  const it = desc(H, 'innerText');
+  if (it) Object.defineProperty(H, 'innerText', { configurable: true, enumerable: true, get(){ return it.get.call(this); }, set(v){ it.set.call(this, LANG === 'en' && typeof v === 'string' ? tr(v) : v); } });
+  const ih = desc(E, 'innerHTML');
+  Object.defineProperty(E, 'innerHTML', { configurable: true, enumerable: true, get(){ return ih.get.call(this); },
+    set(v){ ih.set.call(this, v); if (LANG === 'en' && typeof v === 'string' && I18N.CYR.test(v) && this.nodeName !== 'SCRIPT' && this.nodeName !== 'STYLE') i18nTree(this); } });
+  const iah = E.insertAdjacentHTML;
+  E.insertAdjacentHTML = function(pos, html){ iah.call(this, pos, html); if (LANG === 'en' && typeof html === 'string' && I18N.CYR.test(html)) i18nTree(/^(beforebegin|afterend)$/i.test(pos) && this.parentNode ? this.parentNode : this); };
+  const sa = E.setAttribute;
+  E.setAttribute = function(name, v){
+    if (LANG === 'en' && !this.__i18nSetAttr && typeof v === 'string' && I18N.CYR.test(v) && I18N_ATTRS.includes(String(name).toLowerCase())){
+      const en = tr(v);
+      if (en !== v){ let m = I18N_ATTR.get(this); if (!m){ m = new Map(); I18N_ATTR.set(this, m); } m.set(String(name).toLowerCase(), { ru: v, en }); }
+      return sa.call(this, name, en);
+    }
+    return sa.call(this, name, v);
+  };
+  const attrProp = (proto, prop, attr) => {
+    const d = desc(proto, prop); if (!d || !d.set) return;
+    Object.defineProperty(proto, prop, { configurable: true, enumerable: true, get(){ return d.get.call(this); },
+      set(v){ if (LANG === 'en' && typeof v === 'string' && I18N.CYR.test(v)){ const en = tr(v); if (en !== v){ let m = I18N_ATTR.get(this); if (!m){ m = new Map(); I18N_ATTR.set(this, m); } m.set(attr, { ru: v, en }); } d.set.call(this, en); } else d.set.call(this, v); } });
+  };
+  attrProp(H, 'title', 'title');
+  attrProp(win.HTMLInputElement.prototype, 'placeholder', 'placeholder');
+  attrProp(win.HTMLTextAreaElement.prototype, 'placeholder', 'placeholder');
+  attrProp(win.HTMLOptionElement.prototype, 'label', 'label');
+  const ot = desc(win.HTMLOptionElement.prototype, 'text');
+  if (ot) Object.defineProperty(win.HTMLOptionElement.prototype, 'text', { configurable: true, enumerable: true, get(){ return ot.get.call(this); }, set(v){ ot.set.call(this, LANG === 'en' && typeof v === 'string' ? tr(v) : v); } });
+  const OptionC = win.Option;
+  win.Option = function(text, value, ds, sel){ return new OptionC(LANG === 'en' && typeof text === 'string' ? tr(text) : text, value, ds, sel); };
+  win.Option.prototype = OptionC.prototype;
+  const ctn = win.Document.prototype.createTextNode;
+  win.Document.prototype.createTextNode = function(v){
+    if (LANG !== 'en' || typeof v !== 'string' || !I18N.CYR.test(v)) return ctn.call(this, v);
+    const en = tr(v), n = ctn.call(this, en); if (en !== v) I18N_ORIG.set(n, { ru: v, en }); return n;
+  };
+  // append('текст') и т.п. — строки становятся текстовыми узлами.
+  const wrapStr = (proto, fn) => { const f = proto[fn]; if (!f) return; proto[fn] = function(...args){ if (LANG === 'en') args = args.map(a => typeof a === 'string' && I18N.CYR.test(a) ? this.ownerDocument ? this.ownerDocument.createTextNode(a) : win.document.createTextNode(a) : a); return f.apply(this, args); }; };
+  [E, win.DocumentFragment.prototype, win.Document.prototype].forEach(p => ['append', 'prepend', 'replaceChildren'].forEach(fn => wrapStr(p, fn)));
+  [E, win.CharacterData.prototype].forEach(p => ['before', 'after', 'replaceWith'].forEach(fn => wrapStr(p, fn)));
+  const dt = desc(win.Document.prototype, 'title');
+  if (dt) Object.defineProperty(win.Document.prototype, 'title', { configurable: true, enumerable: true, get(){ return dt.get.call(this); }, set(v){ dt.set.call(this, LANG === 'en' ? tr(v) : v); } });
+  // Надписи на холстах.
+  [win.CanvasRenderingContext2D, win.OffscreenCanvasRenderingContext2D].forEach(C => {
+    if (!C) return;
+    ['fillText', 'strokeText', 'measureText'].forEach(fn => { const f = C.prototype[fn]; if (!f) return; C.prototype[fn] = function(text, ...rest){ return f.call(this, LANG === 'en' && typeof text === 'string' ? tr(text) : text, ...rest); }; });
+  });
+  ['alert', 'confirm', 'prompt'].forEach(fn => { const f = win[fn]; if (f) win[fn] = function(msg, ...rest){ return f.call(win, LANG === 'en' && typeof msg === 'string' ? tr(msg) : msg, ...rest); }; });
+  // Подстраховка: всё, что появилось в обход перехвата.
+  const mo = new win.MutationObserver(list => {
+    if (LANG !== 'en') return;
+    for (const m of list){
+      if (m.type === 'characterData'){ if (I18N.CYR.test(m.target.data)) i18nText(m.target); }
+      else if (m.type === 'attributes'){ if (I18N_ATTRS.includes(m.attributeName)) i18nAttr(m.target, m.attributeName); }
+      else m.addedNodes.forEach(n => { if (n.nodeType === 3 ? I18N.CYR.test(n.data) : n.nodeType === 1 && I18N.CYR.test(n.textContent + (n.getAttribute('title') || ''))) i18nTree(n); });
+    }
+  });
+  mo.observe(win.document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS });
+}
+installI18n(window);
+document.documentElement.lang = LANG;
+if (LANG === 'en') i18nTree(document.documentElement);
+
+// Перенесённый код Dynamic Stereonet вызывает t(): перевод — на выходе (см. выше).
 function t(text){ return text; }
-const currentLang = 'ru';
 
 function deg2rad(d){ return d * Math.PI / 180; }
 function rad2deg(r){ return r * 180 / Math.PI; }
@@ -2580,16 +2851,18 @@ function fmtAngle(v){ return v == null || !Number.isFinite(v) ? '—' : String(M
 function fmtNum(v, digits){
   if (v == null || !Number.isFinite(v)) return '—';
   const d = digits == null ? (Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2) : digits;
-  return v.toFixed(d).replace('.', ',');
+  return v.toFixed(d).replace('.', decSep());
 }
 // Число без лишних нулей в конце: 1,50 → 1,5; 2,00 → 2.
 function fmtTrim(v, digits){
   let t = fmtNum(v, digits);
-  if (t.includes(',')) t = t.replace(/0+$/, '').replace(/,$/, '');
+  const ds = decSep();
+  if (t.includes(ds)) t = t.replace(/0+$/, '').replace(ds === '.' ? /\.$/ : /,$/, '');
   return t;
 }
 // «1 замер», «3 замера», «5 замеров»
 function plural(n, one, few, many){
+  if (LANG === 'en') return Math.abs(n) === 1 ? one : many;
   const m10 = n % 10, m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return one;
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
@@ -6317,6 +6590,7 @@ function parseDateDays(s){
 function formatDays(days){
   if (days == null || !Number.isFinite(days)) return '';
   const dt = new Date(Math.round(days) * 86400000);
+  if (LANG === 'en') return dt.toISOString().slice(0, 10);
   return String(dt.getUTCDate()).padStart(2, '0') + '.' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '.' + dt.getUTCFullYear();
 }
 function parseNumberCell(s){
@@ -12555,7 +12829,7 @@ function renderPopoverContent(){
       `<tr><td class="pp-attr">${escapeHtml(srcCell(r))}</td><td>${deg(r.dip)}</td><td>${deg(r.dipDir)}</td>` +
       (expanded ? extra.map(c => `<td class="pp-attr">${popoverCell(c.get(r))}</td>`).join('') : '') + '</tr>').join('');
     const mean = fisherMean(rows.map(r => r.pole)).plane;
-    const more = shown.length < rows.length ? `<div class="pp-more">Показаны первые ${SHOW_MAX.toLocaleString('ru-RU')} из ${rows.length.toLocaleString('ru-RU')} — «Копировать» берёт все</div>` : '';
+    const more = shown.length < rows.length ? `<div class="pp-more">Показаны первые ${SHOW_MAX.toLocaleString(numLoc())} из ${rows.length.toLocaleString(numLoc())} — «Копировать» берёт все</div>` : '';
     pointPopoverBody.innerHTML = `<div class="pp-scroll"><table class="pp-table">
       <thead><tr><th class="pp-attr">Источник</th><th>Dip</th><th>Dip Direction</th>${extraTh}</tr>
       <tr class="pp-mean" title="Средняя ориентация (по всем ${rows.length})"><td></td><td>${deg(mean.dip)}</td><td>${deg(mean.dipDir)}</td>${extraMean}</tr></thead>
@@ -12607,7 +12881,7 @@ function renderPopoverContent(){
 async function copyRowsTable(rows){
   if (!rows || !rows.length) return false;
   const t = buildMeasTable(rows);
-  const cell = v => typeof v === 'number' ? (Number.isFinite(v) ? String(v).replace('.', ',') : '') : String(v ?? '').replace(/[\t\r\n]+/g, ' ');
+  const cell = v => typeof v === 'number' ? (Number.isFinite(v) ? String(v).replace('.', decSep()) : '') : String(v ?? '').replace(/[\t\r\n]+/g, ' ');
   const tsv = [t.headers.map(cell).join('\t')].concat(t.rows.map(r => r.map(cell).join('\t'))).join('\n');
   const ok = await copyTextToClipboard(tsv);
   if (ok) showToast((rows.length === 1 ? 'Параметры точки скопированы' : 'Скопировано: ' + measLabel(rows.length)) + ' — вставьте в Excel', null, 2600);
@@ -13596,7 +13870,7 @@ function renderCondCaption(p){
   el.hidden = !on;
   if (!on) return;
   const n = getSubset().length;
-  const parts = ['N = ' + n.toLocaleString('ru-RU'), projConditionText()];
+  const parts = ['N = ' + n.toLocaleString(numLoc()), projConditionText()];
   if (terzaghiOn) parts.push('поправка Терцаги');
   if (!isContourOff()) parts.push(contourCalcText(true));
   const txt = parts.join(' · ');
@@ -16480,7 +16754,7 @@ function renderSetsPanel(){
     b.type = 'button';
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">' + SETS_TOOL_ICONS[key] + '</svg>';
     // «Контур» здесь — свободный контур, а не контур плотности: у них разный перевод.
-    const text = key === 'poly' ? (currentLang === 'en' ? 'Freehand' : 'Контур') : t(label);
+    const text = key === 'poly' ? 'Контур' : t(label);
     b.appendChild(makeEl('span', '', text));
     b.addEventListener('click', () => setSetsTool(key));
     tools.appendChild(b);
@@ -17583,7 +17857,7 @@ function drawKinOverlay(cx, cy, R){
   if (w && w.lines.length < w.critPairs){
     ctx.save();
     ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-    drawTextHalo('× — ' + w.lines.length.toLocaleString('ru-RU') + ' из ' + w.critPairs.toLocaleString('ru-RU') + ' крит. пересечений', cx + R, cy + R + 8, '#7a1f17', '600 17px ' + canvasFontFamily());
+    drawTextHalo('× — ' + w.lines.length.toLocaleString(numLoc()) + ' из ' + w.critPairs.toLocaleString(numLoc()) + ' крит. пересечений', cx + R, cy + R + 8, '#7a1f17', '600 17px ' + canvasFontFamily());
     ctx.restore();
   }
 }
@@ -17750,7 +18024,7 @@ function renderKinPanel(){
       const w = res.wedge;
       const base = w ? res.total - res.noSlope - w.noPairs : 0;
       const pct = base ? res.crit / base * 100 : 0;
-      const nf = v => v.toLocaleString('ru-RU');
+      const nf = v => v.toLocaleString(numLoc());
       // Главное — доля критичных пар: она не зависит от радиуса и плотности данных.
       box.appendChild(makeEl('div', 'an-big' + (w.critPairs ? ' crit' : ''), 'Критичных пар: ' + (w.pairs ? fmtNum(w.critPairs / w.pairs * 100, 1) + ' %' : '—')));
       const pn = [nf(w.critPairs) + ' из ' + nf(w.pairs) + ' пересечений с соседями ≤ ' + fmtTrim(w.radius, 1) + ' м'];
@@ -18252,8 +18526,8 @@ function buildHazardSection(host, num){
   let note = '';
   if (hazard.on && hazardStats){
     if (hazardStats.none) note = 'Нельзя посчитать: ' + hazardStats.none + '.';
-    else note = 'Окрашено участков откоса: ' + hazardStats.colored.toLocaleString('ru-RU') + ' из ' + hazardStats.faces.toLocaleString('ru-RU') + ' (по ' + measLabel(hazardStats.rows) +
-      (hazardStats.mode === 'wedge' ? ', ' + hazardStats.allSources.toLocaleString('ru-RU') + ' ' + plural(hazardStats.allSources, 'пересечение', 'пересечения', 'пересечений') : '') +
+    else note = 'Окрашено участков откоса: ' + hazardStats.colored.toLocaleString(numLoc()) + ' из ' + hazardStats.faces.toLocaleString(numLoc()) + ' (по ' + measLabel(hazardStats.rows) +
+      (hazardStats.mode === 'wedge' ? ', ' + hazardStats.allSources.toLocaleString(numLoc()) + ' ' + plural(hazardStats.allSources, 'пересечение', 'пересечения', 'пересечений') : '') +
       '); максимум ' + fmtNum(hazardStats.maxFrac * 100, 0) + ' %.' +
       (hazardStats.rate < 1 ? ' Доля считается по равномерной выборке ' + fmtNum(hazardStats.rate * 100, 0) + ' % источников.' : '');
   }
@@ -21942,9 +22216,9 @@ function addSurfaceFromDxf(fileName, res){
   surfacesChanged(true);
   const skipped = Object.entries(res.skipped || {}).filter(([k]) => !['TEXT', 'MTEXT', 'DIMENSION', 'HATCH', 'VIEWPORT', 'ATTDEF', 'ATTRIB'].includes(k));
   showToast('«' + fileName + '»: ' + [
-    res.counts.faces ? res.counts.faces.toLocaleString('ru-RU') + ' треуг.' : '',
-    res.counts.segments ? res.counts.polylines.toLocaleString('ru-RU') + ' линий' : '',
-    res.counts.points ? Math.round(res.counts.points).toLocaleString('ru-RU') + ' точек' : ''
+    res.counts.faces ? res.counts.faces.toLocaleString(numLoc()) + ' треуг.' : '',
+    res.counts.segments ? res.counts.polylines.toLocaleString(numLoc()) + ' линий' : '',
+    res.counts.points ? Math.round(res.counts.points).toLocaleString(numLoc()) + ' точек' : ''
   ].filter(Boolean).join(', ') + (skipped.length ? ' · пропущено: ' + skipped.map(([k, v]) => k + ' ' + v).join(', ') : ''), null, 6000);
   if (!meshCount && surf.layers.some(l => l.src)) openTinDialog(surf.id);
 }
@@ -22043,7 +22317,7 @@ function renderTinDialog(){
     l.appendChild(cb);
     l.appendChild(makeEl('span', '', L.name + (L.type === 'lines' ? ' — линии' : ' — точки')));
     const n = L.type === 'lines' ? L.src.polylines.reduce((a, p) => a + p.length / 3, 0) : L.src.points.length / 3;
-    l.appendChild(makeEl('span', 'cnt', Math.round(n).toLocaleString('ru-RU') + ' верш.'));
+    l.appendChild(makeEl('span', 'cnt', Math.round(n).toLocaleString(numLoc()) + ' верш.'));
     list.appendChild(l);
   });
   p1.appendChild(list);
@@ -22097,7 +22371,7 @@ function updateTinCount(){
       if (tinState.densify > 0) for (let i = 1; i < m; i++) n += Math.max(0, Math.floor(Math.hypot(p[i * 3] - p[i * 3 - 3], p[i * 3 + 1] - p[i * 3 - 2]) / tinState.densify) - 1);
     });
   });
-  el.textContent = 'В триангуляцию пойдёт ≈ ' + Math.round(n).toLocaleString('ru-RU') + ' точек.';
+  el.textContent = 'В триангуляцию пойдёт ≈ ' + Math.round(n).toLocaleString(numLoc()) + ' точек.';
 }
 async function buildTinFromDialog(){
   const st = tinState;
@@ -22138,8 +22412,8 @@ async function buildTinFromDialog(){
     if (hidden.length) setTimeout(() => showToast('Скрыты слои: ' + Array.from(new Set(hidden)).join(', '), null, 5000), 400);
     surfacesChanged(true);
     kinChanged();
-    const msg = 'Поверхность: ' + tin.stats.triangles.toLocaleString('ru-RU') + ' треугольников за ' + Math.round(buildMs) + ' мс' +
-      (tin.stats.dropped ? ' · отброшено длинных: ' + tin.stats.dropped.toLocaleString('ru-RU') : '');
+    const msg = 'Поверхность: ' + tin.stats.triangles.toLocaleString(numLoc()) + ' треугольников за ' + Math.round(buildMs) + ' мс' +
+      (tin.stats.dropped ? ' · отброшено длинных: ' + tin.stats.dropped.toLocaleString(numLoc()) : '');
     if (chk && chk.pct > TIN_CROSS_WARN_PCT){
       const half = st.densify > 0 ? Math.max(0.5, Math.floor(st.densify / 2 * 2) / 2) : 1;
       const next = st.recDensify > 0 && st.recDensify < st.densify ? Math.min(st.recDensify, half) : half;
@@ -22148,7 +22422,7 @@ async function buildTinFromDialog(){
         title: 'Поверхность срезает уступы',
         lines: [
           msg + '.',
-          fmtTrim(chk.pct, 1) + ' % треугольников (' + chk.crossTri.toLocaleString('ru-RU') + ') пересекают бровки или подошвы в плане. Там откос у точек выходит положе настоящего, и плоское скольжение, клин и опрокидывание могут не найтись.',
+          fmtTrim(chk.pct, 1) + ' % треугольников (' + chk.crossTri.toLocaleString(numLoc()) + ') пересекают бровки или подошвы в плане. Там откос у точек выходит положе настоящего, и плоское скольжение, клин и опрокидывание могут не найтись.',
           'Постройте поверхность заново с шагом уплотнения ' + fmtTrim(next, 1) + ' м.'
         ],
         okLabel: 'Перестроить…',
@@ -22177,7 +22451,7 @@ async function buildTinFromDialog(){
 */
 const TIN_CROSS_DZ_WARN = 1;   // м
 function showTinReport(msg, tin, chk){
-  const nf = v => v.toLocaleString('ru-RU');
+  const nf = v => v.toLocaleString(numLoc());
   const nodes = [];
   const para = t => { const el = document.createElement('p'); el.textContent = t; nodes.push(el); };
   para(msg + '.' + (tin.cdt ? ' Бровки и подошвы — рёбрами треугольников (' + nf(tin.cdt.segs) + ' отрезков)' + (chk ? ', поперёк бровок: ' + (chk.crossTri ? fmtTrim(chk.pct, chk.pct < 0.1 ? 2 : 1) + ' % треугольников' : 'нет') : '') + '.' : ''));
@@ -22209,7 +22483,7 @@ function showTinReport(msg, tin, chk){
     extraLabel: cl.length ? 'Копировать пересечения' : null,
     onExtra: () => {
       const rows = [['X', 'Y', 'Z линии 1', 'Z линии 2', 'ΔZ', 'Линия 1', 'Линия 2'].join('\t')].concat(cl.map(c =>
-        [c.x.toFixed(2), c.y.toFixed(2), c.za.toFixed(2), c.zb.toFixed(2), c.dz.toFixed(2), c.a, c.b].map(v => String(v).replace('.', ',')).join('\t')));
+        [c.x.toFixed(2), c.y.toFixed(2), c.za.toFixed(2), c.zb.toFixed(2), c.dz.toFixed(2), c.a, c.b].map(v => String(v).replace('.', decSep())).join('\t')));
       copyTextToClipboard(rows.join('\n')).then(ok => showToast(ok ? 'Пересечения линий скопированы: ' + nf(cl.length) + ' — вставьте в Excel' : 'Не удалось скопировать', ok ? null : 'warn', 3000));
     }
   });
@@ -22821,7 +23095,7 @@ function layerRow(L, single){
   sw.addEventListener('change', () => { if (dlLayersFor('L:' + L.id).length > 1) renderDataList(); });
   it.appendChild(sw);
   const name = makeEl('span', 'dl-name', single ? single.name : L.name);
-  name.title = (single ? single.file + (L.name && L.name !== single.name ? ' · слой ' + L.name : '') : L.name) + ' — ' + TYPE_LABEL[L.type] + ', ' + Math.round(L.count).toLocaleString('ru-RU');
+  name.title = (single ? single.file + (L.name && L.name !== single.name ? ' · слой ' + L.name : '') : L.name) + ' — ' + TYPE_LABEL[L.type] + ', ' + Math.round(L.count).toLocaleString(numLoc());
   it.appendChild(name);
   if (L.type !== 'mesh') it.appendChild(makeEl('span', 'dl-count', TYPE_LABEL[L.type]));
   if (L.type === 'mesh'){
@@ -23318,7 +23592,7 @@ function fieldRange(f, rows){
 }
 function fmtFieldValue(f, v){
   if (v == null || !Number.isFinite(v)) return '';
-  return f.kind === 'date' ? formatDays(v) : String(Math.round(v * 100) / 100).replace('.', ',');
+  return f.kind === 'date' ? formatDays(v) : String(Math.round(v * 100) / 100).replace('.', decSep());
 }
 function filterChipValue(f){
   const flt = filters.find(x => x.key === f.key);
@@ -24418,6 +24692,8 @@ function detachDiagrams(){
     showToast('Этот браузер не даёт вынести диаграммы в отдельное окно для файла с диска', 'warn', 6000);
     return;
   }
+  installI18n(w);
+  d.documentElement.lang = LANG;
   // Оформление — тот же CSS.
   document.querySelectorAll('style').forEach(st => { if (st.ownerDocument === document){ const c = d.createElement('style'); c.textContent = st.textContent; d.head.appendChild(c); } });
   const bar = d.createElement('div'); bar.className = 'dw-bar';
@@ -25610,8 +25886,8 @@ function dipsFilterPlan(rows, shownSet, io){
     return { name: 'Диаграмма: ' + names.join(', '), def: ' ' + parts.join(' && '), exact: true, n: atoms.length };
   }
   // Запасной путь: столбец «Диаграмма».
-  const dc = helperCol('diag', 'Диаграмма', r => shownSet.has(r) ? '1' : '0');
-  return { name: 'Диаграмма', def: ` ${dc} == 1`, exact: false, why: bad };
+  const dc = helperCol('diag', tr('Диаграмма'), r => shownSet.has(r) ? '1' : '0');
+  return { name: tr('Диаграмма'), def: ` ${dc} == 1`, exact: false, why: bad };
 }
 // Диаграмма текущей половины → файлы .dips8 (данные и состояние вида).
 function buildDipsExport(){
@@ -26188,6 +26464,8 @@ function buildSheetXml(headers, rows, widths){
   return out.join('');
 }
 function buildXlsxBlob(sheets){
+  // Заголовки и названия листов — на языке интерфейса.
+  if (LANG === 'en') sheets = sheets.map(sh => ({ ...sh, name: tr(sh.name), headers: sh.headers.map(h => typeof h === 'string' ? tr(h) : h) }));
   const ns = 'http://schemas.openxmlformats.org';
   const files = [
     { name: '[Content_Types].xml', data:
@@ -26261,7 +26539,7 @@ function buildMeasTable(list){
   if (withFace) headers.push('Откос Dip, °', 'Откос Dip Dir, °');
   if (tz) headers.push('Вес Терцаги');
   const rows = list.map(r => {
-    const o = [r.src === 'hole' ? 'Скважина' : 'Картирование', dsName(r.ds)];
+    const o = [tr(r.src === 'hole' ? 'Скважина' : 'Картирование'), dsName(r.ds)];
     if (hasHoles) o.push(r1(r.depth, 100));
     o.push(r1(r.x, 1000), r1(r.y, 1000), r1(r.z, 1000), r1(r.dip, 10), r1(r.dipDir, 10));
     attrFields.forEach(f => {
@@ -26270,7 +26548,7 @@ function buildMeasTable(list){
     });
     if (withSets) o.push(setNameOfRowSafe(r));
     if (withGrp) o.push(groupNameOfRow(r));
-    if (withKin) o.push(kinStatusOfRow(r));
+    if (withKin) o.push(tr(kinStatusOfRow(r)));
     if (withFace) o.push(r.face ? r1(r.face.dip, 10) : '', r.face ? r1(r.face.dipDir, 10) : '');
     if (tz) o.push(r1(r.w, 1000));
     return o;
@@ -26289,7 +26567,7 @@ function buildSetsSheet(subset){
     if (kres && kin.mode !== 'wedge') o.push(kres.perSet[i] ? kres.perSet[i].crit : '');
     return o;
   });
-  rows.push(['Вне систем', stats.outside, r1(subset.length ? 100 * stats.outside / subset.length : 0, 10)]);
+  rows.push([tr('Вне систем'), stats.outside, r1(subset.length ? 100 * stats.outside / subset.length : 0, 10)]);
   return { name: 'Системы', headers, rows, widths: sheetWidths(headers, rows) };
 }
 async function exportXlsx(){
@@ -27085,7 +27363,7 @@ function prepareProject(p0){
   if (problem) return { error: problem };
   const issues = [];
   const p = { ...p0 };
-  const nf = n => n.toLocaleString('ru-RU');
+  const nf = n => n.toLocaleString(numLoc());
 
   // Скважины: устье, траектория или ось, глубина.
   const vec = v => isPlainObj(v) && [v.n, v.e, v.d].every(x => projNum(x) != null) && Math.hypot(+v.n, +v.e, +v.d) > 1e-9 ? normalizeVec({ n: +v.n, e: +v.e, d: +v.d }) : null;
@@ -27794,6 +28072,8 @@ function bindToolbar(){
     if (files.length) await openProjectFiles(files);
   });
   document.getElementById('helpBtn').addEventListener('click', openHelp);
+  initFeedback();
+  initLangAndFullscreen();
   document.getElementById('setsEnabled').addEventListener('change', e => { if (!isExporting) setSetsMode(e.target.checked); });
   bindWindowCol();
   bindAutoContour();
@@ -27819,7 +28099,7 @@ function bindToolbar(){
     поверхность, пакет наборов) — как «Отмена». Первый Esc в поле ввода
     только снимает с него фокус. Поверх — сообщение: его Esc закрывает сам.
   */
-  const escClose = [['helpOverlay', 'helpDone'], ['mapImportOverlay', 'mapImpCancel'], ['tinOverlay', 'tinCancel'], ['dsBatchOverlay', 'dsBatchCancel']];
+  const escClose = [['helpOverlay', 'helpDone'], ['feedbackOverlay', 'fbCancel'], ['mapImportOverlay', 'mapImpCancel'], ['tinOverlay', 'tinCancel'], ['dsBatchOverlay', 'dsBatchCancel']];
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     if (document.getElementById('noticeOverlay').classList.contains('visible')) return;
@@ -28132,77 +28412,373 @@ function bindDrop(){
 
 /* ----- Справка ----- */
 const HELP_HTML = `
+<h3>О программе</h3>
+<p><b>Stereonet 3D</b> — анализ трещиноватости массива в 3D и на стереограмме одновременно. Замеры картирования и скважин стоят на своих местах на модели карьера; что выделено на диаграмме — видно в 3D, и наоборот: можно найти, где в массиве проходит система, и собрать замеры одного участка борта.</p>
+<ol>
+<li><b>Импорт</b> — каркасы (DXF), картирование (Excel / CSV), скважины (.dips8), ортофото.</li>
+<li>Откройте скважину, набор или группу — замеры появятся на диаграмме с контуром плотности.</li>
+<li>Выделяйте обводкой на диаграмме или в 3D, фильтруйте по полям, собирайте группы, сравнивайте на двух диаграммах.</li>
+<li>Оценивайте кинематику: плоское скольжение, клин, опрокидывание — по заданному откосу или по рельефу у каждой точки.</li>
+<li>Сохраните проект — один HTML-файл со всеми данными, открывается в браузере без интернета.</li>
+</ol>
+<p>Нашли ошибку или есть идея — кнопка «Обратная связь» внизу слева: текст и скриншоты уйдут автору. Язык интерфейса (RU / EN) — рядом с названием программы, полный экран — справа вверху.</p>
 <h3>Загрузка</h3>
 <ul>
-<li><b>Каркас</b> — DXF: 3DFACE, POLYFACE, MESH как есть; по точкам и линиям съёмки строится поверхность (DWG сохраните как DXF). Бровки и подошвы — обязательные рёбра, поперёк уступа треугольники не идут; линии уплотняются с шагом в половину расстояния между соседними (1–2 м), точки ближе 1 см в плане сливаются (средняя Z). Если линии нельзя согласовать одной поверхностью (пересечения с разницей отметок больше 1 м, совпадающие в плане точки с разницей больше 0,5 м) — отчёт со списком, поверхность там идёт по средней отметке.</li>
-<li><b>Рельеф</b> — первый загруженный каркас; другой — кнопкой «рельеф» в его строке. По рельефу берутся откосы для кинематики, подсветка и ортофото. Остальные каркасы — только для вида.</li>
-<li><b>Картирование</b> — X, Y, Z, Dip и Dip Direction (или простирание — тогда +90°). Остальные столбцы — поля для фильтров, окраски и литологической колонки.</li>
-<li><b>Скважины из .dips8</b> — каждая траверса становится скважиной: α/β керна или телевьюер, устье и инклинометрия из файла (.dips9 пересохраните как .dips8). Недостающие устья вставляются из Excel: «Скважина, X, Y, Z».</li>
-<li><b>Ортофото</b> (Рельеф ▾) — GeoTIFF или TIFF + .tfw в системе координат рельефа; номер зоны в X подставляется сам.</li>
-<li><b>Диаграммы в отдельном окне</b> — кнопка вверху разделителя 3D / диаграмма: диаграммы, окно по Z и панель анализа переезжают во второе окно (на второй монитор), 3D — во всю ширину. Закрыть окно — вернуть.</li>
+<li><b>Каркасы</b> — DXF (DWG сохраните как DXF): готовые поверхности или точки и линии съёмки — поверхность построится сама. Первый каркас — рельеф: по нему откосы для кинематики и ортофото; другой — кнопкой «рельеф» в его строке.</li>
+<li><b>Картирование</b> — X, Y, Z, Dip, Dip Direction (или простирание). Остальные столбцы — поля для фильтров и окраски.</li>
+<li><b>Скважины</b> — .dips8: каждая траверса — скважина с устьем и инклинометрией. Недостающие устья — из Excel «Скважина, X, Y, Z».</li>
+<li><b>Ортофото</b> — GeoTIFF или TIFF + .tfw (Рельеф ▾).</li>
 </ul>
-<h3>Элементы, выделение, группы</h3>
+<h3>Выделение и группы</h3>
 <ul>
-<li>Элемент диаграммы — скважина, набор картирования, группа или <b>«Выборка»</b>. «Выборка» — это текущее выделение: оно одно на всю программу (синим в 3D и на диаграммах) и не переключает открытый элемент. Исключение — щелчок в 3D по точке другого элемента: открывается он.</li>
-<li><b>Ctrl+щелчок</b> по строке списка или по устью в 3D — элемент целиком в «Выборку» или из неё (Shift+щелчок по устью — убрать; по строкам — несколько подряд). Отмечено два и больше — «Сравнить».</li>
-<li>На «Выборке» щелчок и обводка не выделяют, а <b>подсвечивают</b> оранжевым: дальше «Только они» или «Убрать из выборки».</li>
-<li>Обводка на диаграмме оставляет контур: Ctrl — добавить контур, Shift — красный контур «убрать». На диаграмме элемента выделенные чужие точки — пустые синие кружки, в контур плотности не входят.</li>
-<li><b>Группа</b> — постоянный набор: состав меняется только явно («+ В группу» / «− Из группы»).</li>
-<li><b>Фильтры скважины и набора действуют везде</b>: отсечённые замеры не видны в 3D, не попадают в группы и «Выборку», даже когда открыт другой элемент. В группах со скважинами и картированием фильтр по полю, которое есть только у одних, действует только на них (◯ — скважины, ● — картирование).</li>
-<li>Диаграмме тесно — плашки над ней становятся компактнее: несколько фильтров сворачиваются в «Фильтры ▾» (щелчок — список), подпись условий короче или скрыта; круг стоит там, где его ничего не закрывает.</li>
-<li>Легенда: щелчок по значению — выделить его точки; двойной — скрыть / показать значение; двойной по заголовку — все вкл ↔ все выкл (так же двойной щелчок по полю на вкладке «Фильтры»).</li>
-<li>Alt+щелчок по глазу — «скрыть все остальные»; у группы — в 3D остаются только её точки.</li>
+<li><b>«Выборка»</b> — текущее выделение, одно на всю программу (синим в 3D и на диаграммах).</li>
+<li>Обводка на диаграмме: <b>Ctrl</b> — добавить, <b>Shift</b> — убрать. <b>Ctrl+щелчок</b> по строке списка или устью — элемент целиком в «Выборку»; отмечено два и больше — «Сравнить».</li>
+<li><b>Группа</b> — постоянный набор точек: «+ В группу» / «− Из группы».</li>
+<li><b>Фильтры</b> скважины или набора действуют везде: отсечённые замеры не видны в 3D и не попадают в группы.</li>
+<li>Легенда: щелчок — выделить точки значения, двойной — скрыть / показать, двойной по заголовку — все сразу.</li>
+<li><b>Alt+щелчок</b> по глазу — скрыть все остальные.</li>
 </ul>
 <h3>3D</h3>
 <ul>
-<li>Масштаб — колесо (к курсору) или <b>обе кнопки мыши вместе</b> (к центру экрана). Щелчок колесом или двойной щелчок мимо точек — центр вращения в точку под курсором.</li>
-<li>Щелчок по устью или стволу — открыть скважину. <b>Двойной щелчок по точке</b> — открыть её группу (повтор — следующую группу точки).</li>
-<li>Точки-диски лежат в плоскости трещины. Размер «абсолютный» — диаметр в метрах (по умолчанию 3 м).</li>
-<li><b>Отметка Z</b> (слева вверху 3D) — общий срез: точки вне диапазона скрыты в 3D и на всех диаграммах; галочка — обрезать и каркасы.</li>
+<li>Масштаб — колесо или обе кнопки мыши вместе; двойной щелчок мимо точек — центр вращения.</li>
+<li>Щелчок по скважине — открыть её; двойной щелчок по точке — открыть её группу.</li>
+<li><b>Отметка Z</b> — срез по высоте для 3D и всех диаграмм.</li>
 </ul>
-<h3>Контур плотности</h3>
+<h3>Диаграмма</h3>
 <ul>
-<li><b>Сглаженный</b> (по умолчанию) — ядро Фишера; ширина сглаживания задаётся ползунком насыщенности (эквивалент окна ≈ 1–4 % площади — значение в панели). Шкала «% замеров» — во сколько раз плотнее равномерного распределения.</li>
-<li><b>Фишер</b> — то же ядро с явным окном подсчёта (K = 100 / окно, по умолчанию 1 %); шкала — % замеров в окне. <b>Шмидт</b> — доля замеров в круге той же площади, без сглаживания. У Фишера и Шмидта ползунок меняет только цвет.</li>
-<li><b>«Авто»</b> подбирает насыщенность (а у «Сглаженного» — и сглаживание) так, чтобы максимум был красным: удобно для картинки, но <b>не для сравнения выборок и отчёта</b> — там задайте диапазон.</li>
-<li><b>Диапазон</b> «от — до» в единицах шкалы: ниже «от» — без цвета, выше «до» — красный. Введённое число делает диапазон ручным; ползунок в шапке тогда двигает «до».</li>
-<li>У двух диаграмм и в окне по Z контур общий: одинаковый цвет — одинаковая плотность.</li>
+<li><b>Контур плотности</b>: «Сглаженный», «Фишер» или «Шмидт». «Авто» делает максимум красным — удобно для картинки; для сравнения выборок задайте диапазон «от — до».</li>
+<li><b>Две диаграммы</b>: щёлкните по диаграмме, затем по элементу в списке. <b>Цепочка</b> — обводка выделяет ту же область на обеих; <b>●</b> / <b>Σ</b> — показать / учесть в контуре выделенное на соседней. Контур общий: один цвет — одна плотность.</li>
+<li><b>Окно по Z / по глубине</b> — на диаграмме только замеры в окне; ▶ — проход сверху вниз, красный кружок — записать его в GIF или видео.</li>
+<li><b>Терцаги</b> — поправка за ориентацию скважины или откоса; меняет только контур.</li>
 </ul>
-<h3>Две диаграммы</h3>
+<h3>Сохранение и экспорт</h3>
 <ul>
-<li>Щёлкните по диаграмме, затем по строке списка — элемент откроется на ней. Панель справа (фильтры, системы, кинематика) относится к последней активной диаграмме.</li>
-<li><b>Цепочка</b> — обводка на одной диаграмме выделяет ту же область и на другой; нажатая после обводки — применяет уже сделанные контуры. Без цепочки неактивная диаграмма остаётся чистой.</li>
-<li><b>●</b> — показать синими точки, выделенные на соседней диаграмме; <b>Σ</b> — ещё и учесть их в контуре этой диаграммы.</li>
-</ul>
-<h3>Окно по Z / по глубине</h3>
-<ul>
-<li>На диаграмме — только замеры в окне. <b>From–To</b> — по глубине по стволу, только для одной открытой скважины; при двух диаграммах окно только по Z (у разных скважин одна глубина — разные отметки).</li>
-<li>Цвет контура с окном считается от <b>самого плотного положения окна</b> — сравним по всей глубине.</li>
-<li>Литологическая колонка — по полю Rock (Литология, Порода…), другое поле и скорость прохода — в меню ⋯. При включённом окне масштаб диаграммы — Ctrl + колесо.</li>
-<li>Запись прохода (красный кружок у диаграммы) — GIF или видео; кадр держится столько же, сколько шаг при «▶». Видео пишется в реальном времени — вкладку не сворачивайте.</li>
-</ul>
-<h3>Кинематика и Терцаги</h3>
-<ul>
-<li>Плоское скольжение, клин, опрокидывание (Маркланд, Hoek &amp; Bray). Откос — вручную или с рельефа у каждой точки. Зоны на диаграмме и клинья между системами — по среднему откосу, только если 80 % откосов в пределах 20° от среднего; точки на разных бортах — зон нет (выделите один борт).</li>
-<li>Откос с рельефа берётся, только если крутые грани занимают не меньше заданной доли рельефа в радиусе и заданной площади; у точек без откоса в панели — причина.</li>
-<li>Клин: пары замеров ближе заданного радиуса (в 3D); пары с углом меньше «мин. угла между плоскостями» (20°) не рассматриваются. Главный показатель — <b>доля критичных пар</b>, не зависит от радиуса и плотности данных. Точка критична при заданном числе (по умолчанию 1) и доле критичных пар. На диаграмме не больше 6000 пересечений (всегда одни и те же, подпись «N из M»).</li>
-<li>Подсветка рельефа — доля критичных трещин рядом, по тем же замерам и парам, что таблица.</li>
-<li><b>Терцаги</b> — у скважин по оси ствола на глубине замера, у картирования — по откосу; меняет только контур, не точки и не n. Свой у каждого элемента; мин. угол и веса — в ▾ рядом.</li>
-</ul>
-<h3>Экспорт и проект</h3>
-<ul>
-<li><b>.dips8</b> — все замеры элемента и один включённый фильтр, оставляющий ровно точки диаграммы (скрытые наборы, срез и окно по Z / From–To, фильтры элемента, у групп — и фильтры исходных скважин и наборов); нужные служебные столбцы добавляются сами. Если условие так не записать — столбец «Диаграмма» и фильтр «Диаграмма == 1». Скважина — своя траверса с устьем и инклинометрией: введённая как α/β — керн с исходными α/β, как Dip/DipDir — телевьюер; Терцаги по оси программа-приёмник считает сама. Картирование — без траверсы, с X/Y/Z (и весом Терцаги, если включён). Системы — столбец Set.</li>
-<li>PNG и копия картинкой при двух диаграммах — обе одной картинкой.</li>
-<li><b>Проект</b> — один HTML: приложение и все данные, открывается без интернета. Перед открытием проверяется: повреждённое показывается заранее, при неудаче прежние данные остаются. От 20 МБ открывается со шкалой загрузки (у файлов, сохранённых с v51).</li>
+<li><b>Проект</b> — один HTML: приложение и данные. Открывается в любом браузере, без интернета.</li>
+<li>PNG, копия картинкой, Excel, <b>.dips8</b> — замеры элемента с фильтром, оставляющим ровно точки диаграммы.</li>
+<li>Диаграммы можно вынести <b>в отдельное окно</b> (на второй монитор) — кнопка вверху разделителя 3D / диаграмма.</li>
 </ul>
 <h3>Клавиши</h3>
 <ul>
-<li><b>Пробел</b> — «Выборка» / назад к открытому элементу. <b>Esc</b> — по очереди: окно настроек, подсветка, выделение, закрыть элемент.</li>
+<li><b>Пробел</b> — «Выборка» / назад к элементу. <b>Esc</b> — по очереди: окно настроек, подсветка, выделение, закрыть элемент.</li>
 <li><b>1–4</b> — Вращать / Лассо / Рамка / Линейка; <b>F</b> — показать элемент; <b>D N S E W</b> — виды сверху и по сторонам света.</li>
 <li><b>Ctrl+A</b> — все точки элемента, <b>I</b> — обратить, <b>Ctrl+Z / Ctrl+Y</b> — отмена / возврат выделения; <b>↑ ↓</b> в списке — соседний элемент, <b>F2</b> — переименовать.</li>
-</ul>`;
+</ul>
+<details class="help-more"><summary>Подробности</summary>
+<h3>Построение поверхности</h3>
+<ul>
+<li>3DFACE, POLYFACE, MESH берутся как есть. По точкам и линиям съёмки строится поверхность: бровки и подошвы — обязательные рёбра, поперёк уступа треугольники не идут.</li>
+<li>Если линии нельзя согласовать одной поверхностью (пересечения с разными отметками), выводится отчёт со списком мест; поверхность там идёт по средней отметке.</li>
+</ul>
+<h3>Скважины .dips8</h3>
+<ul>
+<li>Замеры по керну (α/β) или телевьюеру; .dips9 пересохраните как .dips8.</li>
+<li>Экспорт: скважина — своя траверса с устьем и инклинометрией; картирование — с X/Y/Z; системы — столбец Set. Если условие диаграммы фильтром не записать — столбец «Диаграмма» и фильтр «Диаграмма == 1».</li>
+</ul>
+<h3>Контур плотности</h3>
+<ul>
+<li>«Сглаженный» — ядро Фишера, ширина сглаживания — ползунком насыщенности; шкала «% замеров» — во сколько раз плотнее равномерного распределения.</li>
+<li>«Фишер» — то же ядро с явным окном подсчёта (по умолчанию 1 %), шкала — % замеров в окне. «Шмидт» — доля замеров в круге той же площади.</li>
+<li>С окном по Z цвет считается от самого плотного положения окна — сравним по всей глубине. Окно по глубине (From–To) — только для одной скважины.</li>
+</ul>
+<h3>Кинематика</h3>
+<ul>
+<li>Зоны на диаграмме — по среднему откосу, если 80 % откосов в пределах 20° от среднего; точки на разных бортах — зон нет (выделите один борт).</li>
+<li>Откос с рельефа берётся, только если крутые грани занимают заданную долю рельефа рядом; у точек без откоса в панели — причина.</li>
+<li>Клин — пары замеров ближе заданного радиуса в 3D, угол между плоскостями не меньше 20°. Главный показатель — доля критичных пар.</li>
+<li>Терцаги: у скважин — по оси ствола на глубине замера, у картирования — по откосу.</li>
+</ul>
+</details>`;
+/* ----- Язык и полный экран ----- */
+const DROP_MSG = 'Отпустите файлы: DXF — каркас, CSV/XLSX — точки, проекты DS и .dips8 — скважины, HTML — проект';
+function setAttrRaw(el, name, v){ el.__i18nSetAttr = true; el.setAttribute(name, v); el.__i18nSetAttr = false; }
+function syncLangUI(){
+  document.documentElement.lang = LANG;
+  const b = document.getElementById('langBtn');
+  if (b){
+    b.textContent = LANG === 'en' ? 'EN' : 'RU';
+    setAttrRaw(b, 'title', LANG === 'en' ? 'Interface language: English. Click — Русский' : 'Язык интерфейса: русский. Щелчок — English');
+    setAttrRaw(b, 'aria-label', LANG === 'en' ? 'Language' : 'Язык');
+  }
+  document.body.style.setProperty('--drop-msg', JSON.stringify(tr(DROP_MSG)));
+}
+function refreshAfterLang(){
+  const run = fn => { try { fn(); } catch (e) {} };
+  run(() => setTheme(themeMode, false));
+  ['renderDataList', 'renderGroupsPanel', 'renderFiltersUI', 'renderLegendUI', 'renderAnalysisForFocus', 'renderViewUI', 'renderZChip',
+   'renderWindowCol', 'renderV3Legend', 'updateEmptyState', 'renderSplitBtns', 'updateContourIcon', 'syncContourPop', 'syncFsBtn'].forEach(n => { if (typeof window[n] === 'function') run(window[n]); });
+  run(() => { if (panes.length) visiblePanes().forEach(p => { p.badges._sig = null; }); });
+  run(() => { if (panes.length) renderAllPanes(); });
+  run(() => { if (v3.ok){ v3SceneVersion++; v3Render(); } });
+  run(() => { if (document.getElementById('helpOverlay').classList.contains('visible')) openHelp(); });
+  run(() => syncHeaderColumns());
+  run(() => scheduleCircleRefit());
+}
+function setLang(l){
+  if (l !== 'ru' && l !== 'en') return;
+  if (l === LANG) { syncLangUI(); return; }
+  LANG = l;
+  try { localStorage.setItem('s3d.lang', l); } catch (e) {}
+  const docs = [document];
+  try { const d = diagDoc(); if (d) docs.push(d); } catch (e) {}
+  if (l === 'en') docs.forEach(d => i18nTree(d.documentElement));
+  else docs.forEach(d => i18nRestore(d.documentElement));
+  syncLangUI();
+  refreshAfterLang();
+}
+function syncFsBtn(){
+  const b = document.getElementById('fsBtn');
+  if (!b) return;
+  const on = !!document.fullscreenElement;
+  b.classList.toggle('on', on);
+  b.title = on ? 'Выйти из полноэкранного режима (Esc)' : 'На весь экран';
+  b.hidden = !document.fullscreenEnabled;
+}
+function toggleFullscreen(){
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => showToast('Браузер не разрешил полноэкранный режим', 'warn'));
+  } catch (e) {}
+}
+function initLangAndFullscreen(){
+  document.getElementById('langBtn').addEventListener('click', () => setLang(LANG === 'en' ? 'ru' : 'en'));
+  document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', () => { syncFsBtn(); setTimeout(() => { try { syncHeaderColumns(); } catch (e) {} }, 60); });
+  syncFsBtn();
+  syncLangUI();
+}
+
+/* ----- Обратная связь -----
+  Сообщение, скриншоты и снимок диаграммы уходят на сервис сайта
+  (Cloudflare Worker), он пересылает их письмом автору. Картинки
+  уменьшаются до 1920 px (JPEG) — письмо не больше ~4 МБ.
+*/
+const FEEDBACK_URL = 'https://feedback.geostructure.app/';
+const FB_MAX_BYTES = 3.6 * 1024 * 1024;
+let fbFiles = [];
+function fbBytes(){ return fbFiles.reduce((a, f) => a + f.size, 0); }
+function fbStatus(txt, kind){
+  const el = document.getElementById('fbStatus');
+  el.textContent = txt || '';
+  el.className = 'fb-status' + (kind ? ' ' + kind : '');
+}
+function fbDataUrlSize(d){ return Math.round((d.length - d.indexOf(',') - 1) * 3 / 4); }
+// Картинку — в JPEG не больше 1920 px; остальное — как есть.
+function fbReadFile(file){
+  return new Promise(res => {
+    const rd = new FileReader();
+    rd.onerror = () => res(null);
+    rd.onload = () => {
+      const url = rd.result;
+      if (!/^image\//.test(file.type) || /svg/.test(file.type)){ res({ name: file.name || 'file', type: file.type || 'application/octet-stream', data: url, size: fbDataUrlSize(url) }); return; }
+      const img = new Image();
+      img.onerror = () => res({ name: file.name, type: file.type, data: url, size: fbDataUrlSize(url) });
+      img.onload = () => {
+        const k = Math.min(1, 1920 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', 0.86);
+        const base = (file.name || 'screenshot').replace(/\.[^.]+$/, '');
+        res({ name: base + '.jpg', type: 'image/jpeg', data: d, size: fbDataUrlSize(d), thumb: d });
+      };
+      img.src = url;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+async function fbAddFiles(list){
+  for (const f of list){
+    if (fbFiles.length >= 6){ fbStatus('Не больше 6 вложений.', 'err'); break; }
+    const r = await fbReadFile(f);
+    if (!r) continue;
+    if (fbBytes() + r.size > FB_MAX_BYTES){ fbStatus('Вложения слишком большие (до ~3,5 МБ вместе).', 'err'); continue; }
+    fbFiles.push(r);
+  }
+  fbRenderFiles();
+}
+function fbRenderFiles(){
+  const host = document.getElementById('fbFiles');
+  host.innerHTML = '';
+  fbFiles.forEach((f, i) => {
+    const box = makeEl('div', 'fb-file');
+    if (f.thumb){ const im = document.createElement('img'); im.src = f.thumb; box.appendChild(im); }
+    else box.appendChild(makeEl('div', 'fb-ico', (f.name.split('.').pop() || 'файл').toUpperCase().slice(0, 5)));
+    const nm = makeEl('div', 'fb-name', f.name); nm.title = f.name; box.appendChild(nm);
+    const x = makeEl('button', 'fb-x', '\u00D7'); x.type = 'button'; x.title = 'Убрать';
+    x.addEventListener('click', () => { fbFiles.splice(i, 1); fbRenderFiles(); });
+    box.appendChild(x);
+    host.appendChild(box);
+  });
+}
+function fbMeta(){
+  const v = (document.getElementById('appVersion') || {}).textContent || '';
+  const lines = [
+    'Версия: ' + v,
+    'Адрес: ' + (location.protocol === 'file:' ? 'локальный файл' : location.host + location.pathname),
+    'Браузер: ' + navigator.userAgent,
+    'Экран: ' + screen.width + '×' + screen.height + ', окно ' + innerWidth + '×' + innerHeight + ', масштаб ' + (devicePixelRatio || 1),
+    'Замеров: ' + (typeof allData !== 'undefined' ? allData.length : 0) + ', наборов и скважин: ' + (typeof datasets !== 'undefined' ? datasets.length : 0),
+    'Тема: ' + (document.body.className.match(/theme-\w+/) || ['светлая'])[0]
+  ];
+  return lines.join('\n');
+}
+function fbDiagramSnapshot(){
+  try {
+    if (!allData.length || !panes.length) return null;
+    const c = buildSnapshotCanvas();
+    if (!c || !c.width) return null;
+    const k = Math.min(1, 1600 / Math.max(c.width, c.height));
+    let out = c;
+    if (k < 1){ out = document.createElement('canvas'); out.width = Math.round(c.width * k); out.height = Math.round(c.height * k); out.getContext('2d').drawImage(c, 0, 0, out.width, out.height); }
+    const d = out.toDataURL('image/jpeg', 0.85);
+    return { name: 'diagram.jpg', type: 'image/jpeg', data: d, size: fbDataUrlSize(d) };
+  } catch (e) { return null; }
+}
+function openFeedback(){
+  fbStatus('');
+  document.getElementById('fbSend').disabled = false;
+  document.getElementById('fbSnap').checked = !!allData.length;
+  document.getElementById('fbSnap').parentElement.hidden = !allData.length;
+  document.getElementById('feedbackOverlay').classList.add('visible');
+  setTimeout(() => document.getElementById('fbText').focus(), 30);
+}
+function closeFeedback(){ document.getElementById('feedbackOverlay').classList.remove('visible'); }
+async function sendFeedback(){
+  const text = document.getElementById('fbText').value.trim();
+  const contact = document.getElementById('fbContact').value.trim();
+  if (text.length < 3){ fbStatus('Напишите хотя бы пару слов.', 'err'); document.getElementById('fbText').focus(); return; }
+  if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){ fbStatus('Похоже, в почте ошибка.', 'err'); return; }
+  const btn = document.getElementById('fbSend');
+  btn.disabled = true;
+  fbStatus('Отправляю…');
+  const files = fbFiles.slice();
+  if (document.getElementById('fbSnap').checked){
+    const snap = fbDiagramSnapshot();
+    if (snap && fbBytes() + snap.size <= FB_MAX_BYTES) files.push(snap);
+  }
+  const body = { text, contact, hp: document.getElementById('fbHp').value, meta: fbMeta(),
+    files: files.map(f => ({ name: f.name, type: f.type, data: f.data.slice(f.data.indexOf(',') + 1) })) };
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 30000);
+    const r = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body), signal: ctl.signal });
+    clearTimeout(t);
+    let ok = r.ok;
+    try { const j = await r.json(); ok = ok && j.ok; } catch (e) {}
+    if (!ok) throw new Error('HTTP ' + r.status);
+    fbStatus('Спасибо! Сообщение отправлено.', 'ok');
+    document.getElementById('fbText').value = '';
+    fbFiles = []; fbRenderFiles();
+    setTimeout(() => { if (document.getElementById('fbStatus').classList.contains('ok')) closeFeedback(); }, 1600);
+  } catch (e) {
+    fbStatus('Не удалось отправить — нет связи с сервером. Текст сохранён, попробуйте ещё раз позже.', 'err');
+  } finally { btn.disabled = false; }
+}
+function initFeedback(){
+  const ov = document.getElementById('feedbackOverlay');
+  document.getElementById('feedbackBtn').addEventListener('click', openFeedback);
+  document.getElementById('fbClose').addEventListener('click', closeFeedback);
+  document.getElementById('fbCancel').addEventListener('click', closeFeedback);
+  document.getElementById('fbSend').addEventListener('click', sendFeedback);
+  ov.addEventListener('click', e => { if (e.target === ov) closeFeedback(); });
+  const inp = document.getElementById('fbFile');
+  document.getElementById('fbAdd').addEventListener('click', () => inp.click());
+  inp.addEventListener('change', () => { fbAddFiles([...inp.files]); inp.value = ''; });
+  // Скриншот из буфера (Ctrl+V) и перетаскивание файлов в окно.
+  ov.addEventListener('paste', e => {
+    const items = [...(e.clipboardData ? e.clipboardData.items : [])].filter(it => it.kind === 'file');
+    if (!items.length) return;
+    e.preventDefault();
+    fbAddFiles(items.map(it => it.getAsFile()).filter(Boolean));
+  });
+  const body = document.getElementById('fbBody');
+  body.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); body.classList.add('drag'); });
+  body.addEventListener('dragleave', () => body.classList.remove('drag'));
+  body.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); body.classList.remove('drag'); fbAddFiles([...e.dataTransfer.files]); });
+  document.getElementById('fbText').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendFeedback(); });
+}
+const HELP_HTML_EN = `
+<h3>About</h3>
+<p><b>Stereonet 3D</b> analyses rock mass fracturing in 3D and on a stereonet at the same time. Mapping and borehole measurements sit in their true positions on the pit model; whatever is selected on the diagram is visible in 3D and vice versa — so you can find where a joint set runs through the rock mass and gather the measurements of one part of a wall.</p>
+<ol>
+<li><b>Import</b> — surfaces (DXF), mapping (Excel / CSV), boreholes (.dips8), orthophoto.</li>
+<li>Open a borehole, set or group — its measurements appear on the diagram with a density contour.</li>
+<li>Select with a lasso on the diagram or in 3D, filter by fields, build groups, compare on two diagrams.</li>
+<li>Check kinematics: planar sliding, wedge, toppling — for a given slope or for the terrain at each point.</li>
+<li>Save the project — a single HTML file with all the data that opens in a browser without internet.</li>
+</ol>
+<p>Found a bug or have an idea? Use the “Feedback” button at the bottom left: your text and screenshots go straight to the author. The interface language (RU / EN) is next to the app name, full screen — top right.</p>
+<h3>Loading</h3>
+<ul>
+<li><b>Surfaces</b> — DXF (save DWG as DXF): ready-made surfaces, or survey points and lines — the surface is built automatically. The first surface is the terrain: slopes for kinematics and the orthophoto use it; pick another with the “terrain” button in its row.</li>
+<li><b>Mapping</b> — X, Y, Z, Dip, Dip Direction (or strike). Other columns become fields for filtering and colouring.</li>
+<li><b>Boreholes</b> — .dips8: each traverse becomes a borehole with collar and survey. Missing collars can be pasted from Excel: “Borehole, X, Y, Z”.</li>
+<li><b>Orthophoto</b> — GeoTIFF or TIFF + .tfw (Terrain ▾).</li>
+</ul>
+<h3>Selection and groups</h3>
+<ul>
+<li><b>“Selection”</b> — the current selection, one for the whole app (blue in 3D and on the diagrams).</li>
+<li>Lasso on the diagram: <b>Ctrl</b> — add, <b>Shift</b> — remove. <b>Ctrl+click</b> on a list row or a collar puts the whole item into “Selection”; with two or more checked — “Compare”.</li>
+<li><b>Group</b> — a permanent set of points: “+ To group” / “− From group”.</li>
+<li><b>Filters</b> of a borehole or set apply everywhere: filtered-out measurements are hidden in 3D and do not enter groups.</li>
+<li>Legend: click — select the points of a value, double-click — hide / show it, double-click the title — all at once.</li>
+<li><b>Alt+click</b> on an eye — hide all the others.</li>
+</ul>
+<h3>3D</h3>
+<ul>
+<li>Zoom — mouse wheel or both mouse buttons together; double-click off the points — rotation centre.</li>
+<li>Click a borehole — open it; double-click a point — open its group.</li>
+<li><b>Elevation Z</b> — an elevation cut for 3D and all diagrams.</li>
+</ul>
+<h3>Diagram</h3>
+<ul>
+<li><b>Density contour</b>: “Smoothed”, “Fisher” or “Schmidt”. “Auto” makes the maximum red — good for a picture; to compare samples, set a “from — to” range.</li>
+<li><b>Two diagrams</b>: click a diagram, then an item in the list. <b>Chain</b> — a lasso selects the same area on both; <b>●</b> / <b>Σ</b> — show / include in the contour what is selected on the other one. The contour is shared: one colour — one density.</li>
+<li><b>Z / depth window</b> — the diagram shows only measurements in the window; ▶ — pass from top to bottom, the red circle records it as a GIF or video.</li>
+<li><b>Terzaghi</b> — correction for the borehole or slope orientation; changes only the contour.</li>
+</ul>
+<h3>Saving and export</h3>
+<ul>
+<li><b>Project</b> — one HTML file: the app and the data. Opens in any browser, without internet.</li>
+<li>PNG, copy as image, Excel, <b>.dips8</b> — the item's measurements with a filter that keeps exactly the diagram's points.</li>
+<li>Diagrams can be moved <b>to a separate window</b> (a second monitor) — the button at the top of the 3D / diagram divider.</li>
+</ul>
+<h3>Keys</h3>
+<ul>
+<li><b>Space</b> — “Selection” / back to the item. <b>Esc</b> — in turn: settings window, highlight, selection, close the item.</li>
+<li><b>1–4</b> — Rotate / Lasso / Box / Ruler; <b>F</b> — fit the item; <b>D N S E W</b> — top view and views from the cardinal directions.</li>
+<li><b>Ctrl+A</b> — all points of the item, <b>I</b> — invert, <b>Ctrl+Z / Ctrl+Y</b> — undo / redo selection; <b>↑ ↓</b> in the list — next item, <b>F2</b> — rename.</li>
+</ul>
+<details class="help-more"><summary>Details</summary>
+<h3>Building a surface</h3>
+<ul>
+<li>3DFACE, POLYFACE and MESH are taken as they are. From survey points and lines a surface is built: crests and toes are mandatory edges, triangles never run across a bench.</li>
+<li>If the lines cannot be fitted by one surface (crossings at different elevations), a report lists the places; the surface there follows the mean elevation.</li>
+</ul>
+<h3>.dips8 boreholes</h3>
+<ul>
+<li>Core (α/β) or televiewer measurements; re-save .dips9 as .dips8.</li>
+<li>Export: each borehole is its own traverse with collar and survey; mapping — with X/Y/Z; joint sets — the Set column. If the diagram condition cannot be written as a filter — a “Diagram” column and the filter “Diagram == 1”.</li>
+</ul>
+<h3>Density contour</h3>
+<ul>
+<li>“Smoothed” — Fisher kernel, the smoothing width is set by the intensity slider; the “% of measurements” scale shows how many times denser than a uniform distribution.</li>
+<li>“Fisher” — the same kernel with an explicit counting window (1 % by default), the scale is % of measurements in the window. “Schmidt” — the share of measurements in a circle of the same area.</li>
+<li>With a Z window the colour is computed from the densest window position — comparable along the whole depth. The depth window (From–To) is for a single borehole only.</li>
+</ul>
+<h3>Kinematics</h3>
+<ul>
+<li>Zones on the diagram use the mean slope if 80 % of slopes are within 20° of the mean; for points on different walls no zones are shown (select one wall).</li>
+<li>The slope is taken from the terrain only if steep faces cover the given share of the terrain nearby; for points without a slope the panel shows the reason.</li>
+<li>Wedge — pairs of measurements closer than the given radius in 3D, with an angle between the planes of at least 20°. The main indicator is the share of critical pairs.</li>
+<li>Terzaghi: for boreholes — along the hole axis at the measurement depth, for mapping — by the slope.</li>
+</ul>
+</details>`;
+
 function openHelp(){
-  document.getElementById('helpBody').innerHTML = HELP_HTML;
+  document.getElementById('helpBody').innerHTML = LANG === 'en' ? HELP_HTML_EN : HELP_HTML;
   document.getElementById('helpOverlay').classList.add('visible');
 }
 
