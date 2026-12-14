@@ -1,5 +1,3 @@
-# Обратная связь из Stereonet 3D: принимает сообщение с сайта и пересылает письмом.
-# Адрес получателя — переменная FEEDBACK_TO в настройках Worker (не в репозитории).
 name = "geostructure-feedback"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

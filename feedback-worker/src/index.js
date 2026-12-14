@@ -1,4 +1,3 @@
-// Stereonet 3D — обратная связь: POST JSON { text, contact, meta, files[] } → письмо автору.
 import { EmailMessage } from "cloudflare:email";
 
 const MAX_BODY = 6 * 1024 * 1024;
@@ -37,7 +36,7 @@ export default {
       return json({ ok: false, error: "bad_json" }, 400);
     }
     const text = String(data.text || "").trim().slice(0, 20000);
-    if (data.hp) return json({ ok: true }); // ловушка для ботов
+    if (data.hp) return json({ ok: true });
     if (text.length < 3) return json({ ok: false, error: "empty" }, 400);
     const contact = String(data.contact || "").trim().slice(0, 200);
     const replyTo = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(contact) ? contact : "";

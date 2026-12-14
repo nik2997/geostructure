@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="stereonet3d-build" content="59">
+<title>Stereonet 3D</title>
+<meta name="description" content="Structural geology in 3D in the browser: pit wall mapping, boreholes and stereonets in one view. Density contours, joint sets, kinematic analysis. Runs locally, data stays on your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b70'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M32 12 Q14 32 32 52' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M32 6v6' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='28' r='5.5' fill='%23f2a33a'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stereonet 3D">
+<meta property="og:title" content="Stereonet 3D — structural geology in 3D, right in the browser">
+<meta property="og:description" content="Pit wall mapping, boreholes and stereonets in one view: density contours, joint sets, kinematic analysis. Runs locally — your data stays on your computer.">
+<meta property="og:url" content="https://geostructure.app/">
+<meta property="og:image" content="https://geostructure.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <div class="toolbar" id="toolbar">
+      <div class="tb-blk tb-import" id="tbImport" role="group" aria-label="Данные и проект">
+        <button type="button" class="tb-main" id="btnImport" aria-haspopup="menu" title="Загрузить каркас, точки картирования или скважины">Импорт<span class="pb-car" aria-hidden="true">▾</span></button>
+        <button type="button" class="tb-quiet" id="openProjectBtn" title="Открыть сохранённый проект"><svg class="tbq-ico" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.8 2h6.1a1.5 1.5 0 0 1 1.5 1.5v1"/><path d="M2.5 5.5v9a1.5 1.5 0 0 0 1.5 1.5h10.9a1.5 1.5 0 0 0 1.45-1.1l1.4-5.2a1 1 0 0 0-.97-1.2H6.2a1.5 1.5 0 0 0-1.43 1.05L2.5 15.5"/></svg><span class="tbq-txt">Открыть</span></button>
+        <button type="button" class="tb-quiet" id="saveProjectBtn" disabled title="Сохранить всё (данные, рельеф, группы, системы) одним файлом"><svg class="tbq-ico" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.8h9.6l3.6 3.6v9.4a1.4 1.4 0 0 1-1.4 1.4H4a1.4 1.4 0 0 1-1.4-1.4V4.2A1.4 1.4 0 0 1 4 2.8z"/><path d="M6.4 2.8v4.4h6.2V2.8"/><rect x="5.6" y="11" width="8.8" height="6.2" rx="0.6"/></svg><span class="tbq-txt">Сохранить</span></button>
+      </div>
+      <div class="tb-blk tb-3d" id="tb3d" role="group" aria-label="3D">
+        <span class="tb-cap">3D</span>
+        <span class="pop-anchor">
+          <span class="pts-chip" id="v3PtsChip"><button type="button" class="pop-btn pts-open" id="v3PtsBtn" aria-expanded="false" aria-controls="v3PtsPop" title="Точки в 3D: точки, объёмные шарики или диски; прозрачность показывает только ближайший слой"><span class="pb-dots pts-ico" aria-hidden="true"></span><span class="pts-lbl">Точки</span></button><input type="range" class="pts-mini" id="v3PtSizeMini" min="3" max="18" step="0.5" value="7" aria-label="Размер точек в 3D" title="Размер точек в 3D"><button type="button" class="pts-car" id="v3PtsCar" tabindex="-1" aria-hidden="true" title="Все настройки точек в 3D">▾</button></span>
+          <div class="hpop" id="v3PtsPop" hidden>
+            <div class="hp-title" data-drag="1"><span>Точки в 3D</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="hp-sec">
+              <div class="hp-seg" id="v3StyleSeg" role="group" aria-label="Вид точек в 3D">
+                <button type="button" data-v="point" title="Плоские круглые точки без объёма"><span class="seg-ico" aria-hidden="true">•</span>Точки</button>
+                <button type="button" data-v="ball" title="Объёмные шарики: так лучше видно много данных"><span class="seg-ico ball" aria-hidden="true"></span>Шарики</button>
+                <button type="button" data-v="disc" title="Диски в плоскости трещины: видно падение"><span class="seg-ico disc" aria-hidden="true"></span>Диски</button>
+              </div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Размер</span>
+                <div class="hp-seg" id="v3SizeModeSeg" role="group" aria-label="Размер точек">
+                  <button type="button" data-v="rel" title="Постоянный на экране: при приближении не меняется">Относительный</button>
+                  <button type="button" data-v="abs" title="В метрах: при приближении точки крупнее">Абсолютный</button>
+                </div>
+              </div>
+              <label class="hp-row"><span class="hp-cap" id="v3PtSizeCap">пиксели</span><input id="v3PtSize" type="range" min="3" max="18" step="0.5" value="7"><b id="v3PtSizeVal">7</b></label>
+              <label class="hp-row"><span class="hp-cap">Прозрачность</span><input id="v3PtAlpha" type="range" min="0" max="90" step="5" value="0"><b id="v3PtAlphaVal">0 %</b></label>
+              <div class="hp-chips">
+                <label class="chip" title="Точки видны сквозь рельеф"><input type="checkbox" id="v3OnTop"><span>Поверх рельефа</span></label>
+                <label class="chip" title="Точки открытого элемента (и второй диаграммы) — яркие, остальные — бледнее"><input type="checkbox" id="v3Dim" checked><span>Приглушать остальные</span></label>
+              </div>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-head">Цвет <span class="hp-note">общий с диаграммой</span></div>
+              <div class="hp-radios pts-color-list" data-colors="v3" role="radiogroup" aria-label="Цвет точек"></div>
+            </div>
+          </div>
+        </span>
+        <span class="pop-anchor">
+          <button type="button" class="chip-btn pop-btn" id="reliefBtn" aria-expanded="false" aria-controls="reliefPop" title="Рельеф: какой каркас, цвет, прозрачность, ортофотоплан; подписи скважин, перспектива"><span class="pb-relief" id="reliefIco" aria-hidden="true"></span><span>Рельеф</span><span class="pb-car" aria-hidden="true">▾</span></button>
+          <div class="hpop" id="reliefPop" hidden>
+            <div class="hp-title" data-drag="1"><span>Рельеф и вид</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="hp-sec">
+              <div class="hp-row hp-row2"><span class="hp-cap">Рельеф</span><select id="reliefSel" class="hp-num hp-wide" title="Каркас, который считается рельефом: по нему — подсветка опасных участков, откос у точек и цвет по отметке"></select></div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Цвет</span><span class="hp-inl"><select id="meshColorMode" class="hp-num"><option value="flat">один цвет</option><option value="elev">по отметке</option><option value="ortho">ортофото</option></select><input type="color" id="reliefColor" title="Цвет рельефа"></span></div>
+              <label class="hp-row"><span class="hp-cap">Прозрачность</span><input id="reliefFade" type="range" min="0" max="90" step="5" value="0"><b id="reliefFadeVal">0 %</b></label>
+              <div class="hp-row hp-row2"><span class="hp-cap">Ортофотоплан</span><span class="hp-inl" id="orthoRow"></span></div>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-chips">
+                <label class="chip"><input type="checkbox" id="v3Labels" checked><span>Подписи скважин</span></label>
+                <label class="chip" title="Без перспективы — параллельная проекция (удобна для плана и разрезов)"><input type="checkbox" id="v3Persp"><span>Перспектива</span></label>
+              </div>
+            </div>
+          </div>
+        </span>
+      </div>
+      <div class="tb-right">
+      <div class="tb-blk tb-diag chart-tools" id="chartTools" role="group" aria-label="Диаграмма">
+        <span class="tb-cap">Диаграмма</span>
+        <span class="pop-anchor">
+          <button type="button" class="chip-btn pop-btn pop-icon" id="diagBtn" aria-expanded="false" aria-controls="diagPop" title="Общие настройки диаграммы: полусфера, проекция, сетка, подписи"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7.85 3.76L8 1.33A8.9 8.9 0 0 1 12 1.33L12.15 3.76A6.6 6.6 0 0 1 14.33 5.02L16.51 3.93A8.9 8.9 0 0 1 18.51 7.4L16.48 8.74A6.6 6.6 0 0 1 16.48 11.26L18.51 12.6A8.9 8.9 0 0 1 16.51 16.07L14.33 14.98A6.6 6.6 0 0 1 12.15 16.24L12 18.67A8.9 8.9 0 0 1 8 18.67L7.85 16.24A6.6 6.6 0 0 1 5.67 14.98L3.49 16.07A8.9 8.9 0 0 1 1.49 12.6L3.52 11.26A6.6 6.6 0 0 1 3.52 8.74L1.49 7.4A8.9 8.9 0 0 1 3.49 3.93L5.67 5.02A6.6 6.6 0 0 1 7.85 3.76Z"/><circle cx="10" cy="10" r="2.7"/></svg></button>
+          <div class="hpop" id="diagPop" hidden>
+            <div class="hp-title" data-drag="1"><span>Диаграмма</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="hp-sec">
+              <div class="hp-row hp-row2"><span class="hp-cap">Полусфера</span>
+                <div class="hp-seg" id="hemiSeg" role="group" aria-label="Полусфера"><button type="button" data-v="lower">Нижняя</button><button type="button" data-v="upper">Верхняя</button></div>
+              </div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Проекция</span>
+                <div class="hp-seg" id="projSeg" role="group" aria-label="Проекция"><button type="button" data-v="angle" title="Сетка Вульфа: углы сохраняются">Равноугольная</button><button type="button" data-v="area" title="Сетка Шмидта: площади сохраняются">Равноплощадная</button></div>
+              </div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Сетка</span>
+                <div class="hp-seg" id="gridSeg" role="group" aria-label="Сетка"><button type="button" data-v="polar" title="Круги равного падения и лучи через 10°">Полярная</button><button type="button" data-v="equatorial" title="Меридианы и параллели через 10°">Экваториальная</button></div>
+              </div>
+              <div class="hp-chips">
+                <label class="chip" title="Азимуты по краю круга через 10°"><input type="checkbox" id="azLabels"><span>Подписи азимутов</span></label>
+                <label class="chip" title="Полусфера, проекция и число точек — под диаграммой"><input type="checkbox" id="condCaption"><span>Подпись условий</span></label>
+              </div>
+            </div>
+          </div>
+        </span>
+        <span class="pop-anchor" id="ptsBox">
+          <span class="pts-chip" id="ptsChip"><button type="button" class="pop-btn pts-open" id="ptsBtn" aria-expanded="false" aria-controls="ptsPop" title="Полюса на диаграмме: размер, прозрачность, цвет"><span class="pb-dots pts-ico" id="ptsIco" aria-hidden="true"></span><span class="pts-lbl">Точки</span></button><input type="range" class="pts-mini" id="pointSizeMini" min="0" max="12" step="0.5" value="4" aria-label="Размер полюсов на диаграмме" title="Размер полюсов на диаграмме"><button type="button" class="pts-car" id="ptsCar" tabindex="-1" aria-hidden="true" title="Все настройки точек на диаграмме">▾</button></span>
+          <div class="hpop pts-pop" id="ptsPop" hidden>
+            <div class="hp-title" data-drag="1"><span>Точки на диаграмме</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="hp-sec">
+              <label class="hp-row" title="Размер полюсов на диаграмме; 0 — без полюсов"><span class="hp-cap">Размер</span><input id="pointSize" type="range" min="0" max="12" step="0.5" value="4"><b id="pointValue">4</b></label>
+              <label class="hp-row"><span class="hp-cap">Прозрачность</span><input id="diagAlpha" type="range" min="0" max="90" step="5" value="0"><b id="diagAlphaVal">0 %</b></label>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-head">Цвет <span class="hp-note">общий с 3D</span></div>
+              <div class="hp-radios pts-color-list" data-colors="diag" id="ptsColorList" role="radiogroup" aria-label="Цвет точек"></div>
+            </div>
+          </div>
+        </span>
+        <span class="pop-anchor">
+          <span class="pts-chip ct-chip" id="ctQuickControls">
+            <button type="button" class="pop-btn pts-open ct-open" id="ctBtn" aria-expanded="false" aria-controls="ctPop" title="Настройки контура плотности"><span class="pb-bar" id="ctIco" aria-hidden="true"></span><span class="pts-lbl">Контур</span></button>
+            <span class="ct-range-wrap" id="fieldContour" title="Насыщенность контура"><span class="sr-only" id="ctStrengthCap">Насыщенность</span><input type="range" class="pts-mini" id="contourStrength" min="1" max="100" step="1" value="30" aria-label="Насыщенность контура" title="Насыщенность контура"><span class="sr-only" id="contourValue">30</span></span>
+            <label class="ct-auto-part" id="ctAutoRow" title="Автоматически подобрать шкалу контура"><input type="checkbox" id="autoContour" checked><span>Авто</span></label>
+          </span>
+          <div class="hpop ct-pop" id="ctPop" hidden>
+            <div class="hp-title" data-drag="1"><span>Контур плотности</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="hp-sec hp-top">
+              <label class="chip" title="Показывать контур плотности"><input type="checkbox" id="contourOn" checked><span>Контур плотности</span></label>
+              <button type="button" class="hp-link" id="ctReset" title="Вернуть настройки контура как по умолчанию">Сбросить</button>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-seg hp-seg4" id="ctStyleSeg" role="group" aria-label="Вид контура">
+                <button type="button" data-v="smooth" title="Плавный переход цвета"><span class="seg-ico st-smooth" aria-hidden="true"></span>Плавный</button>
+                <button type="button" data-v="filled" title="Заливка ступенями по интервалам"><span class="seg-ico st-filled" aria-hidden="true"></span>Ступени</button>
+                <button type="button" data-v="lines" title="Только линии на границах интервалов"><span class="seg-ico st-lines" aria-hidden="true"></span>Линии</button>
+                <button type="button" data-v="filledLines" title="Ступени и линии на их границах"><span class="seg-ico st-fl" aria-hidden="true"></span>Ступени+линии</button>
+              </div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Расчёт</span>
+                <div class="hp-seg" id="ctCalcSeg" role="group" aria-label="Расчёт плотности">
+                  <button type="button" data-v="auto" title="Ядро Фишера; ширина сглаживания задаётся ползунком насыщенности (как окно подсчёта ≈ 1–4 %). Шкала — во сколько раз плотнее равномерного распределения. Для сравнения и отчёта — «Фишер» или «Шмидт» с явным окном">Сглаженный</button>
+                  <button type="button" data-v="fisher" title="Распределение Фишера по окну подсчёта">Фишер</button>
+                  <button type="button" data-v="schmidt" title="Распределение Шмидта: доля замеров в окне подсчёта">Шмидт</button>
+                </div>
+              </div>
+              <div class="hp-row hp-row2" id="ctCircleRow" title="Окно подсчёта — доля площади полусферы"><span class="hp-cap">Окно подсчёта</span><span class="hp-inl"><span class="hp-inl ct-circ-in"><input type="number" class="hp-num" id="ctCircle" min="0.25" max="10" step="0.25" value="1"><span>% площади</span></span><span id="ctSmoothNote"></span></span></div>
+              <div class="hp-row hp-row2" id="ctRangeRow"><span class="hp-cap">Диапазон</span><span class="hp-inl ct-range"><input type="text" inputmode="decimal" class="hp-num" id="ctMin" aria-label="Диапазон контура: от" title="От: реже — без цвета"><span>—</span><input type="text" inputmode="decimal" class="hp-num" id="ctMax" aria-label="Диапазон контура: до" title="До: плотнее — верхний (красный) цвет"><span class="hp-note" id="ctRangeUnits"></span></span></div>
+              <div class="hp-note ct-range-hint"><span id="ctRangeHint"></span><button type="button" class="hp-link" id="ctRangeAuto" title="Диапазон снова по данным (Авто)">Вернуть по данным</button></div>
+            </div>
+            <div class="hp-sec" id="ctStepsSec">
+              <div class="hp-head">Ступени</div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Интервалов</span><span class="hp-inl"><input type="number" class="hp-num" id="ctIntervals" min="2" max="30" step="1" value="10"></span></div>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-head">Цвета</div>
+              <div class="hp-pals" id="ctPalettes" role="radiogroup" aria-label="Палитра контура"></div>
+              <label class="hp-row"><span class="hp-cap">Прозрачность</span><input id="ctFade" type="range" min="0" max="80" step="5" value="0"><b id="ctFadeVal">0 %</b></label>
+            </div>
+            <div class="hp-sec">
+              <div class="hp-head">Шкала</div>
+              <div class="hp-chips"><label class="chip" title="Шкала плотности слева от круга"><input type="checkbox" id="densityScaleEnabled"><span>Показывать шкалу</span></label></div>
+              <div class="hp-row hp-row2"><span class="hp-cap">Подписи</span>
+                <div class="hp-seg" id="ctUnitsSeg" role="group" aria-label="Подписи шкалы">
+                  <button type="button" data-v="count" title="Абсолютная сумма вкладов замеров в каждой ячейке; общая шкала для сравниваемых диаграмм">Число</button>
+                  <button type="button" data-v="abs" title="Нормированная доля замеров на площадь или в окне подсчёта">% замеров</button>
+                  <button type="button" data-v="rel" title="Доля от самого плотного места каждой диаграммы">% от макс.</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </span>
+        <div class="split-btns" id="splitBtns" role="group" aria-label="Сколько диаграмм показывать">
+        <button type="button" data-split="none" class="active" title="Одна диаграмма"><svg viewBox="0 0 20 16" width="18" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="13" rx="2"/></svg></button>
+        <button type="button" data-split="v" title="Две диаграммы рядом"><svg viewBox="0 0 20 16" width="18" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="13" rx="2"/><path d="M10 1.5v13"/></svg></button>
+        <button type="button" data-split="h" title="Две диаграммы одна над другой"><svg viewBox="0 0 20 16" width="18" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="13" rx="2"/><path d="M1.5 8h17"/></svg></button>
+      </div>
+      </div>
+      <div class="tb-blk tb-brand">
+        <div class="brand">
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v59</span><button type="button" class="lang-btn" id="langBtn">RU</button></div>
+          <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
+        </div>
+        <div class="tb-mini">
+          <button type="button" class="help-btn fs-btn" id="fsBtn" title="На весь экран"><svg class="fs-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+          <button type="button" class="help-btn fb-btn" id="feedbackBtn" title="Обратная связь: сообщить о проблеме или предложить улучшение"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button>
+          <button type="button" class="help-btn" id="helpBtn" title="Справка">?</button>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="tz-pop tz-float" id="tzPop" hidden>
+            <div class="hp-title tz-title" data-drag="1"><span>Поправка Терцаги</span><button type="button" class="hp-x" data-close="1" title="Закрыть (Esc)" aria-label="Закрыть">&times;</button></div>
+            <div class="tz-pop-row"><label class="tz-cap" for="terzaghiMinAngle">Мин. угол</label><input id="terzaghiMinAngle" class="tz-input" type="number" min="1" max="60" step="1" value="15"><span class="tz-deg">&deg;</span></div>
+            <div class="tz-pop-row"><span class="tz-cap">Картирование</span>
+              <select id="tzMapMode" title="Как учитывать выборку для точек картирования">
+                <option value="none">без поправки</option>
+                <option value="window">окно на откосе</option>
+                <option value="line">линия вдоль откоса</option>
+              </select>
+            </div>
+            <div class="tz-status" id="tzStatus"></div>
+          </div>
+    <div class="content main-grid" id="mainGrid">
+      <aside class="side" id="side">
+        <div class="side-scroll">
+        <div class="side-sec" data-sec="data">
+          <button type="button" class="side-head"><span class="grow">Данные</span><span class="side-arrow">▾</span></button>
+          <div class="side-body" id="dataList"></div>
+        </div>
+        <div class="side-sec" data-sec="groups">
+          <button type="button" class="side-head"><span class="grow">Выборка и группы</span><span class="side-badge" id="groupsBadge"></span><span class="side-arrow">▾</span></button>
+          <div class="side-body" id="groupsBody"></div>
+        </div>
+        </div>
+        <div class="nav-multi" id="navMulti" hidden></div>
+        <div class="side-foot">
+          <button type="button" class="side-collapse" id="sideCollapse" title="Свернуть панель">‹</button>
+          <button type="button" class="side-theme theme-btn" id="themeBtn" title="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="th-moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><g class="th-half"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></g><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+        </div>
+        <div class="side-resizer" id="sideResizer" title="Потяните, чтобы изменить ширину панели; двойной щелчок — как было"></div>
+      </aside>
+
+      <section class="v3-card" id="v3Card">
+        <canvas id="gl3d"></canvas>
+        <canvas id="ov3d"></canvas>
+        <div class="v3-top"><div class="v3-bar v3-tools" id="v3Tools"></div><div class="v3-bar v3-views" id="v3Views"></div><div class="v3-z" id="v3Z" hidden></div></div>
+        <div class="v3-readout" id="v3Readout"></div>
+        <div class="v3-tip" id="v3Tip"></div>
+        <button type="button" class="sel-info" id="v3InfoBtn" hidden aria-label="Сведения о выделенных точках"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="3.6" r="1.45" fill="currentColor"/><path d="M8 7v5.6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button>
+        <div class="point-popover v3-pop" id="v3Pop">
+          <div class="pp-head">
+            <div class="pp-count" id="v3PopCount"></div>
+            <button class="pp-btn pp-expand" id="v3PopExpand" type="button" title="Показать все параметры" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path class="ic-expand" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="ic-collapse" d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="pp-btn pp-close" id="v3PopClose" type="button" title="Закрыть">&times;</button>
+          </div>
+          <div class="pp-entries" id="v3PopBody"></div>
+          <div class="pp-actions" id="v3PopActions"></div>
+          <div class="pp-grip" id="v3PopGrip" title="Потяните вниз или вверх, чтобы изменить высоту"></div>
+        </div>
+        <div class="v3-legend" id="v3Legend" hidden></div>
+        <div class="v3-empty" id="v3Empty"><div class="box"><b>Загрузите данные</b>Рельеф (DXF или точки и линии), точки картирования (CSV, XLSX) и скважины — кнопками в шапке или перетащите файлы сюда.</div></div>
+        <div class="v3-nogl" id="v3NoGl" hidden>Браузер не поддерживает WebGL 2 — 3D-вид недоступен. Откройте файл в свежем Chrome, Edge, Яндекс Браузере или Firefox.</div>
+      </section>
+
+      <div class="splitter" id="splitter" title="Потяните, чтобы изменить ширину">
+        <button type="button" class="split-detach" id="detachBtn" title="Вынести диаграммы в отдельное окно (например, на второй монитор)" aria-label="Вынести диаграммы в отдельное окно"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="dt-out" d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/><path class="dt-in" d="M10 14l-6 6M4 14v6h6M14 4h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></svg></button>
+      </div>
+
+      <section class="chart-card" id="chartCard" tabindex="0">
+        <div class="chart-body">
+          <div class="panes-area" id="panesArea">
+          <div class="panes" id="panes">
+            <div class="pane focused" id="pane0">
+              <div class="meta pane-head" data-r="head">
+                <div class="ph-nav" data-r="nav">
+                  <button type="button" class="ph-step" data-r="prev" title="Предыдущий в списке">&lsaquo;</button>
+                  <button type="button" class="ph-item" data-r="item" aria-haspopup="dialog" aria-expanded="false"><span class="it-ic main" data-r="ic"></span><span class="ph-name pane-title" data-r="title">Выборка</span><span class="ph-caret" aria-hidden="true">&#9662;</span></button>
+                  <button type="button" class="ph-step" data-r="next" title="Следующий в списке">&rsaquo;</button>
+                  <span class="ph-grip" data-r="pgrip" title="Потяните — шире или уже; двойной щелчок — как было"></span>
+                </div>
+                <button type="button" class="ph-close" data-r="close" title="Закрыть и вернуться к «Выборке» (Esc)" aria-label="Закрыть" hidden>&times;</button>
+                <div class="ph-info"><span class="ph-n" data-r="n"></span><span class="meta-sub" data-r="sub"></span><button type="button" class="meta-clear" data-r="clear" hidden>Снять выборку</button></div>
+              </div>
+              <div class="pane-over" data-r="over"><div class="ph-tools" data-r="tools"></div><span class="pane-badges" data-r="badges" hidden></span><div class="sel-bar" data-r="selbar" hidden></div></div>
+              <div class="pane-cond" data-r="cond" hidden></div>
+              <button type="button" class="pane-link pane-picked" data-r="picked" hidden aria-pressed="false" title="Показать здесь синими точки, выделенные на соседней диаграмме"><span>●</span></button>
+              <button type="button" class="pane-link pane-picked-density" data-r="pickedDensity" hidden aria-pressed="false" title="Учитывать точки, выделенные на соседней диаграмме, в контуре плотности этой (включает и показ ●)"><span>Σ</span></button>
+              <button type="button" class="pane-link" data-r="link" hidden aria-pressed="false" title="Связать обводку двух диаграмм: область, обведённая мышью на одной, выделяется и на другой"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 11.5a3.2 3.2 0 0 0 4.5 0l3-3a3.2 3.2 0 0 0-4.5-4.5l-1 1"/><path d="M11.5 8.5a3.2 3.2 0 0 0-4.5 0l-3 3a3.2 3.2 0 0 0 4.5 4.5l1-1"/></svg></button>
+              <div class="chart-canvas-wrap" id="chartCanvasWrap" data-r="wrap">
+                <canvas id="plot" class="plot" data-r="plot" width="1100" height="1100"></canvas>
+                <div class="density-scale" id="densityScale" data-r="dscale">
+                  <div class="ds-title">Плотность</div>
+                  <div class="ds-body">
+                    <div class="ds-bar" id="densityScaleBar" data-r="dbar"></div>
+                    <div class="ds-ticks" id="densityScaleTicks" data-r="dticks"></div>
+                  </div>
+                  <div class="ds-units">% от макс.</div>
+                </div>
+                <div class="pane-legend" data-r="legend"></div>
+                <div class="overlay-controls">
+                  <button type="button" class="wnav" data-r="wup" title="Окно выше на шаг (↑)">&uarr;</button>
+                  <button type="button" class="wnav" data-r="wplay" title="Проиграть окно сверху вниз">&#9654;</button>
+                  <button type="button" class="wnav" data-r="wdown" title="Окно ниже на шаг (↓)">&darr;</button>
+                  <div class="overlay-export-row">
+                    <button data-r="snap" class="overlay-btn" type="button" title="Сохранить снимок диаграммы (PNG; при двух диаграммах — обе одной картинкой)">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8.5h3.2l1.4-2h6.8l1.4 2H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    </button>
+                    <button data-r="rec" class="overlay-btn ob-rec" type="button" hidden title="Записать проход окна по Z: GIF или видео (с текущими шириной, шагом и скоростью окна)"><span class="rec-dot"></span></button>
+                    <button data-r="copyimg" class="overlay-btn" type="button" title="Копировать картинкой: диаграмма, шкала, легенда, условия (при двух диаграммах — обе). Вставить — Ctrl+V">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="1.8"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v8.4A1.8 1.8 0 0 0 5.8 16H8"/></svg>
+                    </button>
+                    <button data-r="xlsx" class="overlay-btn" type="button" title="Экспорт точек диаграммы и всех данных в Excel">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M10 4.5v15"/></svg>
+                    </button>
+                    <button data-r="dips" class="overlay-btn ob-text" type="button" title="Экспорт в .dips8: все замеры элемента и фильтр, повторяющий диаграмму (включён). Каждая скважина — своя траверса (керн α/β или телевьюер) с устьем и инклинометрией; системы — столбец Set и окна">D</button>
+                  </div>
+                </div>
+                <div class="sets-badge" id="setsBadge" data-r="badge"></div>
+                <div class="cursor-readout" id="cursorReadout" data-r="readout">
+                  <div><span>Dip:</span><b id="cursorDip" data-r="rdip">—</b></div>
+                  <div><span>DipDir:</span><b id="cursorDipDir" data-r="rdd">—</b></div>
+                </div>
+                <div class="zoom-badge" id="zoomBadge" data-r="zbadge">1.0&times;</div>
+                <div class="zoom-controls">
+                  <button type="button" id="zoomOutBtn" data-r="zout" title="Уменьшить">&minus;</button>
+                  <button type="button" id="zoomInBtn" data-r="zin" title="Увеличить">+</button>
+                </div>
+                <button type="button" class="sel-info" data-r="info" hidden aria-label="Сведения о выделенных точках"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="3.6" r="1.45" fill="currentColor"/><path d="M8 7v5.6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button>
+                <div class="point-popover" id="pointPopover" data-r="pop">
+                  <div class="pp-head">
+                    <div class="pp-count" id="pointPopoverCount" data-r="popCount"></div>
+                    <button class="pp-btn pp-expand" id="pointPopoverExpand" data-r="popExpand" type="button" title="Показать все параметры" aria-pressed="false"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path class="ic-expand" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="ic-collapse" d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="pp-btn pp-close" id="pointPopoverClose" data-r="popClose" type="button" title="Закрыть">&times;</button>
+                  </div>
+                  <div class="pp-entries" id="pointPopoverBody" data-r="popBody"></div>
+                  <div class="pp-actions" id="pointPopoverActions" data-r="popActions"></div>
+                  <div class="pp-grip" id="pointPopoverGrip" data-r="popGrip" title="Потяните вниз или вверх, чтобы изменить высоту"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="zwin off" id="zwin" aria-label="Скользящее окно по отметке Z">
+            <button type="button" class="zw-open" id="zwOpen" title="Скользящее окно по отметке Z (у скважины — и по глубине, From–To): на диаграмме — только замеры внутри окна">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="1.5" width="6" height="13" rx="3"/><path d="M5 6h6M5 10h6"/></svg>
+              <span>Окно по Z</span>
+            </button>
+            <div class="zw-panel">
+              <div class="zw-head"><b>Окно</b><button type="button" class="zw-icon" id="zwMore" title="Колонка и скорость">⋯</button><button type="button" class="zw-icon" id="zwClose" title="Выключить окно">×</button></div>
+              <div class="zw-axis" id="zwAxis" role="group" aria-label="Окно по отметке или по глубине"><button type="button" data-v="z" title="Окно по отметке Z">Z</button><button type="button" data-v="depth" title="Окно по глубине по стволу (From–To) — когда открыта скважина">From–To</button></div>
+              <div class="zw-end" id="zwMax">—</div>
+              <div class="zw-cluster" id="zwCluster">
+                <canvas class="zw-litho none off" id="zwLitho2"></canvas>
+                <div class="zw-track" id="zwTrack" tabindex="0" title="Окно: перетащите, края — тяните; колесо мыши и стрелки — шаг">
+                  <canvas class="zw-hist" id="zwHist" aria-hidden="true"></canvas>
+                  <div class="zw-win" id="zwWin"><div class="zw-handle top" id="zwHTop" title="Верх окна: тяните, двойной щелчок — ввести"></div><div class="zw-handle bottom" id="zwHBot" title="Низ окна: тяните, двойной щелчок — ввести"></div></div>
+                </div>
+                <canvas class="zw-litho" id="zwLitho"></canvas>
+              </div>
+              <div class="zw-end" id="zwMin">—</div>
+              <div class="zw-edges"><input type="text" inputmode="decimal" id="zwTop" title="Верх окна, Z"><span>–</span><input type="text" inputmode="decimal" id="zwBot" title="Низ окна, Z"></div>
+              <label class="zw-step" title="Ширина окна: введите число — окно сразу станет такой ширины (верх остаётся на месте)">ширина <input type="text" inputmode="decimal" id="zwSize"> м</label>
+              <label class="zw-step" title="Шаг окна при проигрывании, стрелках и колесе мыши">шаг <input type="text" inputmode="decimal" id="zwStep"> м</label>
+              <div class="zw-info" id="zwInfo"></div>
+            </div>
+          </aside>
+          </div>
+          <div class="analysis" id="analysis">
+            <div class="an-head">
+              <div class="an-tabs" id="anTabs" role="tablist">
+                <button type="button" data-tab="flt" class="active" role="tab">Фильтры<b class="an-badge" id="anFltBadge"></b></button>
+                <button type="button" data-tab="sets" role="tab">Системы</button>
+                <button type="button" data-tab="kin" role="tab">Кинематика</button>
+              </div>
+              <button type="button" class="side-collapse an-collapse" id="anCollapse" title="Свернуть панель">›</button>
+            </div>
+            <div class="an-ctx" id="anCtx" hidden></div>
+            <div class="an-body" id="anFlt"></div>
+            <div class="an-body" id="anSets" hidden><div class="an-section sets-onoff"><div class="an-row"><label id="setsToggleBox" title="Системы трещин на диаграмме: окна систем, их средние и подписи"><input type="checkbox" id="setsEnabled" checked><b>Системы трещин</b></label></div></div><div class="sets-panel static" id="setsPanel"></div></div>
+            <div class="an-body" id="anKin" hidden></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="wizardOverlay" class="wiz-overlay">
+  <div class="wiz-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="wizClose" title="Закрыть">✕</button>
+      <h2 id="wizTitle">Скважина</h2>
+      <div class="wiz-steps" id="wizSteps"></div>
+    </div>
+    <div class="wiz-body" id="wizBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="wizCancel">Отмена</button>
+      <div class="spacer"></div>
+      <div class="wiz-error" id="wizError"></div>
+      <button type="button" class="secondary" id="wizBack">Назад</button>
+      <button type="button" id="wizNext">Далее</button>
+    </div>
+  </div>
+</div>
+
+<div id="ptWizOverlay" class="wiz-overlay">
+  <div class="wiz-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="ptWizClose" title="Закрыть">✕</button>
+      <h2 id="ptWizTitle">Точки картирования — ввод</h2>
+    </div>
+    <div class="wiz-body" id="ptWizBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="ptWizCancel">Отмена</button>
+      <div class="spacer"></div>
+      <div class="wiz-error" id="ptWizError"></div>
+      <button type="button" id="ptWizOk">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div id="mapImportOverlay" class="wiz-overlay">
+  <div class="wiz-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="mapImpClose" title="Закрыть">✕</button>
+      <h2>Точки картирования</h2>
+    </div>
+    <div class="wiz-body" id="mapImpBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="mapImpCancel">Отмена</button>
+      <div class="spacer"></div>
+      <div class="wiz-error" id="mapImpError"></div>
+      <button type="button" id="mapImpOk">Загрузить</button>
+    </div>
+  </div>
+</div>
+
+<div id="tinOverlay" class="wiz-overlay">
+  <div class="wiz-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="tinClose" title="Закрыть">✕</button>
+      <h2>Поверхность по точкам и линиям</h2>
+    </div>
+    <div class="wiz-body" id="tinBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="tinCancel">Не строить</button>
+      <div class="spacer"></div>
+      <div class="wiz-error" id="tinError"></div>
+      <button type="button" id="tinOk">Построить</button>
+    </div>
+  </div>
+</div>
+
+<div id="cmpOverlay" class="wiz-overlay">
+  <div class="wiz-box wide cmp-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="cmpClose" title="Закрыть">✕</button>
+      <h2>Сравнение</h2>
+    </div>
+    <div class="wiz-body" id="cmpBody"></div>
+    <div class="wiz-foot">
+      <div class="spacer"></div>
+      <button type="button" class="secondary" id="cmpCopy" title="Таблицы — в буфер обмена, вставляются в Excel">Копировать таблицы</button>
+      <button type="button" class="secondary" id="cmpPng" title="Диаграммы, шкала и таблицы одной картинкой">Сохранить PNG</button>
+      <button type="button" id="cmpDone">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div id="dsBatchOverlay" class="wiz-overlay">
+  <div class="wiz-box wide">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="dsBatchClose" title="Закрыть">✕</button>
+      <h2>Скважины из проектов Dynamic Stereonet и .dips8</h2>
+    </div>
+    <div class="wiz-body" id="dsBatchBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="dsBatchCancel">Отмена</button>
+      <button type="button" class="secondary" id="dsBatchAdd">Добавить файлы…</button>
+      <div class="spacer"></div>
+      <div class="wiz-error" id="dsBatchError"></div>
+      <button type="button" id="dsBatchOk">Загрузить</button>
+    </div>
+  </div>
+</div>
+
+<div id="feedbackOverlay" class="wiz-overlay">
+  <div class="wiz-box fb-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="fbClose" title="Закрыть">✕</button>
+      <h2>Обратная связь</h2>
+    </div>
+    <div class="wiz-body fb-body" id="fbBody">
+      <label class="fb-lab" for="fbText">Что случилось или что улучшить?</label>
+      <textarea id="fbText" rows="7" placeholder="Опишите, что делали и что пошло не так. Скриншот можно вставить сюда же — Ctrl+V."></textarea>
+      <div class="fb-files" id="fbFiles"></div>
+      <div class="fb-row">
+        <button type="button" class="fb-add" id="fbAdd">+ Скриншот или файл</button>
+        <label class="fb-chk"><input type="checkbox" id="fbSnap" checked> Приложить снимок диаграммы</label>
+        <input type="file" id="fbFile" accept="image/*,.txt,.csv,.dxf,.dips8" multiple hidden>
+      </div>
+      <label class="fb-lab" for="fbContact">Почта для ответа <span>(необязательно)</span></label>
+      <input type="email" id="fbContact" placeholder="name@example.com" autocomplete="email">
+      <input type="text" id="fbHp" tabindex="-1" autocomplete="off" class="fb-hp" aria-hidden="true">
+      <div class="fb-note">К сообщению добавятся версия программы и браузер.</div>
+      <div class="fb-status" id="fbStatus"></div>
+    </div>
+    <div class="wiz-foot"><div class="spacer"></div><button type="button" class="secondary" id="fbCancel">Отмена</button><button type="button" id="fbSend">Отправить</button></div>
+  </div>
+</div>
+
+<div id="helpOverlay" class="wiz-overlay">
+  <div class="wiz-box">
+    <div class="wiz-head">
+      <button type="button" class="wiz-close" id="helpClose" title="Закрыть">✕</button>
+      <h2>Как пользоваться</h2>
+    </div>
+    <div class="wiz-body help-body" id="helpBody"></div>
+    <div class="wiz-foot"><div class="spacer"></div><button type="button" id="helpDone">Понятно</button></div>
+  </div>
+</div>
+
+<div id="noticeOverlay" class="wiz-overlay">
+  <div class="wiz-box dips-notice" role="dialog" aria-modal="true">
+    <div class="wiz-head"><h2 id="noticeTitle"></h2></div>
+    <div class="wiz-body" id="noticeBody"></div>
+    <div class="wiz-foot">
+      <button type="button" class="secondary" id="noticeExtra" style="display:none"></button>
+      <div class="spacer"></div>
+      <button type="button" class="secondary" id="noticeCancel">Отмена</button>
+      <button type="button" id="noticeOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="depth-tooltip" id="zwTipTop"></div>
+<div class="depth-tooltip" id="zwTipBot"></div>
+
+<div class="busy-overlay" id="busyOverlay"><div class="busy-box"><div class="busy-spin"></div><div class="busy-text">Подождите…</div></div></div>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
