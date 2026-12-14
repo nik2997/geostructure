@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="stereonet3d-build" content="53">
+<meta name="stereonet3d-build" content="54">
 <title>Stereonet 3D</title>
 <style>
 /* Шрифт приложения вшит в файл — одинаковый на любом компьютере и без интернета.
@@ -687,6 +687,7 @@ input.wiz-inline-input{flex:0 0 auto;border:1px solid var(--accent);border-radiu
 .ds-ticks{position:relative;width:36px;flex:none;
   font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ds-ticks > div{position:absolute;left:0;transform:translateY(-50%);line-height:1}
+.density-scale.ds-sparse .ds-ticks > div:nth-child(even):not(:last-child){display:none}
 .density-scale .ds-body{margin:5px 0}
 /* Узкая диаграмма: шкала — только полоса и числа, подпись — во всплывающей подсказке. */
 .density-scale.compact{width:50px;pointer-events:auto}
@@ -1840,6 +1841,12 @@ body.theme-mid .theme-btn .th-half{display:inline}
   .v3-tools .v3-btn{padding:0 5px}
   .v3-sep{margin:0 1px}
 }
+/* Совсем узкая 3D: инструменты — одной строкой, кнопки компактнее. */
+@container v3 (max-width: 270px){
+  .v3-tools .v3-btn:not(.small){width:26px;padding:0;justify-content:center}
+  .v3-tools .v3-btn svg{width:15px;height:15px}
+  .v3-tools .v3-btn.small{padding:0 4px;font-size:10.5px}
+}
 /*
   Узкая диаграмма (контейнерные запросы по ширине самой панели — работает и
   при двух диаграммах, и при перетаскивании разделителя, и в отдельном окне).
@@ -1910,6 +1917,18 @@ body.theme-mid .theme-btn .th-half{display:inline}
   .analysis{--an-w:282px}
   .main-grid:has(#analysis:not(.collapsed)){grid-template-columns:var(--side-w) minmax(170px,1fr) 10px minmax(min(640px,calc(100vw - var(--side-w) - 210px)),var(--chart-w,50%))}
   body.diag-detached .main-grid:has(#analysis:not(.collapsed)){grid-template-columns:var(--side-w) minmax(240px,1fr) 10px 0px}
+}
+/* Средняя ширина диаграммы: шкала, легенда и плашки чуть мельче — пропорционально кругу. */
+@container pane (max-width: 470px){
+  .density-scale:not(.compact){width:74px}
+  .density-scale:not(.compact) .ds-body{width:62px;gap:5px;padding-left:3px}
+  .density-scale:not(.compact) .ds-bar{width:18px}
+  .density-scale:not(.compact) .ds-ticks{width:36px;font-size:11px}
+  .ds-title{font-size:11px}
+  .ds-units{font-size:9.5px;line-height:1.2}
+  .pane-legend{font-size:11.5px;gap:5px;padding:5px 8px}
+  .sel-bar .sb-btn{font-size:11.5px;padding:0 7px;height:22px}
+  .sel-bar{gap:4px}
 }
 @container pane (max-width: 170px){
   .pane-over,.pane-legend,.density-scale{display:none!important}
@@ -2074,7 +2093,7 @@ body.theme-mid .theme-btn .th-half{display:inline}
       </div>
       <div class="tb-blk tb-brand">
         <div class="brand">
-          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v53</span></div>
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v54</span></div>
           <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
         </div>
         <div class="tb-mini">
@@ -11857,8 +11876,45 @@ function updateDensityScale(){
   }
   placeDensityScale();
 }
+/*
+  Шкала плотности — по размеру и месту круга: высотой около его диаметра
+  (вместе с заголовком и подписью), по центру круга по высоте, но не выше
+  плашек над диаграммой и не ниже кнопок внизу. Так в узком высоком окне
+  шкала не вырастает больше круга и не залезает на плашки.
+*/
 function placeDensityScale(){
-  densityScale.style.top = densityScale.style.transform = densityScale.style.height = '';
+  const el = densityScale;
+  if (!el) return;
+  el.style.top = el.style.transform = el.style.height = '';
+  el.classList.remove('ds-sparse');
+  if (!el.classList.contains('visible') || !canvas.offsetHeight) return;
+  const host = el.offsetParent;
+  if (!host) return;
+  const hr = host.getBoundingClientRect(), cr = canvas.getBoundingClientRect(), sr = el.getBoundingClientRect();
+  const diam = cr.height * PLOT_RADIUS_RATIO * 2;
+  const cy = cr.top + cr.height / 2 - hr.top;
+  const hOverlap = r => r.width && r.height && r.right > sr.left - 4 && r.left < sr.right + 4;
+  let topLim = 6, botLim = hr.height - 6;
+  const root = livePane ? livePane.root : document;
+  root.querySelectorAll('.pane-over > *, .pane-head').forEach(e => {
+    if (e.hidden || !e.offsetWidth) return;
+    const r = e.getBoundingClientRect();
+    if (hOverlap(r)) topLim = Math.max(topLim, r.bottom - hr.top + 8);
+  });
+  root.querySelectorAll('.zoom-controls, .pane-cond, .overlay-controls').forEach(e => {
+    if (e.hidden || !e.offsetWidth) return;
+    const r = e.getBoundingClientRect();
+    if (hOverlap(r)) botLim = Math.min(botLim, r.top - hr.top - 8);
+  });
+  const want = clamp(diam + 46, 150, 430);
+  const H = Math.max(96, Math.min(want, botLim - topLim));
+  const top = clamp(cy - H / 2, topLim, Math.max(topLim, botLim - H));
+  el.style.transform = 'none';
+  el.style.top = Math.round(top) + 'px';
+  el.style.height = Math.round(H) + 'px';
+  // Тесно — подписи через одну.
+  const n = densityScaleTicks ? densityScaleTicks.children.length : 0;
+  if (n > 1 && (H - 50) / (n - 1) < 15) el.classList.add('ds-sparse');
 }
 // Две диаграммы рядом: колонка со шкалой (первая) шире на её ширину — свободные части колонок равны.
 // Узко (каждой меньше TWIN_MIN_W) — сдвиг меньше или колонки равны: строке названия нужно место.
@@ -13223,6 +13279,7 @@ function renderSelBar(p){
   ib.setAttribute('aria-label', 'Сведения о выделенных точках');
   act('×', 'Снять выделение (Esc)', () => clearSelection(), 'sb-x').dataset.act = 'clear';
   fitSelBar(host);
+  if (p && p.dscale && p.dscale.classList.contains('visible')) withPane(p, placeDensityScale);
 }
 /*
   Полоса — всегда в одну строку. Не помещается — без слова «выделено», затем
@@ -23669,6 +23726,10 @@ function layoutPaneOverlays(p){
   const v = (low ? 0 : lw) + 'px';
   if (p.root.style.getPropertyValue('--lg-w') !== v) p.root.style.setProperty('--lg-w', v);
   fitHeadInfo(p);
+  // Полоса выделения — по месту, которое осталось после легенды; шкала — ниже плашек.
+  const sb = p.root.querySelector('.sel-bar');
+  if (sb && !sb.hidden) fitSelBar(sb);
+  if (p.dscale && p.dscale.classList.contains('visible')) withPane(p, placeDensityScale);
 }
 /*
   Легенде наверху тесно — внизу: справа над кнопками или слева над масштабом,
