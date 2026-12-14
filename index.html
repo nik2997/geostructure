@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="stereonet3d-build" content="51">
+<meta name="stereonet3d-build" content="52">
 <title>Stereonet 3D</title>
 <style>
 /* Шрифт приложения вшит в файл — одинаковый на любом компьютере и без интернета.
@@ -741,7 +741,8 @@ html,body{height:100%;overflow:hidden}
 .tb-import{grid-column:1;gap:4px;padding-left:4px}
 .tb-3d{grid-column:2;padding-left:6px}
 .tb-right{grid-column:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding-left:6px}
-.tb-diag{flex:1 1 auto;flex-wrap:wrap;row-gap:4px}
+.tb-diag,.tb-diag.chart-tools{flex:1 1 auto;flex-wrap:nowrap;row-gap:4px}
+
 .tb-cap{font-size:13px;font-weight:600;color:var(--tx-777b74,#777b74);white-space:nowrap;margin-right:1px}
 /* Узкий экран: шапка остаётся в одну строку — без подписей блоков, затем без стрелок у кнопок. */
 @media (max-width: 1540px){
@@ -1054,6 +1055,7 @@ body.diag-win{display:flex;flex-direction:column;height:100vh;overflow:hidden;ba
 .pane.wnav-on .overlay-controls .wnav{display:inline-flex}
 .pane.wnav-on .overlay-export-row{margin-right:40px}
 .overlay-controls button[hidden]{display:none}
+
 .overlay-controls .ob-rec .rec-dot{width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid #d0372d;background:transparent}
 .overlay-controls .ob-rec.recording .rec-dot{background:#d0372d;animation:blink 0.9s ease-in-out infinite}
 .zw-pop{position:fixed;z-index:60;width:228px;background:var(--bg-fff,#fff);color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,0.18);padding:10px 12px 11px;font-size:12px;display:flex;flex-direction:column;gap:9px}
@@ -1480,6 +1482,7 @@ input.hp-num:focus,select.hp-num:focus{outline:2px solid var(--accent);outline-o
 .an-ctx[hidden]{display:none}
 .an-ctx b{color:var(--text)}
 .v3-card.narrow .v3-tools .v3-btn svg + span{display:none}
+
 .v3-card.narrow .v3-tools .v3-btn{padding:0 7px}
 .v3-card.narrow .v3-views .v3-btn.small{padding:0 5px}
 .v3-tabchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--tx-4a4c48,#4a4c48);padding:0 8px 0 7px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--border);margin-left:2px;cursor:default}
@@ -1787,6 +1790,131 @@ body.theme-mid .panes-area .ds-bar{border-color:rgba(0,0,0,0.35)}
 body.theme-mid .panes.split-v .pane.focused,body.theme-mid .panes.split-h .pane.focused{background:rgba(0,0,0,0.13)}
 .theme-btn .th-half{display:none}
 body.theme-mid .theme-btn .th-half{display:inline}
+
+/* ===== Узкие окна: шапка, 3D, диаграммы ===== */
+/*
+  Узкое окно: шапка всегда в одну строку. syncHeaderColumns по шагам
+  включает уплотнение (tb-z1…tb-z5), пока блоки не поместятся:
+  1 — без «Built by»; 2 — короче ползунки и кнопки раскладки; 3 — без
+  подписей «Рельеф» и «Авто»; 4 — без ползунков в плашках; 5 — без названия.
+*/
+.toolbar.tb-z1 .tb-brand .made-by{display:none}
+.toolbar.tb-z1 .tb-brand{gap:8px}
+.toolbar.tb-z2 .pts-chip input.pts-mini{width:46px;min-width:40px}
+.toolbar.tb-z2 .ct-chip input.pts-mini{width:46px;min-width:40px}
+.toolbar.tb-z2 .split-btns button{width:25px}
+.toolbar.tb-z2 .tb-diag{column-gap:6px}
+.toolbar.tb-z2 .brand-name h1{font-size:14.5px}
+.toolbar.tb-z3 #reliefBtn > span:not(.pb-relief){display:none}
+.toolbar.tb-z3 #reliefBtn{padding:0 9px}
+.toolbar.tb-z3 .ct-chip .ct-auto-part span{display:none}
+.toolbar.tb-z3 .ct-chip .ct-auto-part{padding:0 8px 0 7px}
+.toolbar.tb-z3 .pts-chip .pts-lbl{display:none}
+.toolbar.tb-z3 .tb-main{padding:0 9px 0 11px;font-size:13px}
+.toolbar.tb-z4 .pts-chip input.pts-mini{display:none}
+.toolbar.tb-z4 .pts-chip .pts-open{padding-right:7px}
+.toolbar.tb-z4 .brand .app-version{display:none}
+.toolbar.tb-z4 .split-btns{margin-left:0}
+.toolbar.tb-z5 .tb-brand .brand{display:none}
+/*
+  Узкий 3D-вид (контейнерный запрос по ширине карточки): второстепенные
+  кнопки прячутся, у них есть клавиши — Ctrl+Z / Ctrl+Y, I, N / S / W / E.
+  ≤ 560: без подписей у инструментов, без С / Ю / З / В;
+  ≤ 440: без отмены / возврата, без «Инверт.», без названия элемента;
+  ≤ 330: мельче кнопки.
+*/
+.v3-card{container-type:inline-size;container-name:v3}
+@container v3 (max-width: 560px){
+  .v3-tools .v3-btn svg + span{display:none}
+  .v3-tools .v3-btn{padding:0 7px}
+  .v3-views .v3-dir{display:none}
+}
+@container v3 (max-width: 440px){
+  .v3-tools .v3-hist,.v3-tools .v3-sep-hist,.v3-tools .v3-inv,.v3-tools .v3-tabchip{display:none}
+}
+@container v3 (max-width: 330px){
+  .v3-bar{padding:2px;gap:2px}
+  .v3-btn{height:26px}
+  .v3-btn.icon{width:26px}
+  .v3-btn.small{height:24px;padding:0 6px;font-size:11px}
+  .v3-tools .v3-btn{padding:0 5px}
+  .v3-sep{margin:0 1px}
+}
+/*
+  Узкая диаграмма (контейнерные запросы по ширине самой панели — работает и
+  при двух диаграммах, и при перетаскивании разделителя, и в отдельном окне).
+  ≤ 380: мельче кнопки, подпись условий — во всю ширину над кнопками;
+  ≤ 320: без «Копировать картинкой» и Excel (они же — в меню по ПКМ в
+         дереве), без Σ и ● у названия, без − / + (масштаб — колесом);
+  ≤ 250: только снимок и .dips8 / запись.
+*/
+.pane{container-type:inline-size;container-name:pane}
+/* Подпись условий — над строкой кнопок, по центру, не заходит под колонку стрелок окна. */
+.pane-cond{left:calc(10px + var(--ob-l, 0px));right:calc(10px + var(--ob-r, 0px));bottom:50px;transform:none;max-width:none;width:fit-content;margin:0 auto}
+.pane.wnav-on .pane-cond{right:calc(54px + var(--ob-r, 0px))}
+@container pane (max-width: 380px){
+  .overlay-controls .overlay-btn,.overlay-controls .wnav{width:28px;height:28px}
+  .overlay-export-row{gap:4px}
+  .pane.wnav-on .overlay-export-row{margin-right:32px}
+  .overlay-controls{gap:4px;bottom:10px}
+  .zoom-controls{bottom:10px;gap:4px}
+  .zoom-controls button{width:27px;height:27px}
+  .pane-cond{left:8px;right:8px;bottom:44px;font-size:11px;padding:2px 7px;-webkit-line-clamp:2;line-height:1.3}
+  .pane.wnav-on .pane-cond{right:42px}
+  .pane-link{width:26px;height:24px;top:4px}
+  .pane-picked{right:calc(36px + var(--ob-r, 0px))}
+  .pane-picked-density{right:calc(66px + var(--ob-r, 0px))}
+  .pane.has-link .pane-head{padding-right:calc(96px + var(--ob-r, 0px))}
+  .ph-nav{min-width:96px}
+  .ph-item{padding:0 6px 0 7px;gap:5px}
+  .ph-tools .chip,.ph-tools .chip-more{height:23px}
+  .ph-tools{font-size:11px;gap:4px}
+  .pane-head{gap:6px 8px}
+}
+@container pane (max-width: 320px){
+  .overlay-controls [data-r=copyimg],.overlay-controls [data-r=xlsx]{display:none}
+  .pane-picked,.pane-picked-density{display:none}
+  .pane.has-link .pane-head{padding-right:calc(36px + var(--ob-r, 0px))}
+  .zoom-controls,.zoom-badge{display:none}
+  .ph-close{width:22px}
+  .ph-info{gap:6px}
+}
+@container pane (max-width: 250px){
+  .overlay-controls [data-r=rec],.overlay-controls [data-r=dips]{display:none}
+  .pane-cond{display:none}
+  .ph-nav{min-width:70px;max-width:calc(100% - 4px)}
+  .ph-close,.ph-caret,.ph-info{display:none}
+  .ph-item{padding:0 5px 0 6px}
+}
+/* Узкое окно: открытое окно Z не закрывает диаграммы — место под колонку берётся у них
+   (в широком окне колонка, как и раньше, ложится на поля диаграмм). */
+@media (max-width:1280px){
+  .panes-area:not(.twin):has(.zwin:not(.off)) .panes{right:122px}
+  .panes-area.twin:has(.zwin:not(.off)){--twin-gap:138px}
+}
+/* Узкое окно: левая панель по умолчанию уже, 3D может быть уже, колонка окна Z компактнее
+   (ширина, растянутая вручную, сохраняется — она в --side-open-w). */
+@media (max-width:1280px){ :root{--side-def:262px} }
+@media (max-width:1120px){
+  :root{--side-def:236px}
+  .main-grid{grid-template-columns:var(--side-w) minmax(200px,1fr) 10px minmax(300px,var(--chart-w,50%))}
+  .panes-area.twin .zwin:not(.off){width:112px}
+  .panes-area.twin:has(.zwin:not(.off)){--twin-gap:118px}
+  .zwin{width:100px}
+  .panes-area:not(.twin):has(.zwin:not(.off)) .panes{right:106px}
+}
+@media (max-width:960px){ :root{--side-def:228px} }
+/* Открыта правая панель (фильтры, системы, кинематика): колонке диаграмм — не меньше
+   панели и одной диаграммы, но в пределах окна; 3D уступает место. */
+@media (max-width:1280px){
+  .analysis{--an-w:282px}
+  .main-grid:has(#analysis:not(.collapsed)){grid-template-columns:var(--side-w) minmax(170px,1fr) 10px minmax(min(640px,calc(100vw - var(--side-w) - 210px)),var(--chart-w,50%))}
+  body.diag-detached .main-grid:has(#analysis:not(.collapsed)){grid-template-columns:var(--side-w) minmax(240px,1fr) 10px 0px}
+}
+@container pane (max-width: 170px){
+  .pane-over,.pane-legend,.density-scale{display:none!important}
+  .ph-nav{min-width:0;flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -1946,7 +2074,7 @@ body.theme-mid .theme-btn .th-half{display:inline}
       </div>
       <div class="tb-blk tb-brand">
         <div class="brand">
-          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v51</span></div>
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v52</span></div>
           <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
         </div>
         <div class="tb-mini">
@@ -9558,8 +9686,11 @@ function v3BuildToolbar(){
   v3.clearBtn = btn('', 'Снять', 'Снять выделение (Esc)', () => { clearSelection(); lastFocusArea = '3d'; }, 'small');
   v3.invBtn = btn('', 'Инверт.', 'Обратить выделение среди видимых (I)', () => { invertSelection(); lastFocusArea = '3d'; }, 'small');
   bar.appendChild(makeEl('span', 'v3-sep'));
-  v3.undoBtn = btn('undo', '', 'Отменить изменение выделения (Ctrl+Z)', () => undoSelection(), 'icon');
-  v3.redoBtn = btn('redo', '', 'Вернуть (Ctrl+Y)', () => redoSelection(), 'icon');
+  v3.undoBtn = btn('undo', '', 'Отменить изменение выделения (Ctrl+Z)', () => undoSelection(), 'icon v3-hist');
+  v3.redoBtn = btn('redo', '', 'Вернуть (Ctrl+Y)', () => redoSelection(), 'icon v3-hist');
+  v3.invBtn.classList.add('v3-inv');
+  v3.allBtn.classList.add('v3-all');
+  [...bar.querySelectorAll('.v3-sep')].pop().classList.add('v3-sep-hist');
   // От чьих точек считается обводка: элемент, открытый на диаграмме.
   v3.tabChip = makeEl('span', 'v3-tabchip');
   bar.appendChild(v3.tabChip);
@@ -9580,6 +9711,8 @@ function v3BuildToolbar(){
   vb('Ю', 'Взгляд на юг (S)', () => v3SetView('S'));
   vb('З', 'Взгляд на запад (W)', () => v3SetView('W'));
   vb('В', 'Взгляд на восток (E)', () => v3SetView('E'));
+  // С / Ю / З / В — второстепенные: в узком 3D прячутся (клавиши N / S / W / E остаются).
+  [...views.children].slice(1, 5).forEach(b => b.classList.add('v3-dir'));
   vb('3D', 'Наклонный вид', () => v3SetView('iso'));
   views.appendChild(makeEl('span', 'v3-sep'));
   vb('', 'Показать точки диаграммы целиком (F)', () => v3FitSubset(), 'fitSel');
@@ -27745,7 +27878,44 @@ function headerBlockWidth(el){
   kids.forEach(c => { w += c.getBoundingClientRect().width; });
   return Math.ceil(w + Math.max(0, kids.length - 1) * (parseFloat(cs.columnGap) || 0));
 }
+// Шапка: раскладка по колонкам; если что-то вылезает за свой блок или за край —
+// следующий уровень уплотнения (tb-z1…tb-z5), пока всё не встанет в одну строку.
+function headerOverflows(tb){
+  const tr = tb.getBoundingClientRect();
+  const ts = getComputedStyle(tb);
+  const limit = tr.right - (parseFloat(ts.paddingRight) || 0) + 0.5;
+  const contentRight = el => {
+    let r = -Infinity;
+    const walk = node => Array.from(node.children).forEach(c => {
+      if (c.classList.contains('hpop') || c.classList.contains('pop-anchor') && !c.offsetWidth) return;
+      const b = c.getBoundingClientRect();
+      if (!b.width) return;
+      if (c.classList.contains('pop-anchor') || c.classList.contains('tb-right')) walk(c); else r = Math.max(r, b.right);
+    });
+    walk(el);
+    return r;
+  };
+  const imp = document.getElementById('tbImport'), t3 = document.getElementById('tb3d'), right = tb.querySelector('.tb-right');
+  const left = el => el ? el.getBoundingClientRect().left : Infinity;
+  if (imp && contentRight(imp) > left(t3) + 0.5) return true;
+  if (t3 && contentRight(t3) > left(right) + 0.5) return true;
+  if (right && contentRight(right) > limit) return true;
+  // Ряд диаграммы: не наезжает ли на название.
+  const ct = document.getElementById('chartTools'), brand = tb.querySelector('.tb-brand');
+  if (ct && brand && ct.ownerDocument === document && contentRight(ct) > brand.getBoundingClientRect().left + 0.5) return true;
+  return false;
+}
 function syncHeaderColumns(){
+  const tb = document.getElementById('toolbar');
+  if (!tb || !tb.clientWidth) return;
+  const set = z => { for (let k = 1; k <= TB_Z_MAX; k++) tb.classList.toggle('tb-z' + k, k <= z); tb.dataset.z = String(z); };
+  for (let z = 0; z <= TB_Z_MAX; z++){
+    set(z);
+    layoutHeaderColumns();
+    if (!headerOverflows(tb)) break;
+  }
+}
+function layoutHeaderColumns(){
   const tb = document.getElementById('toolbar'), grid = document.getElementById('mainGrid');
   if (!tb || !grid) return;
   const cols = getComputedStyle(grid).gridTemplateColumns.split(/\s+/).map(parseFloat);
@@ -27757,13 +27927,13 @@ function syncHeaderColumns(){
   const brand = tb.querySelector('.tb-brand');
   // Левая панель уже подписей «Открыть» и «Сохранить» — значки вместо них.
   const imp = document.getElementById('tbImport');
-  imp.classList.remove('compact');
+  const loose = !tb.dataset.z || tb.dataset.z === '0';
+  if (loose) imp.classList.remove('compact');
   let n1 = headerBlockWidth(imp);
   if (cols[0] < n1){ imp.classList.add('compact'); n1 = headerBlockWidth(imp); }
   // Узкий 3D-вид (или диаграмма) — плашка «Точки» без подписи, ползунок короче: блок остаётся над своей колонкой.
   const t3 = document.getElementById('tb3d'), ct = document.getElementById('chartTools');
-  t3.classList.remove('compact');
-  ct.classList.remove('compact');
+  if (loose){ t3.classList.remove('compact'); ct.classList.remove('compact'); }
   let n2 = headerBlockWidth(t3);
   if (n2 > cols[1]){ t3.classList.add('compact'); n2 = headerBlockWidth(t3); }
   const ctHere = ct.ownerDocument === document;
@@ -27775,9 +27945,14 @@ function syncHeaderColumns(){
   let c4 = Math.max(cols[3], nD);
   const free2 = inner - c1 - cols[2] - c4 - 3 * gap;
   if (free2 < n2) c4 = Math.max(nD, c4 - (n2 - free2));
-  const tpl = c1.toFixed(3) + 'px minmax(0,1fr) ' + cols[2].toFixed(3) + 'px ' + c4.toFixed(3) + 'px';
+  let tpl = c1.toFixed(3) + 'px minmax(0,1fr) ' + cols[2].toFixed(3) + 'px ' + c4.toFixed(3) + 'px';
+  // Не помещается даже со сдвигом — блоки встают подряд, без привязки к колонкам.
+  if (n1 + n2 + nD + cols[2] + 3 * gap > inner || free2 < n2 && c4 <= nD){
+    tpl = n1 + 'px ' + n2 + 'px 0px minmax(' + nD + 'px,1fr)';
+  }
   if (tb.style.gridTemplateColumns !== tpl) tb.style.gridTemplateColumns = tpl;
 }
+const TB_Z_MAX = 5;
 function bindHeaderColumns(){
   let raf = 0;
   const kick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; syncHeaderColumns(); }); };
