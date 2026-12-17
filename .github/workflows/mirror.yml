@@ -25,7 +25,7 @@ jobs:
       AUDIENCE: https://github.com/nik2997
       BUCKET: ru.geostructure.app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Upload to Yandex Object Storage
         run: |
