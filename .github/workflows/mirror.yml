@@ -21,7 +21,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      SA_ID: ''
+      SA_ID: aje8qcchd7gllvdcvkuv   # сервисный аккаунт geostructure-deploy (роль storage.editor)
       AUDIENCE: https://github.com/nik2997
       BUCKET: ru.geostructure.app
     steps:
