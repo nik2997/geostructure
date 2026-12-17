@@ -1,5 +1,6 @@
 # Зеркало для сетей, где закрыт GitHub: выкладывает сайт в бакет Yandex Object Storage ru.geostructure.app.
-# Ключ доступа сервисного аккаунта хранится в секретах репозитория YC_ACCESS_KEY_ID и YC_SECRET_ACCESS_KEY.
+# Без ключей: GitHub выдаёт короткоживущий OIDC-токен, Yandex Cloud меняет его на IAM-токен сервисного аккаунта
+# geostructure-deploy (федерация сервисных аккаунтов, привязка к ветке main этого репозитория).
 name: Mirror ru.geostructure.app
 
 on:
@@ -10,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: mirror
@@ -19,31 +21,44 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: ru-central1
-      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
-      AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+      SA_ID: ''
+      AUDIENCE: https://github.com/nik2997
       BUCKET: ru.geostructure.app
-      ENDPOINT: https://storage.yandexcloud.net
     steps:
       - uses: actions/checkout@v4
 
-      - name: Keys are not set yet
-        if: env.AWS_ACCESS_KEY_ID == ''
-        run: echo "::notice::Secrets YC_ACCESS_KEY_ID / YC_SECRET_ACCESS_KEY are not set — mirror not updated"
-
-      - name: Upload
-        if: env.AWS_ACCESS_KEY_ID != ''
+      - name: Upload to Yandex Object Storage
         run: |
-          aws s3 cp index.html "s3://$BUCKET/index.html" --endpoint-url "$ENDPOINT" \
-            --content-type "text/html; charset=utf-8" --cache-control "no-cache"
-          aws s3 cp og.png "s3://$BUCKET/og.png" --endpoint-url "$ENDPOINT" \
-            --content-type "image/png" --cache-control "max-age=86400"
-
-      - name: Check
-        if: env.AWS_ACCESS_KEY_ID != ''
-        run: |
+          jwt=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -r .value)
+          sub=$(python3 -c 'import sys, json, base64; p = sys.argv[1].split(".")[1]; p += "=" * (-len(p) % 4); print(json.loads(base64.urlsafe_b64decode(p))["sub"])' "$jwt")
+          echo "OIDC subject: $sub"
+          if [ -z "$SA_ID" ]; then
+            echo "::notice::Service account is not set yet — mirror not updated"
+            exit 0
+          fi
+          resp=$(curl -sS -X POST https://auth.yandex.cloud/oauth/token \
+            --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
+            --data-urlencode requested_token_type=urn:ietf:params:oauth:token-type:access_token \
+            --data-urlencode audience="$SA_ID" \
+            --data-urlencode subject_token="$jwt" \
+            --data-urlencode subject_token_type=urn:ietf:params:oauth:token-type:id_token)
+          iam=$(echo "$resp" | jq -r '.access_token // empty')
+          if [ -z "$iam" ]; then
+            echo "::error::Token exchange failed: $(echo "$resp" | jq -c 'del(.access_token)' 2>/dev/null || echo "$resp")"
+            exit 1
+          fi
+          echo "::add-mask::$iam"
+          put() {
+            curl -sS --fail-with-body -X PUT -H "Authorization: Bearer $iam" \
+              -H "Content-Type: $2" -H "Cache-Control: $3" \
+              --upload-file "$1" "https://storage.yandexcloud.net/$BUCKET/$1"
+            echo "uploaded $1"
+          }
+          put index.html "text/html; charset=utf-8" "no-cache"
+          put og.png "image/png" "max-age=86400"
           build=$(grep -o 'stereonet3d-build" content="[0-9]*' index.html | grep -o '[0-9]*$')
-          curl -sf "http://$BUCKET.website.yandexcloud.net/" | grep -q "stereonet3d-build\" content=\"$build\"" \
-            && echo "Mirror serves build $build"
+          sleep 3
+          curl -sS "http://$BUCKET.website.yandexcloud.net/" | grep -q "stereonet3d-build\" content=\"$build\"" \
+            && echo "Mirror serves build $build" \
+            || echo "::warning::Website endpoint does not serve build $build yet (hosting may not be enabled)"
