@@ -1,0 +1,49 @@
+# Зеркало для сетей, где закрыт GitHub: выкладывает сайт в бакет Yandex Object Storage ru.geostructure.app.
+# Ключ доступа сервисного аккаунта хранится в секретах репозитория YC_ACCESS_KEY_ID и YC_SECRET_ACCESS_KEY.
+name: Mirror ru.geostructure.app
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, og.png, .github/workflows/mirror.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ru-central1
+      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+      AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+      BUCKET: ru.geostructure.app
+      ENDPOINT: https://storage.yandexcloud.net
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keys are not set yet
+        if: env.AWS_ACCESS_KEY_ID == ''
+        run: echo "::notice::Secrets YC_ACCESS_KEY_ID / YC_SECRET_ACCESS_KEY are not set — mirror not updated"
+
+      - name: Upload
+        if: env.AWS_ACCESS_KEY_ID != ''
+        run: |
+          aws s3 cp index.html "s3://$BUCKET/index.html" --endpoint-url "$ENDPOINT" \
+            --content-type "text/html; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp og.png "s3://$BUCKET/og.png" --endpoint-url "$ENDPOINT" \
+            --content-type "image/png" --cache-control "max-age=86400"
+
+      - name: Check
+        if: env.AWS_ACCESS_KEY_ID != ''
+        run: |
+          build=$(grep -o 'stereonet3d-build" content="[0-9]*' index.html | grep -o '[0-9]*$')
+          curl -sf "http://$BUCKET.website.yandexcloud.net/" | grep -q "stereonet3d-build\" content=\"$build\"" \
+            && echo "Mirror serves build $build"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="stereonet3d-build" content="62">
+<meta name="stereonet3d-build" content="63">
 <title>Stereonet 3D</title>
 <meta name="description" content="Structural geology in 3D in the browser: pit wall mapping, boreholes and stereonets in one view. Density contours, joint sets, kinematic analysis. Runs locally, data stays on your computer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b70'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M32 12 Q14 32 32 52' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M32 6v6' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='28' r='5.5' fill='%23f2a33a'/%3E%3C/svg%3E">
@@ -28,10 +28,10 @@
 </div>
 <script id="pgInit">
 (function(){
-  var URL_ = 'https://geostructure.app';
+  var HOST = /(^|\.)geostructure\.app$/.test(location.hostname) ? location.hostname : 'geostructure.app', URL_ = 'https://' + HOST;
   var T = {
-    ru: { text: 'Stereonet 3D пока работает только на компьютере. Откройте geostructure.app в браузере на ПК или ноутбуке.', copy: 'Скопировать ссылку', done: 'Ссылка скопирована' },
-    en: { text: 'Stereonet 3D currently works on computers only. Open geostructure.app in a browser on your PC or laptop.', copy: 'Copy link', done: 'Link copied' }
+    ru: { text: 'Stereonet 3D пока работает только на компьютере. Откройте ' + HOST + ' в браузере на ПК или ноутбуке.', copy: 'Скопировать ссылку', done: 'Ссылка скопирована' },
+    en: { text: 'Stereonet 3D currently works on computers only. Open ' + HOST + ' in a browser on your PC or laptop.', copy: 'Copy link', done: 'Link copied' }
   };
   try {
     var saved = localStorage.getItem('s3d.lang');
@@ -219,7 +219,7 @@
       </div>
       <div class="tb-blk tb-brand">
         <div class="brand">
-          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v62</span></div>
+          <div class="brand-name"><h1>Stereonet 3D</h1><span class="app-version" id="appVersion">v63</span></div>
           <div class="made-by">Built by <a href="https://www.linkedin.com/in/nikita-merkulov-4637103b0?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Nikita Merkulov</a></div>
         </div>
         <div class="tb-mini">

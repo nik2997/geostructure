@@ -4,6 +4,8 @@ Structural geology in 3D, right in the browser: pit wall mapping, boreholes and 
 
 **Open the app:** https://geostructure.app
 
+Mirror for networks where GitHub is blocked: https://ru.geostructure.app
+
 ![Stereonet 3D](og.png)
 
 ## What it does
@@ -28,6 +30,7 @@ src/js/          application modules, in load order
 build.mjs        joins src/ into index.html
 index.html       the built app served at geostructure.app
 feedback-worker/ Cloudflare Worker behind the feedback form
+.github/         workflow that copies the site to the ru.geostructure.app mirror (Yandex Object Storage)
 ```
 
 Build (Node 18+, no dependencies):
