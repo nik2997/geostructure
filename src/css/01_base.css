@@ -17,6 +17,15 @@
 html,body{height:100%}
 button,input,select,textarea{font-family:inherit}
 body{margin:0;font-family:var(--app-font);color:var(--text);background:var(--bg);-webkit-text-size-adjust:100%}
+#phoneGate{display:none}
+@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:599px){
+  html,body{overflow:hidden!important}
+  #phoneGate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    padding:32px 28px;background:var(--bg);color:var(--text);text-align:center}
+}
+#phoneGate .pg-logo{width:64px;height:64px;flex:none}
+#phoneGate .pg-text{margin:0;max-width:340px;font-size:17px;line-height:1.5}
+#phoneGate .pg-copy{font:inherit;font-size:16px;font-weight:600;padding:12px 22px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
 .hemi-toggle{border:none;background:none;padding:0;color:var(--muted);font-family:inherit;
   font-size:12px;line-height:1.1;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;
   width:126px;text-align:left;white-space:nowrap}

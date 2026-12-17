@@ -275,5 +275,6 @@ function installI18n(win){
 }
 installI18n(window);
 document.documentElement.lang = LANG;
+if (window.pgRender) window.pgRender();
 if (LANG === 'en') i18nTree(document.documentElement);
 else i18nStableTree(document.body);
